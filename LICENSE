@@ -1,8 +1,6 @@
 MindFormal — the Lean formalization of One Mind
 Copyright 2026 Anoop R. Menon
 
-LICENCE TO BE CONFIRMED BY THE AUTHOR AT RELEASE.
-
 Everything in this package outside vendor/, and vendor/MathFin/Foundations/DiscreteIto.lean, is licensed under the
 Apache License, Version 2.0, whose text follows. The libraries ported into vendor/ keep their own licences, six Apache
 2.0 and one MIT; NOTICE lists them.

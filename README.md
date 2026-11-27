@@ -1,9 +1,9 @@
 # MindFormal — the Lean formalization of *One Mind*
 
-*One Mind* (Anoop R. Menon) states a theory of the mind as five equations, for activity, links, value, attention and
-action, and derives from them results on deliberation, memory, search, concepts, value, learning, logic, judgment,
-choice, exchange, markets and minds dealing with one another. This package is the Lean 4 project that states and proves
-those results, as of 8 November 2026.
+*One Mind* (Anoop R. Menon; preprint, December 1, 2026, https://doi.org/10.5281/zenodo.24584333) states a theory of the
+mind as five equations, for activity, links, value, attention and action, and derives from them results on
+deliberation, memory, search, concepts, value, learning, logic, judgment, choice, exchange, markets and minds dealing
+with one another. This package is the Lean 4 project that states and proves those results, as of 8 November 2026.
 
 ## What is proved
 
@@ -134,14 +134,16 @@ The papers built on the book have their own Lean in `papers/`, a second library 
 file is placed there once, when a paper first needs it, under its module name; a later paper reuses it in place. Each
 paper has one entry module listing its result files, and a section of `INDEX.md`.
 
-- **Paper 2, *The five equations* (draft 12):** entry module `papers/Paper2.lean`. After `lake exe cache get`,
-  `lake build Paper2` builds paper 2's files and what they import, and nothing else, and `lake env lean papers/PrintAxioms.lean`
-  prints the axioms of the theorems its section lists. Its 18 results make 176 statements: 80 are stated directly by
-  78 theorems, listed in the index, and 96 follow from those. It adds 200 files (40,505 lines) under `papers/` and uses
-  872 of the book's modules.
+- **Paper 2, *Five Equations, One Mind: A Unified Theory of Attention, Memory, Learning, and Choice* (draft 12;
+  https://doi.org/10.5281/zenodo.24584355):** entry module `papers/Paper2.lean`. After `lake exe cache get`,
+  `lake build Paper2` builds paper 2's files and what they import, and nothing else, and
+  `lake env lean papers/PrintAxioms.lean` prints the axioms of the theorems its section lists. Its 18 results make 176
+  statements: 80 are stated directly by 78 theorems, listed in the index, and 96 follow from those. It adds 200 files
+  (40,505 lines) under `papers/` and uses 872 of the book's modules.
 
 ## Licence and citation
 
-The project's code is licensed under the Apache License 2.0, to be confirmed by the author at release (`LICENSE`). The
-ported libraries keep their own licences, six Apache 2.0 and one MIT (`NOTICE`). Cite the code with `CITATION.cff`;
-the technical report on the formalization is cited separately.
+The project's code is licensed under the Apache License 2.0 (`LICENSE`). The ported libraries keep their own licences,
+six Apache 2.0 and one MIT (`NOTICE`). Cite the code with `CITATION.cff`; the technical report on the formalization, *A
+machine-checked theory of the mind: the Lean formalization of One Mind*, is cited separately
+(https://doi.org/10.5281/zenodo.24584351).

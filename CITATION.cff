@@ -1,4 +1,3 @@
-# To be completed at release: date-released, doi, repository-code and the public repository's commit id.
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below. The technical report on the formalization is cited separately."
 type: software
@@ -9,9 +8,11 @@ abstract: >-
 authors:
   - family-names: "Menon"
     given-names: "Anoop R."
-version: "2026-11-08"
-# commit: the public repository's commit id, at release
-license: Apache-2.0   # to be confirmed by the author at release; the vendored libraries keep their own licences (NOTICE)
+version: "v1.0.0"
+date-released: 2026-12-01
+doi: 10.5281/zenodo.24584347
+repository-code: "https://github.com/anoopmenon9/mindformal"
+license: Apache-2.0   # the vendored libraries keep their own licences (NOTICE)
 keywords:
   - Lean 4
   - Mathlib
