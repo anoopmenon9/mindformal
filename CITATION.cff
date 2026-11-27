@@ -1,0 +1,20 @@
+# To be completed at release: date-released, doi, repository-code and the public repository's commit id.
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below. The technical report on the formalization is cited separately."
+type: software
+title: "MindFormal"
+abstract: >-
+  The Lean 4 formalization of the book One Mind: every result the book prints, the results of its proofs companion,
+  and the results that support the book's proofs, each clause that asserts something stated by a Lean theorem.
+authors:
+  - family-names: "Menon"
+    given-names: "Anoop R."
+version: "2026-11-08"
+# commit: the public repository's commit id, at release
+license: Apache-2.0   # to be confirmed by the author at release; the vendored libraries keep their own licences (NOTICE)
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - stochastic differential equations
+  - cognitive science

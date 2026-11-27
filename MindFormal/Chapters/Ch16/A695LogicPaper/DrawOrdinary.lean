@@ -1,0 +1,110 @@
+import MindFormal.Chapters.Ch16.A695LogicPaper.DrawEnvelope
+
+set_option linter.style.header false
+set_option linter.style.whitespace false
+
+namespace MindFormal.A695LogicPaper.PrivatePaper
+noncomputable section
+open Set MeasureTheory A595Paper Logic.L82.Paper
+open scoped NNReal
+
+structure Entry (n : ℕ) (P : EnvelopeParameters n)
+    (G : PhysicalGlobalData (n+4) 2 Unit Unit) (a : ℝ) : Prop where
+  lower : ∀ i, 3*activityRoom (n+4)/2 ≤ G.x a i
+  upper : ∀ i, G.x a i ≤ 11/10
+  traces : ∀ i, G.r a i () ≤ 2
+  relations : ∀ i j, |G.W a i j| ≤ P.K
+
+structure Innovation (n : ℕ) (P : EnvelopeParameters n)
+    (G : PhysicalGlobalData (n+4) 2 Unit Unit) (a : ℝ) : Prop where
+  activity : ∀ i, ∀ s ∈ Icc (0 : ℝ) 1,
+    |G.driver (a+s).toNNReal (.inr (.inl i))-
+      G.driver a.toNNReal (.inr (.inl i))| ≤ activityNoiseRoom (n+4)
+  relations : ∀ s ∈ Icc (0 : ℝ) 1, ∀ i j,
+    |G.driver (a+s).toNNReal (.inl (i,j))-
+      G.driver a.toNNReal (.inl (i,j))| ≤ relationNoiseRoom (n+4) P.K
+
+theorem ordinary_scores (n : ℕ) (P : EnvelopeParameters n)
+    (G : PhysicalGlobalData (n + 4) 2 Unit Unit)
+    (hdata : G.data = P.parameters.mind.drift)
+    (hreads : G.reads = P.parameters.mind.reads)
+    {a : ℝ} (ha : 0 ≤ a) (entry : Entry n P G a) (noise : Innovation n P G a)
+    (hcode : ∀ t ∈ Icc (0 : ℝ) 1, ∃ foreground : Finset (Fin (n + 4)),
+      1 ≤ foreground.card ∧ foreground.card ≤ 2 ∧ G.input (a + t) = sensoryCode n foreground)
+    (correct : Fin (n + 4))
+    (hinput : ∀ t ∈ Ioc (0 : ℝ) 1, G.input (a + t) = sensoryCode n {correct}) :
+    (40 / 100 : ℝ) < G.reads.scores false (G.realPath (a + 1)) correct ∧
+    (∀ i, i ≠ correct → G.reads.scores false (G.realPath (a + 1)) i < 13 / 100) ∧
+    (1 / 5 : ℝ) ≤ G.x (a + 1) correct ∧
+    (∀ i, i ≠ correct → ¬ (1 / 5 : ℝ) ≤ G.x (a + 1) i) := by
+  have hsize : (4 : ℝ) ≤ n + 4 := by linarith [Nat.cast_nonneg (α := ℝ) n]
+  have hm := room_bounds hsize
+  have hmpos := hm.1
+  have hb : 0 ≤ activityNoiseRoom (n + 4) := by unfold activityNoiseRoom; positivity
+  have hν : 20 ≤ G.data.activity.ν := by
+    rw [hdata]
+    exact P.parameters.ν_lower
+  have hc := joint_clearance n P G hdata ha hcode entry.lower entry.upper
+    entry.traces entry.relations noise.activity noise.relations
+  have ht (s : ℝ) (hs : s ∈ Ioc (0 : ℝ) 1) :=
+    targets n P G hdata (a + s) {correct} (by simp) (by simp) (hinput s hs)
+      (fun i ↦ ((hc s ⟨hs.1.le, hs.2⟩).1 i).2.le)
+      (trace_upper_from G ha hsize entry.upper entry.traces noise.activity s ⟨hs.1.le, hs.2⟩)
+      (fun i j ↦ ((hc s ⟨hs.1.le, hs.2⟩).2 i j).le)
+  have hx : (81 / 200 : ℝ) < G.x (a + 1) correct := by
+    have hh := (activity_window_bracket G ha zero_le_one correct (lo := 41 / 100) (hi := 1)
+      (by norm_num) zero_le_one (by norm_num) hb (noise.activity correct)
+      (fun s hs ↦ ⟨((ht s hs).2.1 correct (by simp)).le, by
+        linarith [(G.target_bounds correct (a + s)).2, G.data.activity.g_pos]⟩)).1
+    apply foreground_unit_lower (x0 := G.x a correct) hm.2
+      ((G.realPath a).property.1 correct) hν
+    dsimp only [activityNoiseRoom] at hh
+    simp only [mul_one] at hh
+    convert hh using 1; ring
+  have hxback (i : Fin (n + 4)) (hi : i ≠ correct) : G.x (a + 1) i < 129 / 1000 := by
+    have hh := (activity_window_bracket G ha zero_le_one i (lo := 0) (hi := 12 / 100)
+      le_rfl (by norm_num) (by norm_num) hb (noise.activity i)
+      (fun s hs ↦ ⟨(G.target_bounds i (a + s)).1,
+        ((ht s hs).2.2 i (by simpa using hi)).le⟩)).2
+    apply background_unit_upper hm.2 (entry.upper i) hν
+    dsimp only [activityNoiseRoom] at hh
+    simp only [mul_one] at hh
+    convert hh using 1; ring
+  have hχ : P.parameters.χ ≤ 1 / 16384 := by
+    exact P.χ_bound.trans (one_div_le_one_div_of_le (by norm_num) (by nlinarith))
+  have he := (abs_lt.mp (computational_score_error P.parameters G
+    (a + 1) false correct)).1
+  rw [hreads]
+  refine ⟨by linarith, ?_, by linarith, ?_⟩
+  · intro i hi
+    have hv := (abs_lt.mp (computational_score_error P.parameters G (a + 1) false i)).2
+    linarith [hxback i hi]
+  · intro i hi
+    exact not_le.mpr (by linarith [hxback i hi])
+
+theorem ordinary_block (n : ℕ) (P : EnvelopeParameters n)
+    (G : PhysicalGlobalData (n + 4) 2 Unit Unit)
+    (hdata : G.data = P.parameters.mind.drift)
+    (hreads : G.reads = P.parameters.mind.reads)
+    (hpause : G.pause = P.parameters.mind.pause)
+    {a : ℝ} (ha : 0 ≤ a) (entry : Entry n P G a) (noise : Innovation n P G a)
+    (hcode : ∀ t ∈ Icc (0 : ℝ) 1, ∃ foreground : Finset (Fin (n + 4)),
+      1 ≤ foreground.card ∧ foreground.card ≤ 2 ∧ G.input (a + t) = sensoryCode n foreground)
+    (correct : Fin (n + 4))
+    (hinput : ∀ t ∈ Ioc (0 : ℝ) 1, G.input (a + t) = sensoryCode n {correct})
+    (H : ℝ≥0) (hH : a + 1 ≤ H) (k : ℕ) (previous : Fin (n + 4))
+    (hevent : ((G.native H false).search k).event = some (a, previous)) :
+    Entry n P G (a + 1) ∧
+    ((G.native H false).search (k + 1)).event = some (a + 1, correct) ∧
+    (1 / 5 : ℝ) ≤ G.x (a + 1) correct ∧
+    (∀ i, i ≠ correct → ¬ (1 / 5 : ℝ) ≤ G.x (a + 1) i) := by
+  have hr := block_reentry n P G hdata ha hcode entry.lower entry.upper
+    entry.traces entry.relations noise.activity noise.relations
+  have hs := ordinary_scores n P G hdata hreads ha entry noise hcode correct hinput
+  exact ⟨⟨fun i ↦ (hr.1 i).1, fun i ↦ (hr.1 i).2, hr.2.1, fun i j ↦ (hr.2.2 i j).le⟩,
+    native_next_command_from P.parameters G hreads hpause H hH k previous correct
+      hevent hs.1 hs.2.1, hs.2.2⟩
+
+
+end
+end MindFormal.A695LogicPaper.PrivatePaper
