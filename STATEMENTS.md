@@ -201,10 +201,10 @@ Clause 13 · `MindFormal.result_06_17_group_rules` · [MindFormal/Chapters/Ch10.
             MindFormal.Logic.Reflexive m (MindFormal.Logic.groupRelation r)
 ```
 
-For any positive number of equally sized nonempty groups and any positive error allowance, clause 12 of the same result
-constructs a mind whose links start at zero and whose majority reads give exactly positive atomic classical consequence
-on a battery of premise sequences up to a chosen length, using a failure bound below both the allowance and one half
-(`result_06_17_12_L696`).
+For any positive number of equally sized finite nonempty groups and any positive error allowance, clause 12 of the same
+result constructs a mind whose links start at zero. On a battery of premise sequences up to a chosen length, its
+majority reads give exactly positive atomic classical consequence within the groups, with a failure bound below both
+the allowance and one half (`result_06_17_12_L696`).
 
 ### 19.22 — One moving support history supplies four outputs with separate calibration tests (Theorem)
 
@@ -218,14 +218,15 @@ Clause 22 · `MindFormal.result_19_22_query_feasibility_iff` · [MindFormal/Chap
       ∃ p, (∀ (i : C), OfNat.ofNat 0 ≤ p i) ∧ ∑ i, p i = OfNat.ofNat 1 ∧ ∀ S ∈ queries, read S = ∑ i ∈ S, p i
 ```
 
-A mind can learn likelihood reads on a balanced course that come as close as desired to the conditional probabilities
-of its outcomes. For any target probability r from 0 to 1, any positive accuracy ε and any positive failure allowance,
-clause 50 of the book's result 12.1 (key 15.9) constructs a mind that learns from zero on a balanced course of two
-evidence types and two outcomes. On one event of probability at least one minus the allowance, for either evidence type
-the matching outcome's read is within ε/2 of r, the other read is within ε/2 of 1 − r, and their sum is within ε of one
-(`result_15_9_50_L620`). Clause 53 gives the same guarantee for any positive finite number n of outcomes on a balanced
-course, with each read within ε/n of its conditional target and each sum within ε of one, on one event for all evidence
-types (`result_15_9_53_L620`).
+A mind can learn likelihood reads that come as close as desired to the conditional probabilities of the outcomes it is
+trained on. It is trained on a balanced course, one in which the evidence types have equal probabilities and the
+outcomes have equal overall probabilities. For any target probability r from 0 to 1, any positive accuracy ε and any
+positive failure allowance, clause 50 of the book's result 12.1 (key 15.9) constructs a mind that learns from zero on
+such a course, with two types of evidence and two outcomes. On one event of probability at least one minus the
+allowance, for either type of evidence, the read of the matching outcome is within ε/2 of r, the other read is within
+ε/2 of 1 − r, and their sum is within ε of one (`result_15_9_50_L620`). Clause 53 gives the same guarantee on a
+balanced course for any positive finite number n of outcomes, with each read within ε/n of its conditional probability
+and each sum within ε of one, on one event for every type of evidence (`result_15_9_53_L620`).
 
 ### 15.9 — Probability and frequency calibration impose distinct conditions on an activity read (Theorem)
 
@@ -241,11 +242,11 @@ Clause 15 · `MindFormal.result_15_9_bayes_response` · [MindFormal/Chapters/Ch1
 Clause 9 of the same result ties these quantities to the mind's activity equation. At the settling level a content's
 read is its normalized target, the target that equation I sets, divided by a positive unit χ, and it equals a
 probability p > 0 exactly when the content's support as a share of the pool equals g + χp
-(`result_15_9_settled_calibration`). A mind can also learn to approximate the Bayes posterior to any positive accuracy,
-in one corner. There the last piece of evidence reveals the outcome, so for every pair of observations that can occur
-the Bayes posterior is one for the revealed outcome and zero for the rest. For any positive accuracy and failure
-allowance, clause 55 of the same result constructs a mind that trains from zero on the balanced revealing course and,
-for each possible pair of observations, reads the posterior after the last observation to the stated accuracy on an
+(`result_15_9_settled_calibration`). A mind can also learn the Bayes posterior to any positive accuracy, in one corner.
+In that corner the last piece of evidence reveals the outcome, so for every pair of observations that can occur, the
+Bayes posterior is one for the revealed outcome and zero for the rest. For any positive accuracy and failure allowance,
+clause 55 of the same result constructs a mind that learns from zero on a balanced course of this kind. For each pair
+of observations that can occur, its read after the last observation is within that accuracy of the posterior, on an
 event of probability at least one minus the allowance (`result_15_9_55_L620`).
 
 ### 19.22 — One moving support history supplies four outputs with separate calibration tests (Theorem)
@@ -268,18 +269,19 @@ Clause 69 · `MindFormal.A640Standards.result_19_22_69_L641` · [MindFormal/Chap
               (j < chosen q → ∑ c, lottery q j c * u c < ∑ c, lottery q (chosen q) c * u c)
 ```
 
-A mind can learn the supports and requirements for this comparison, and its choice follows expected utility with the
-stated probability when the certified comparison has the required calibration and clears its margins. For any finite
-set of strictly positive support and requirement profiles of a common positive dimension and any positive accuracy and
-failure allowance, clause 13 of the book's result 13.1 (key 16.12) constructs one set of mind parameters with a
-separate preparation from zero for each profile, attaining the accuracy on an event of probability at least one minus
-the allowance for that preparation (`result_16_12_13_L621`). Clause 14 proves that calibration across the separate
-kinds of value makes the mind's read contrast a common multiple of the expected-utility difference
-(`result_16_12_utility_calibration`). In the certified finite comparison, with equal settling targets on the menu and
-positively scaled utility calibration, clause 15 proves that the mind takes the offered option of highest expected
-utility on an event of probability at least one minus the certified failure allowance, provided the action clock is
-eligible, the option clears the deadline and every scaled utility gap exceeds twice the score error
-(`result_16_12_15_L621`).
+A mind can learn the supports and requirements that its choices rest on. In the certified finite comparison, its choice
+follows expected utility with the stated probability when the value part of its action score is calibrated to expected
+utility and the clock and score conditions below hold. For any finite set of strictly positive profiles of support and
+requirement, all of one positive dimension, and any positive accuracy and failure allowance, clause 13 of the book's
+result 13.1 (key 16.12) constructs one set of mind parameters. A separate preparation from zero learns each profile to
+that accuracy, on an event of probability at least one minus the allowance (`result_16_12_13_L621`). Clause 14 proves
+that calibration across the separate kinds of value makes the mind's read contrast a common multiple of the
+expected-utility difference (`result_16_12_utility_calibration`). Clause 15 proves that the mind then takes the offered
+option of highest expected utility, on an event of probability at least one minus the failure allowance of a finite
+comparison whose errors a certificate bounds (`result_16_12_15_L621`). The clause asks for equal settling targets
+across the menu, utility calibrated at a positive scale, an action clock eligible at the start, bounds that exclude
+unoffered outputs, a winning option that clears its deadline allowing for score error, and a scaled utility lead over
+each offered rival larger than twice that error.
 
 ### 19.15 — Experience places settled play on an equilibrium map only through its payoff and information tests (Theorem)
 
@@ -313,12 +315,15 @@ Clause 2 · `MindFormal.A630EncounterLaws.result_19_15_2_L631` · [MindFormal/Ch
 
 The theorem uses a `GroupsWorld.CompleteExperiment`, with one filtration for the admitted members' observed
 continuations. In one comparison of the book's result 16.1 (key 19.13), learned values give a way to certify how close
-the minds' play is to a Nash equilibrium. In the fixed-coefficient comparison of clause 17, convergence of any one of
-the bounded experienced payoff contrasts, the mean value contrasts and the action probabilities implies convergence of
-the other two, with a centered entering mean, positive gain and blank variance, and retention at least zero and below
-one (`result_19_13_17_L631`). Clause 18 gives a total variation bound from the distribution of the minds' free acts,
-counting missing and off-menu acts, to a Nash equilibrium on the original menus when the error of the Gaussian
-comparison and its payoff-fit and noise bound clear the game's separation test (`result_19_13_18_L631`).
+the minds' play is to a Nash equilibrium. In clause 17 the coefficients of learning are held fixed. There, convergence
+of any one of the bounded experienced payoff contrasts, the mean value contrasts and the action probabilities implies
+convergence of the other two (`result_19_13_17_L631`). The clause asks for a starting mean centered at zero, a positive
+gain, positive noise between encounters, and a share of value kept from one encounter to the next that is at least zero
+and below one. Clause 18 bounds, in total variation, the distance from the distribution of the minds' free acts,
+counting missing and off-menu acts, to a Nash equilibrium on the original menus (`result_19_13_18_L631`). It does so
+when each mind's comparison response uses Gaussian noise of positive size, the total variation error of the comparison
+fits within an allowance smaller than the desired distance, and the combined bound on payoff mismatch and noise is
+below the game's threshold for the distance left after that allowance.
 
 ### 02.1 — What a mind and its experiment are (Definition)
 
