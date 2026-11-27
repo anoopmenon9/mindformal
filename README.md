@@ -75,11 +75,11 @@ machine above).
 | `MindFormal/Chapters/` | The tagged theorems, one per clause or group of clauses, with the lemmas beside them |
 | `MindFormal.lean` | The root file, importing every module |
 | `tools/MindTag.lean` | The `@[clause "13.13" 3]` attribute: the result and clause a theorem states, and any step it takes |
-| `vendor/` | Seven published libraries ported to these pins, each with its licence |
+| `vendor/` | Seven published libraries ported to these pins, each with its license |
 | `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | The build configuration and the pins |
 | `INDEX.md`, `STATEMENTS.md` | The index of results and the main statements |
 | `PrintAxioms.lean` | The axioms check |
-| `LICENSE`, `NOTICE`, `CITATION.cff` | The licence, the notices of the ported libraries, the citation |
+| `LICENSE`, `NOTICE`, `CITATION.cff` | The license, the notices of the ported libraries, the citation |
 
 A module imports only its own layer or an earlier one: Tools, Equations, Run, Example, Chapters. The ported libraries
 import only Mathlib and themselves.
@@ -91,13 +91,15 @@ carried in `vendor/`, ported to these pins: BrownianMotion (Degenne and colleagu
 stochastic integral, KolmogorovExtension4 (Degenne, Pfaffelhuber) for Kolmogorov's extension theorem, MathFin (Coelho)
 for the Itô integral and Itô's formula, StochasticCalculus (Esa) for exit times and localization, LevyStochCalc
 (Garry) for the matrix Itô formula, TauCeti for the Bernstein representation, and FixedPointTheorems (harfe) for
-Brouwer's fixed-point theorem. `NOTICE` gives each source, commit, licence and the edits made to it.
+Brouwer's fixed-point theorem. `NOTICE` gives each source, commit, license and the edits made to it.
 
 ## Assumptions and differences from the book
 
 - **The Brownian sources.** The theorems take as a hypothesis a probability space carrying finitely many independent
   standard Brownian sources, adapted to one filtration, with every future increment independent of the past
-  (`EquationGround`). The library does not construct such a family. No axiom is added for it.
+  (`EquationGround`). The library builds Brownian motion from the ported libraries and constructs independent copies on
+  a joint natural filtration for an auxiliary comparison. The mind's run takes its own family of sources from
+  `EquationGround`. That family is a hypothesis, stated wherever it is used and never an axiom.
 - **The completed ground.** Every null set is in the information at time zero (`CompletedEquationGround`).
 - **The world.** The world's input is jointly measurable in time, its randomness and the strict past of the mind's
   actions, with one almost-sure bound before every history and horizon (`ConstructedWorld`). This is slightly more than
@@ -141,9 +143,9 @@ paper has one entry module listing its result files, and a section of `INDEX.md`
   statements: 80 are stated directly by 78 theorems, listed in the index, and 96 follow from those. It adds 200 files
   (40,505 lines) under `papers/` and uses 872 of the book's modules.
 
-## Licence and citation
+## License and citation
 
-The project's code is licensed under the Apache License 2.0 (`LICENSE`). The ported libraries keep their own licences,
+The project's code is licensed under the Apache License 2.0 (`LICENSE`). The ported libraries keep their own licenses,
 six Apache 2.0 and one MIT (`NOTICE`). Cite the code with `CITATION.cff`; the technical report on the formalization, *A
 machine-checked theory of the mind: the Lean formalization of One Mind*, is cited separately
 (https://doi.org/10.5281/zenodo.24584351).

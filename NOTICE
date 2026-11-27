@@ -2,16 +2,16 @@ MindFormal — the Lean formalization of One Mind
 Copyright 2026 Anoop R. Menon
 
 This package carries slices of seven published Lean 4 libraries in vendor/, ported to its pins (Lean v4.35.0-rc3;
-Mathlib c55e6e786f49471c72fbddbec5415808896aec1e). Each is in its own folder with its licence file and keeps its
-licence: six under the Apache License, Version 2.0, and one under the MIT licence. The original copyright, author and
-licence headers of the ported files are retained. Every ported file that differs from its source says so in a header
+Mathlib c55e6e786f49471c72fbddbec5415808896aec1e). Each is in its own folder with its license file and keeps its
+license: six under the Apache License, Version 2.0, and one under the MIT license. The original copyright, author and
+license headers of the ported files are retained. Every ported file that differs from its source says so in a header
 line that refers to this file.
 
 1. BrownianMotion (vendor/BrownianMotion/, 46 files)
    Source: https://github.com/RemyDegenne/brownian-motion, commit 0d5b6eb928e616d3b1f774ad7d233c167d9f42c9, with nine
    files from commit 546d77295fdf8ae7f44cec14ec5df7959c4e3617.
    Authors: Rémy Degenne, Thomas Zhu, Etienne Marion, Shehzad Hathi, Kexing Ying, Joris van Winden, Greg Neustroev.
-   Licence: Apache License 2.0 (BrownianMotion/LICENSE).
+   License: Apache License 2.0 (BrownianMotion/LICENSE).
    Edits: Mathlib's renamed and deprecated names; Mathlib's redefinition of MemLp as eLpNorm < ∞ (measurability
    supplied where its lemmas now ask for it); StochasticIntegral/Cadlag re-based on Mathlib's càdlàg API, with the
    declarations Mathlib now has removed; small proof repairs in Continuity/Chaining, Continuity/KolmogorovChentsov,
@@ -23,7 +23,7 @@ line that refers to this file.
 2. KolmogorovExtension4 (vendor/KolmogorovExtension4/, 3 files)
    Source: https://github.com/RemyDegenne/kolmogorov_extension4, commit 7d76e184c3d2138a2741baf923b57e9a01b9cf25.
    Authors: Rémy Degenne, Peter Pfaffelhuber.
-   Licence: Apache License 2.0 (KolmogorovExtension4/LICENSE).
+   License: Apache License 2.0 (KolmogorovExtension4/LICENSE).
    Edits: Mathlib's renamed names; an import Mathlib no longer gives transitively.
 
 3. MathFin (vendor/MathFin/, 45 files)
@@ -31,33 +31,33 @@ line that refers to this file.
    IndepFreezing and WienerIntegralGaussian from https://github.com/formal-applied-math/formal-mathfin, commit
    c0180c8d354e479fd9b59c5eb0126c95c2750b42.
    Author: Raphael Coelho. Copyright 2026 Raphael Coelho.
-   Licence: Apache License 2.0 (MathFin/LICENSE).
+   License: Apache License 2.0 (MathFin/LICENSE).
    Edits: Mathlib's renamed names; the MemLp redefinition, as above; two statements changed:
    LpMulIsometry.eLpNorm_mul_eq takes a strongly measurable g (false for arbitrary g under the new eLpNorm), and in
    ItoFormulaAdapted.tendstoInMeasure_of_tendsto_integral_abs the unused hypothesis hg' is renamed _hg';
    ItoIntegralProcessLocalMartingale.itoSimpleProcess_isLocalMartingale removed; changed signatures followed in
    WienerIntegralGaussian. CommonFiltrationWeightedQV is adapted from the ported WeightedQuadraticVariation to an
    explicit common filtration, with its attribution retained. Foundations/DiscreteIto.lean is not ported: it is this
-   project's own proof of the discrete Itô identity, under this package's licence, keeping the source's names and
+   project's own proof of the discrete Itô identity, under this package's license, keeping the source's names and
    statements.
 
 4. TauCeti (vendor/TauCeti/, 20 files)
    Source: https://github.com/TauCetiProject/TauCeti, commit 561b78b212470bdfadf5de9447d40180d6f6b29e.
    Authors: the Tau Ceti contributors. Copyright 2026 The Tau Ceti contributors.
-   Licence: Apache License 2.0 (TauCeti/LICENSE).
+   License: Apache License 2.0 (TauCeti/LICENSE).
    Edits: explicit binders in Laplace/Representation and Bernstein/Measures, for autoImplicit = false.
 
 5. StochasticCalculus (vendor/StochasticCalculus/, 30 files)
    Source: https://github.com/savarin/lean-stochastic-calculus, commit bde839683ba3cf1bf149355a40e9de9522babe92.
    Author: Ezzeri Esa.
-   Licence: Apache License 2.0 (StochasticCalculus/LICENSE).
+   License: Apache License 2.0 (StochasticCalculus/LICENSE).
    Edits: in CameronMartin, FubiniLift and Symmetrization, the import of Lean.Elab.Recall and the `recall` commands
    that only restate Mathlib signatures removed.
 
 6. LevyStochCalc (vendor/LevyStochCalc/, 181 files)
    Source: https://github.com/cgarryZA/LevyStochCalc, commit e88d0e4d3a645fb45ddd4ae81c08890bc2b6cd87.
    Author: Christian Garry.
-   Licence: Apache License 2.0 (LevyStochCalc/LICENSE).
+   License: Apache License 2.0 (LevyStochCalc/LICENSE).
    Edits (88 files): ported from Lean v4.32.0 to the pins: the MemLp redefinition, as above, and Mathlib's changed
    triangle-inequality, Gaussian, càdlàg, measurable function-space and conditional-expectation and integral APIs;
    three public norm and lintegral helpers and one private helper take an AEStronglyMeasurable hypothesis, since
@@ -68,9 +68,9 @@ line that refers to this file.
 7. FixedPointTheorems (vendor/FixedPointTheorems/, 5 files)
    Source: https://github.com/harfe/fixed-point-theorems-lean4, commit 770940ddf9878cf61952ed53d910b92bca841838.
    Copyright (c) 2026 harfe.
-   Licence: MIT (FixedPointTheorems/LICENSE, unchanged; the permission notice is also retained at the head of each
+   License: MIT (FixedPointTheorems/LICENSE, unchanged; the permission notice is also retained at the head of each
    file).
    Edits: routine repairs for Lean v4.35.0-rc3; no theorem changed.
 
 Mathlib and the packages it depends on, pinned in lake-manifest.json, are fetched at build time and are not carried
-here; each is under its own licence.
+here; each is under its own license.
