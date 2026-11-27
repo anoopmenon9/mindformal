@@ -183,6 +183,10 @@ structure StateExperiment (Ω : Type*) [MeasurableSpace Ω] (N n : ℕ) (T Λ J 
 
 ## The statements
 
+The first five state the four standards, with classical probability and Bayes' rule stated separately. Clause 1 of the
+book's result 17.1 proves that one fixed battery reads awareness, likelihood, and the first act from the same run of
+one mind (`result_19_22_battery_own_reads`).
+
 ### 06.17 — Learned recruitment, competition at the read, and a finite classical corner (Theorem)
 
 Clause 13 · `MindFormal.result_06_17_group_rules` · [MindFormal/Chapters/Ch10.lean:342](MindFormal/Chapters/Ch10.lean#L342)
@@ -197,6 +201,8 @@ Clause 13 · `MindFormal.result_06_17_group_rules` · [MindFormal/Chapters/Ch10.
             MindFormal.Logic.Reflexive m (MindFormal.Logic.groupRelation r)
 ```
 
+Clause 12 of the same result proves that a mind's learning gives such stable groups, with finite classical closure.
+
 ### 19.22 — One moving support history supplies four outputs with separate calibration tests (Theorem)
 
 Clause 22 · `MindFormal.result_19_22_query_feasibility_iff` · [MindFormal/Chapters/Ch18.lean:611](MindFormal/Chapters/Ch18.lean#L611)
@@ -209,6 +215,11 @@ Clause 22 · `MindFormal.result_19_22_query_feasibility_iff` · [MindFormal/Chap
       ∃ p, (∀ (i : C), OfNat.ofNat 0 ≤ p i) ∧ ∑ i, p i = OfNat.ofNat 1 ∧ ∀ S ∈ queries, read S = ∑ i ∈ S, p i
 ```
 
+Clause 17 of the same result gives the normalization test for a mind's outcome reads on its own run. On any admitted
+own-noise experiment at the ordinary floor (`StateExperiment`), at a given time and draw, the likelihood reads of
+finitely many outcomes, each an activity divided by a fixed positive unit, form a probability exactly when those
+activities sum to the unit (`result_19_22_probability_own_iff`).
+
 ### 15.9 — Probability and frequency calibration impose distinct conditions on an activity read (Theorem)
 
 Clause 15 · `MindFormal.result_15_9_bayes_response` · [MindFormal/Chapters/Ch12.lean:226](MindFormal/Chapters/Ch12.lean#L226)
@@ -219,6 +230,11 @@ Clause 15 · `MindFormal.result_15_9_bayes_response` · [MindFormal/Chapters/Ch1
     χ ≠ OfNat.ofNat 0 →
       J = P * (g + χ * π) → ((J' / P' - g) / χ = π' ↔ J' - J = (g + χ * π) * (P' - P) + χ * P' * (π' - π))
 ```
+
+Clause 9 of the same result ties these quantities to the mind's activity equation. At the settling level a content's
+read is its normalized target, the target that equation I sets, divided by a positive unit χ, and it equals a
+probability p > 0 exactly when the content's support as a share of the pool equals g + χp
+(`result_15_9_settled_calibration`).
 
 ### 19.22 — One moving support history supplies four outputs with separate calibration tests (Theorem)
 
@@ -239,6 +255,11 @@ Clause 69 · `MindFormal.A640Standards.result_19_22_69_L641` · [MindFormal/Chap
             ∑ c, lottery q j c * u c ≤ ∑ c, lottery q (chosen q) c * u c ∧
               (j < chosen q → ∑ c, lottery q j c * u c < ∑ c, lottery q (chosen q) c * u c)
 ```
+
+Clause 26 of the same result reads choices from a mind's own run. On any admitted own-noise experiment at the ordinary
+floor (`StateExperiment`), the mind's first act by a deadline is almost surely one of its menu's options of highest
+utility exactly when the distribution of that first act puts all its mass on those options
+(`result_19_22_maximizer_support_iff`).
 
 ### 19.15 — Experience places settled play on an equilibrium map only through its payoff and information tests (Theorem)
 
@@ -269,6 +290,9 @@ Clause 2 · `MindFormal.A630EncounterLaws.result_19_15_2_L631` · [MindFormal/Ch
                   i) =
             0
 ```
+
+The theorem uses a `GroupsWorld.CompleteExperiment`, with one filtration for the admitted members' observed
+continuations.
 
 ### 02.1 — What a mind and its experiment are (Definition)
 
