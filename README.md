@@ -3,7 +3,7 @@
 *One Mind* (Anoop R. Menon; preprint, December 1, 2026, https://doi.org/10.5281/zenodo.24584333) states a theory of the
 mind as five equations, for activity, links, value, attention and action, and derives from them results on
 deliberation, memory, search, concepts, value, learning, logic, judgment, choice, exchange, markets and minds dealing
-with one another. This package is the Lean 4 project that states and proves those results, as of 8 November 2026.
+with one another. This package is the Lean 4 project that states and proves those results, as of November 8, 2026.
 
 ## What is proved
 

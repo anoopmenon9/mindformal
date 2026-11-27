@@ -1,7 +1,7 @@
 # Main statements
 
 The objects the theorems are about, where the five equations are defined, and seventeen main statements, as of
-8 November 2026. Each object is copied from its file. Each statement is its type as Lean prints it, with every name in
+November 8, 2026. Each object is copied from its file. Each statement is its type as Lean prints it, with every name in
 full; its source form is at the line given.
 
 ## The objects

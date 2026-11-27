@@ -2,7 +2,7 @@
 
 Each result the book *One Mind* prints, then the results of its proofs companion and the results that support the
 book's proofs. For each, every clause that asserts something and the Lean theorem that states it, with its file and
-line, as of 8 November 2026. A clause may be stated by more than one theorem; every theorem listed takes the clause's
+line, as of November 8, 2026. A clause may be stated by more than one theorem; every theorem listed takes the clause's
 printed hypotheses as premises and no other step. The book's results are listed by chapter and by the number the
 book prints, followed by the key under which the Lean names them; the others by chapter and key.
 
@@ -1822,7 +1822,7 @@ book prints, followed by the key under which the Lean names them; the others by 
 
 | Clause | What it states | Lean theorem |
 |---:|---|---|
-| 1 | under the learned saved/deaths wording and reference codes, positive complete score contrasts FR1.2 and reachable requirements yield the sure programme under saved wording and the risky programme under deaths wording | `MindFormal.result_16_18_native_L47` [MindFormal/Chapters/Ch13.lean:534](MindFormal/Chapters/Ch13.lean#L534) |
+| 1 | under the learned saved/deaths wording and reference codes, positive complete score contrasts FR1.2 and reachable requirements yield the sure program under saved wording and the risky program under deaths wording | `MindFormal.result_16_18_native_L47` [MindFormal/Chapters/Ch13.lean:534](MindFormal/Chapters/Ch13.lean#L534) |
 | 2 | FR1.2 retains both PT1 framing inequalities and the description contributions, so loss aversion alone is insufficient for the two contrasts | `MindFormal.result_16_18_reference_L47` [MindFormal/Chapters/Ch13.lean:490](MindFormal/Chapters/Ch13.lean#L490) |
 | 4 | FR1.3-FR1.4 give each native moving-noisy choice probability under its full finite score and timing margins | `MindFormal.result_16_18_native_L47` [MindFormal/Chapters/Ch13.lean:534](MindFormal/Chapters/Ch13.lean#L534) |
 | 5 | with the additionally specified preparation coverage and probability inequality, those certified native choices increase risky choice in the deaths frame at the population level | `MindFormal.result_16_18_population_L47` [MindFormal/Chapters/Ch13.lean:611](MindFormal/Chapters/Ch13.lean#L611) |
