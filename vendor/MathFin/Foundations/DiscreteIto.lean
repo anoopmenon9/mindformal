@@ -2,7 +2,7 @@
 The MindFormal project's own proof of the standard discrete Itô identity, written for the project
 on 2026-10-07 from the mathematics. Its definition and theorem keep the names and statements the
 other modules of this folder use (see NOTICE). Released under the MindFormal project's
-licence.
+license.
 -/
 module
 
