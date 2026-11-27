@@ -55,7 +55,7 @@ theorem inverse_bank {m c : ℝ} (hm : m ≠ 0) (hc : c ≠ 0) (v : I → ℝ) :
 
 omit [Nonempty I] in
 /-- The nonnegative-delivery condition is necessary and sufficient,
-pointwise; on a finite catalogue this is the printed minimum test. -/
+pointwise; on a finite catalog this is the printed minimum test. -/
 theorem inverse_nonnegative {m c : ℝ} (hm : 0 < m) (hc : 0 < c) (v : I → ℝ) (i : I) :
     0 ≤ inverseDose m c v i ↔ (1 - c / m) * mean v ≤ v i := by
   have hid : inverseDose m c v i * c = v i - (1 - c / m) * mean v := by

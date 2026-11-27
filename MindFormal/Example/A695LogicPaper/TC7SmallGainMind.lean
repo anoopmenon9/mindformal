@@ -57,7 +57,7 @@ theorem small_admission {ν lam : ℚ} (hν : 0<ν) (hlam : 0<lam)
     ((smallData ν lam).admission (smallData_admissible hν hlam) hn)
     ε hε _ (hK.comp (LipschitzWith.eval ()))
 
-/-- Both response deficits are small. Auxiliary rows have cancelling
+/-- Both response deficits are small. Auxiliary rows have canceling
 inhibition of the cue, so that suppressing the context later also removes
 their transformed read inputs from the common pool. -/
 def fullDeficit (i : Fin 6) : ℝ :=

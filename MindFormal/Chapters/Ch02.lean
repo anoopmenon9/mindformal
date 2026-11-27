@@ -870,7 +870,7 @@ theorem result_02_18_clause_5 (C : AdmittedFrozen Ω N n T Λ J) (k : ℕ)
 
 /-- 02.15 clause 1; ORDER O04. Admission-and-adapter: CF, CB, admitted frozen applications for the
 forward- and backward-eligible opportunity populations, each with its verified reference and
-corridor control. Own conditions: action slots kF, kB; distinct neighbouring words forward,
+corridor control. Own conditions: action slots kF, kB; distinct neighboring words forward,
 backward; measurable opportunity events EF, EB of masses aF, aB, with corridor failure at most
 aF eps and aB eps on them (hbadF, hbadB); the opportunity margin (aF+aB)(1-eps)>1; in each
 population a target window WF, WB from phase p to U for the forward word (output read equal to
@@ -2415,7 +2415,7 @@ open Set MeasureTheory ProbabilityTheory
 open scoped NNReal
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- 02.20.11; ORDER L78, catalogue appendix F, substantive clause of an M entry.
+/-- 02.20.11; ORDER L78, catalog appendix F, substantive clause of an M entry.
 Admission-and-adapter hypotheses: a measurable sample space, its original
 independent Brownian ground, and completion of ambient null sets at F0 for
 the solver's common extension. Primitive source hypotheses are all fields of
@@ -2705,7 +2705,7 @@ open Set MeasureTheory
 calculator/jacket/background load, positive sigma/nu/g/S, Q>S, P_H>P_L,
 positive targets, finite positive common read headrooms, and high-condition
 N deadline. Low-condition N deadline is derived. F's coefficient calibration
-and all competing-output exclusions concern the labelled held calculation.
+and all competing-output exclusions concern the labeled held calculation.
 C evaluates M1 at the declared reference preparations for every content,
 identifies the same instance's sigma/nu/g, complete value-bank output read,
 output mask and bar, and retains G/N as outputs. No admission property is

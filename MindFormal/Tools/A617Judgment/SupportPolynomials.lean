@@ -3,7 +3,7 @@ import MindFormal.Tools.A617Judgment.EpisodeAveragedCoordinates
 import MindFormal.Tools.A617Judgment.SupportComparison
 set_option linter.style.header false
 
-/-! The complete affine slow system on the labelled saturated-training
+/-! The complete affine slow system on the labeled saturated-training
 branch of S12. Primary and background coordinates are retained as zero
 baseline filters, rather than removed from the native bank. -/
 namespace MindFormal.A617Judgment.SupportLearning

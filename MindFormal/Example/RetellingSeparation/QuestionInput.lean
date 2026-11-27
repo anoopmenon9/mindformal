@@ -28,7 +28,7 @@ theorem first_action_release (H : ℝ) (hH : 0 ≤ H) :
     (initial_clocks s hs G hG use sourceQuery high ω H hH).2
   simpa only [zero_add,action_pause] using h
 
-/-- Strict-past feedback sees exactly the acknowledgement through the
+/-- Strict-past feedback sees exactly the acknowledgment through the
 first action release. An action at 100 is excluded at time 100 itself. -/
 theorem question_past_count (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) 100) :
     nextIndex (actionPast t (((ℛ).toFinite t.toNNReal).coupledHistory false).val)=1 := by

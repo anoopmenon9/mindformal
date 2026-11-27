@@ -35,7 +35,7 @@ theorem family_field {C : Type*} [Fintype C] [DecidableEq C] {σ : ℝ}
 
 /-! ### The (AC7) field -/
 
-/-- An (AC7) complete field for a catalogue of outcome probabilities: floor
+/-- An (AC7) complete field for a catalog of outcome probabilities: floor
 `1/2`, one neutral background with support `9/2`, and outcome supports `1+4p`. -/
 def ac7Field {m : ℕ} (ps : Fin m → ℝ) (hps : ∀ i, 0 ≤ ps i) : Field (Fin m ⊕ Unit) (1 / 2) where
   z := Sum.elim (fun i ↦ 1 + 4 * ps i) (fun _ ↦ 9 / 2)
@@ -120,7 +120,7 @@ theorem gain_ratio {A P0 D ms : ℝ} (hA : 0 < A) (hP0 : 0 < P0) (hD : 0 ≤ D) 
   simp only [gainCurve]
   field_simp
 
-/-- (AO6) at the (AC7) field: the actual-catalogue pair as a condition on `ζ`,
+/-- (AO6) at the (AC7) field: the actual-catalog pair as a condition on `ζ`,
 ties at both ends and failure outside; and the common-binary range. -/
 theorem ac7_zeta {Gh Gs ζ : ℝ} (hGs : 0 < Gs) (hζ : 0 ≤ ζ)
     (hR : Gh / Gs = 5 * (1 + ζ) / (1 + 5 * ζ)) :

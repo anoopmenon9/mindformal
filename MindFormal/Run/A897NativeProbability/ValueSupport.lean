@@ -67,7 +67,7 @@ variable [IsProbabilityMeasure μ] {E J : Type*} [MeasurableSpace E] [Fintype J]
   {Bv : J → ℝ≥0 → Ω → ℝ}
 
 /-- First native consumer of the joint-independence and nonuniform
-positive-fibre argument. Primitive environment-dependent Wiener tubes
+positive-fiber argument. Primitive environment-dependent Wiener tubes
 meet SOME finite native state/input localization with positive mass.
 No native success, word, silence, or positive base is supplied or concluded. -/
 theorem localized_frozen_value_tube_positive

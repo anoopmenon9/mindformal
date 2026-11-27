@@ -16,7 +16,7 @@ def pattern {Z : Type*} (regions : Fin 4 → Set Z) (z : Z) : Fin 4 → Bool := 
 def cell {Z : Type*} (regions : Fin 4 → Set Z) (b : Fin 4 → Bool) : Set Z :=
   ⋂ j, if b j then regions j else (regions j)ᶜ
 
-/-- KM1.1: the intersection is exactly the fibre of the pattern map. -/
+/-- KM1.1: the intersection is exactly the fiber of the pattern map. -/
 theorem cell_iff {Z : Type*} (regions : Fin 4 → Set Z) (b : Fin 4 → Bool) (z : Z) :
     z ∈ cell regions b ↔ pattern regions z = b := by
   classical
@@ -36,7 +36,7 @@ def probabilityResidual (P : ℝ) : ℝ := rise 1 3 * (13 / (5 * P) - 1 / 5) - 2
 def utilityResidual (P δ : ℝ) : ℝ := (P - 4) / 100 + 3 * δ / 5
 def need (δ : ℝ) : Fin 2 → ℝ := ![1 / 5 + δ, 1 / 10 + δ]
 
-/-- An explicit open neighbourhood of KM1.3, including a positive full pool
+/-- An explicit open neighborhood of KM1.3, including a positive full pool
 floor P - 59/20. Its bounds are independent of the requested bits. -/
 def neighbourhood (α P δ : ℝ) : Prop :=
   (0 < α ∧ α < 1 / 50) ∧ (299 / 100 < P ∧ P < 301 / 100) ∧ (0 < δ ∧ δ < 1 / 50)
@@ -50,7 +50,7 @@ theorem horizon_bounds : (9 / 10 : ℝ) < rise 1 3 ∧ rise 1 3 < 1 := by
     linarith
   · exact (rise_bounds (by norm_num : (0 : ℝ) < 1) (by norm_num : (0 : ℝ) < 3)).2
 
-/-- Every point of the displayed neighbourhood has a positive floor, three
+/-- Every point of the displayed neighborhood has a positive floor, three
 positive targets, positive requirements and both deadlines strictly met. -/
 theorem neighbourhood_holds {α P δ : ℝ} (h : neighbourhood α P δ) :
     0 < P ∧ 0 < P - 59 / 20 ∧ 0 < (7 / 20 : ℝ) / P - 1 / 10 ∧
@@ -119,7 +119,7 @@ theorem utility_margin (P δ : ℝ) :
   ring
 
 /-- At KM1.3 all three residuals vanish, both original passage times equal
-log 2, the deadline is met, and the centre lies in the explicit neighbourhood. -/
+log 2, the deadline is met, and the center lies in the explicit neighborhood. -/
 theorem centre :
     neighbourhood (rise 1 3 / 60) 3 (1 / 60) ∧
     logicResidual (rise 1 3 / 60) 3 = 0 ∧ probabilityResidual 3 = 0 ∧

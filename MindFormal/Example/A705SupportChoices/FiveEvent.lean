@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 the history on which all five realizations exist from the prepared start and every
 innovation stays within `10⁻⁸` through `441` has probability at least `1 - 10⁻⁹`; on it every
 mind makes the four requested acts, carries its compared contrast to the free release within
-`1/16` of FM1.3's, and commits freely to the act that contrast favours; the world then
+`1/16` of FM1.3's, and commits freely to the act that contrast favors; the world then
 retains those free commitments. -/
 
 namespace MindFormal.A705SupportChoices
@@ -182,7 +182,7 @@ theorem retained_after {X : FiveSetup} {ω : Ω} {a : Fin 5} {t4 : ℝ} (ht4 : t
 
 /-- THE ENCOUNTER'S OUTCOME. On the good history every mind makes the four requested
 acts through the native gate, carries its compared contrast to the free release within
-`1/16` of FM1.3's, commits freely to the act that contrast favours, and the world retains
+`1/16` of FM1.3's, commits freely to the act that contrast favors, and the world retains
 every mind's free commitment for the next cycle. -/
 theorem five_outcome (X : FiveSetup) (heX : X.e ≤ 1 / 10 ^ 12) :
     ∃ good : Set Ω, MeasurableSet good ∧ 1 - 1 / 10 ^ 9 ≤ μ.real good ∧ ∀ ω ∈ good, ∀ a : Fin 5,

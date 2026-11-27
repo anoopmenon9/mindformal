@@ -45,7 +45,7 @@ with `ε_x = C.error`, `ε_O = C.scoreError false`, `ε_Y = C.scoreError true`:
   `max(ε_x, ε_Y)`) stays below minus the error on the window; no rival is vacuous.
 * RP15 on every native IV/V guard and every activity: the censored shifted-level
   bracket, infinity for an empty hitting set, and `|t_hit - t_ref| ≤ ε/m` under a
-  slope `m > 0` on the whole radius-`ε/m` neighbourhood inside `[0,H]` with no
+  slope `m > 0` on the whole radius-`ε/m` neighborhood inside `[0,H]` with no
   earlier lower-shifted hit.
 * RP16 on the actual activity whose reference is RP1's with a constant evaluated
   target `T` (`x₀ < ϑ - ε_x`, `ϑ + ε_x < T`, `t₊ ≤ H`): `t₋ ≤ t_hit ≤ t₊`.

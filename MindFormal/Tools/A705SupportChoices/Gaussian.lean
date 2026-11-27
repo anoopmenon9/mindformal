@@ -3,7 +3,7 @@ import MindFormal.Tools.A705SupportChoices.Retained
 set_option linter.style.header false
 set_option linter.style.longLine false
 
-/-! 19.16 §5, FM1.7: the named scalar comparison with retained independent centred
+/-! 19.16 §5, FM1.7: the named scalar comparison with retained independent centered
 Gaussian contrast increments of variance `ς²` per block, from a deterministic
 preparation. -/
 
@@ -19,7 +19,7 @@ def sqNN (x : ℝ) : ℝ≥0 := ⟨x ^ 2, sq_nonneg x⟩
 
 @[simp] theorem sqNN_coe (x : ℝ) : (sqNN x : ℝ) = x ^ 2 := rfl
 
-/-- Finite weighted sums of independent centred Gaussians are centred Gaussian with
+/-- Finite weighted sums of independent centered Gaussians are centered Gaussian with
 the summed weighted variance. -/
 theorem weighted_gaussian (ξ : ℕ → Ω → ℝ) (v : ℝ≥0)
     (hξ : ∀ k, HasLaw (ξ k) (gaussianReal 0 v) μ) (hind : iIndepFun ξ μ) (c : ℕ → ℝ)

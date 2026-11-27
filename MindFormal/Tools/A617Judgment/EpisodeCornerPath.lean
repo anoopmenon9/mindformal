@@ -2,7 +2,7 @@ import MindFormal.Tools.A617Judgment.EpisodeFastResolvent
 import MindFormal.Tools.A617Judgment.EpisodeRowMatrix
 set_option linter.style.header false
 
-/-! A continuous finite-parameter route to the labelled NC1 corner.
+/-! A continuous finite-parameter route to the labeled NC1 corner.
 For t>0 its settings are nu=U=1/t and beta=1-t^2. The value at zero
 is used only to choose strictly positive finite settings. -/
 namespace MindFormal.A617Judgment.Episodes

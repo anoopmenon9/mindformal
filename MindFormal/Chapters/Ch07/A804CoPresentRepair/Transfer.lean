@@ -14,7 +14,7 @@ open scoped NNReal BigOperators
 
 variable {H : ℝ≥0} {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 
-/-- Any box constant valid on the δ-neighbourhood of a proposed physical
+/-- Any box constant valid on the δ-neighborhood of a proposed physical
 reference closes the complete empty-record corridor (both writers, III, D4,
 reflection) at 2b exp(2LH). -/
 theorem box_quiet_corridor (D : PhysicalCouplingData H N n T Λ)

@@ -1414,7 +1414,7 @@ namespace MindFormal
 
 /-- 25.1.24, L71. P: homogeneous positive primitive rates, original Brownian
 experiment, finite f/p/t/q calendar and query. E: the printed flat-gain,
-neutral-delivery, scalar value-independent corner; T1's labelled activity
+neutral-delivery, scalar value-independent corner; T1's labeled activity
 reference and T2/T3's computed strict matrix/pool/read margins. The ordered
 reference traces and complete T1 writers are calculated. T2 closes its own
 cap on the actual noisy path and T3 derives the subsequent finite read with

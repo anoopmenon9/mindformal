@@ -73,7 +73,7 @@ def goal_16_20_6 (E : StateExperiment Ω N n T Λ J) (endTime : ℝ≥0)
     (H1 H2 : ℝ) (winner : Fin 2 → Fin N) (q1 q2 : ℝ) : Prop :=
   paired_choices E endTime H1 H2 (winner 0) (winner 1) q1 q2
 
-/-- The actual finite catalogue and carried-state grid, not a continuous
+/-- The actual finite catalog and carried-state grid, not a continuous
 or noiseless price. Cell indices are loss/gain and unlikely/likely. -/
 def goal_16_19_1 {M : ℕ} (E : StateExperiment Ω N n T Λ J) (endTime : ℝ≥0)
     (slot : Fin M → ℕ)

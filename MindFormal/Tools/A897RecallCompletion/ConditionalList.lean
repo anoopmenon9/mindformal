@@ -4,8 +4,8 @@ import Mathlib.Probability.ConditionalProbability
 set_option linter.style.header false
 set_option linter.style.longLine false
 
-/-! Assignment fibres retain the initial cutoff CDF by independence.
-The conditional failure mass is charged on each fibre, before averaging. -/
+/-! Assignment fibers retain the initial cutoff CDF by independence.
+The conditional failure mass is charged on each fiber, before averaging. -/
 namespace MindFormal.A897RecallCompletion
 noncomputable section
 open Set MeasureTheory ProbabilityTheory

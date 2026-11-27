@@ -274,7 +274,7 @@ theorem averaged_full_derivative
   exact fun i ↦ ⟨hw i, hshare i, fun hb ↦ clipped_derivative (hshare i) hb⟩
 
 /-- Two positive coholding episode types give an actual averaged matrix/source
-instance. Varying their masses changes the equilibrium rather than cancelling. -/
+instance. Varying their masses changes the equilibrium rather than canceling. -/
 theorem averaged_frequency_case (v : ℝ) :
     let mass := fun e : Bool ↦ if e then v else 1-v
     let gain := fun _ : Bool ↦ (1:ℝ)

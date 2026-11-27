@@ -2,7 +2,7 @@ import MindFormal.Example.PageReductions.TellingCalendar
 import MindFormal.Example.PageReductions.FadingWord
 set_option linter.style.header false
 
-/-! T1's labelled instantaneous-activity comparison. The actual finite-rate
+/-! T1's labeled instantaneous-activity comparison. The actual finite-rate
 matrix and read are enclosed separately by T2/T3. -/
 namespace MindFormal.PageReductions.Telling
 noncomputable section

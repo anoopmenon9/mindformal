@@ -11,7 +11,7 @@ open ItoFiltration
 variable {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 
 /-- OC1.10 for the native gap as the registered threshold varies. The
-neighbourhood is exactly the source's interior matched-total preparation. -/
+neighborhood is exactly the source's interior matched-total preparation. -/
 theorem held_native_threshold {Ω J : Type*} [mΩ : MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {ℱ : Filtration ℝ≥0 mΩ}
     {B : J → ℝ≥0 → Ω → ℝ} (hB : BrownianFiltration μ ℱ B) (j : J)

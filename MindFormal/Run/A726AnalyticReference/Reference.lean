@@ -11,7 +11,7 @@ set_option linter.style.longLine false
 G19, the complete analytic reference across its native release and event history (RC9.9,
 RC10.4). A noise-free admitted mind (zero additive driver) is run on finitely many blocks. On
 block ℓ the complete I–III/D4 field, at the native mode and received input of the listed record,
-is analytic on its patch with RC9.9's convergence certificate; each patch's centre is the carried
+is analytic on its patch with RC9.9's convergence certificate; each patch's center is the carried
 endpoint of the previous one; every listed release fires at once with its eligible, largest-score,
 fixed-priority winner, and after the listed events no content qualifies. Then the mind's own
 coupled reference (`PhysicalCouplingData.coupledPath`, with its own two native records) is on each
@@ -27,7 +27,7 @@ attribute [local instance] Classical.propDecidable
 variable {H : ℝ} {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 
 /-- The corner's data: the blocks, the listed native record of both clocks (false: action,
-true: focus), and each patch's coefficient array, centre and certificate constants. -/
+true: focus), and each patch's coefficient array, center and certificate constants. -/
 structure CornerData (N n : ℕ) (T Λ : Type*) where
   blocks : ℕ
   time : ℕ → ℝ
@@ -59,7 +59,7 @@ end CornerData
 /-- The analytic native-release corner for a mind D (RC9.9, RC10.4), its named conditions:
 blocks from 0 to H; on each, RC9.9's convergence certificate for its patch, a block shorter than
 2R, the complete drift at the listed input and native mode equal to the patch's series on its
-real polydisc, and the input and mode continuous; the first centre is the start and each next one
+real polydisc, and the input and mode continuous; the first center is the start and each next one
 the carried endpoint; every listed release (the k-th at k pauses) fires with an eligible winner of
 largest score and fixed priority, read on the evaluated state; after the listed events no content
 qualifies through H. -/
@@ -115,7 +115,7 @@ def responseReference (D : PhysicalCouplingData H N n T Λ) (hD : D.driver = 0)
       (physical_response_spec D h).2.2.choose D.start.val w) hD
     exact e.symm.trans (physical_response_spec D h).2.2.choose_spec
 
-/-- On one block, a verified reference starting at the patch's centre is the patch's series. -/
+/-- On one block, a verified reference starting at the patch's center is the patch's series. -/
 theorem block_series {d : MindDriftData (Fin N) n T Λ} (hd : PhysicalCoefficientRegularity d)
     {H' : ℝ≥0} (R : LearningReference d H') {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ H')
     {c : ℕ → (CoordinateIndex (Fin N) n T Λ → ℕ) → CoordinateIndex (Fin N) n T Λ → ℝ}

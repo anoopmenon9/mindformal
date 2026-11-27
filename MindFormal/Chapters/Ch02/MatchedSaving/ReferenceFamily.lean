@@ -8,7 +8,7 @@ open Set MeasureTheory
 open scoped BigOperators
 variable {Ω : Type*} [MeasurableSpace Ω] {N : ℕ}
 
-/-- M1--M5's labelled calculation. Its pool contains every content,
+/-- M1--M5's labeled calculation. Its pool contains every content,
 including both price accounts and all remaining background. Its scores are
 the held reference output reads (masked below the bar for nonoutputs), not
 live stochastic scores. Initial release zero is the eligible native clock.

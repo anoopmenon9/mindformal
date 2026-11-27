@@ -5,7 +5,7 @@ set_option linter.style.header false
 
 /-! Differentiation of the expectation of a stopped drift integral. The
 stop is allowed to approach zero over the sample space; positivity is only
-pathwise, and domination comes from the stopped neighbourhood. -/
+pathwise, and domination comes from the stopped neighborhood. -/
 namespace MindFormal
 noncomputable section
 open MeasureTheory Set Filter Topology

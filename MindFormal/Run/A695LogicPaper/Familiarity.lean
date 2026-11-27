@@ -43,7 +43,7 @@ theorem familiarity_separation
   have hh := familiarity_budget P₀ P₁
   exact ⟨by linarith,by linarith⟩
 
-/-- The source's less-practised ordinary comparison transfers with its
+/-- The source's less-practiced ordinary comparison transfers with its
 printed complete certificate and reference calibration. It increases
 agreement while strictly decreasing premise-based justification. -/
 theorem familiar_corner

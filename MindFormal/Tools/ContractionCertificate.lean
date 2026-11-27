@@ -259,7 +259,7 @@ noncomputable def weightMap {S : Type u} (w : S → ℚ) : (S → ℝ) →L[ℝ]
     weightMap w z i = w i * z i := by
   simp [weightMap]
 
-/-- 02.20: a coordinate of a point in the weighted tube is within r/w of the centre's. -/
+/-- 02.20: a coordinate of a point in the weighted tube is within r/w of the center's. -/
 theorem abs_sub_le_of_weightMap {S : Type u} [Fintype S] {w : S → ℚ} {z c : S → ℝ} {r : ℝ}
     (hz : ‖weightMap w (z - c)‖ ≤ r) {i : S} (hw : (0 : ℝ) < w i) : |z i - c i| ≤ r / w i := by
   rw [le_div_iff₀ hw]

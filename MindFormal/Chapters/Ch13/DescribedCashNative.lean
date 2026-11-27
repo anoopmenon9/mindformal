@@ -76,7 +76,7 @@ include E M endTime hend H cap hcap0 hcap hstep R A hA ε hε d0 b L residual in
   range hrange hd0 hb hL hresidual hinputBill hinitial hcarry m hm hbudget hlocal hgeometry G hV
   hloading hroom LO hLO hread
 
-/- Every finite, possibly adaptive, catalogue is answered by the original
+/- Every finite, possibly adaptive, catalog is answered by the original
 native race. Only answers outside the complete comparator's error band are
 forced; answers within the band may take either binary value. -/
 variable {C : Type*}

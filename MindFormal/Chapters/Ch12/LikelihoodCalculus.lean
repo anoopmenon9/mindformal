@@ -20,7 +20,7 @@ uniquely solved supports; capacity alone is equivalent to algebraic support
 feasibility, not acquisition. The actual complete-pool split for any injective
 physical naming and the zero/inactive cutoff equivalence are included.
 Zero-probability ports remain in the unreported load when the positive atoms
-are selected. Empty catalogues cannot satisfy the positive unit-mass premises.
+are selected. Empty catalogs cannot satisfy the positive unit-mass premises.
 Sequential questions have separate pools; externally summing atoms creates
 no extra physical names. Neither invokes this simultaneous-name hypothesis.
 All statements concern settled targets, not arbitrary noisy activity values. -/

@@ -2,7 +2,7 @@ import MindFormal.Example.ChanceControls.Targets
 set_option linter.style.header false
 
 /-! The additional fraction numerals have a literal positive input code
-in both labelled preparations. Money is already represented by the common
+in both labeled preparations. Money is already represented by the common
 prize input code. No arithmetic answer is a response-law premise. -/
 namespace MindFormal.ChanceControls.Native
 noncomputable section

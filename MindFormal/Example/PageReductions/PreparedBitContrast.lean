@@ -1,7 +1,7 @@
 import MindFormal.Example.PageReductions.PreparedBitPaths
 set_option linter.style.header false
 
-/-! PAGE1 A6: both complete value equations, their cancelling common noise,
+/-! PAGE1 A6: both complete value equations, their canceling common noise,
 and the exact pair of retained contrasts on every finite horizon. -/
 namespace MindFormal.PageReductions.NativeBit
 noncomputable section

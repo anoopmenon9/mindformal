@@ -23,7 +23,7 @@ def witness (l p u : Bool) : Fin 3 → ℝ :=
     pointPool p,
     (4 - pointPool p) / 60 + (if u then 1 / 2000 else -1 / 2000)]
 
-/-- Each of the eight explicit points lies in the same open neighbourhood,
+/-- Each of the eight explicit points lies in the same open neighborhood,
 so all target, floor and deadline checks apply to every witness. -/
 theorem witness_neighbourhood (l p u : Bool) :
     neighbourhood (witness l p u 0) (witness l p u 1) (witness l p u 2) := by
@@ -40,7 +40,7 @@ theorem witness_pattern (l p u : Bool) :
     norm_num [pattern, comparisonRegions, witness, pointPool,
       logicResidual, probabilityResidual, utilityResidual] <;> linarith
 
-/-- Exactly eight patterns occur in the neighbourhood: a pattern occurs
+/-- Exactly eight patterns occur in the neighborhood: a pattern occurs
 if and only if its Nash and utility bits agree. -/
 theorem patterns_exact (b : Fin 4 → Bool) :
     (∃ x : Fin 3 → ℝ, neighbourhood (x 0) (x 1) (x 2) ∧

@@ -105,7 +105,7 @@ theorem result_15_9_value_presence_accounting
         G.dp t i = ∑ l : Λ, G.data.presenceDerivative (G.r t i) l * G.data.rate l * (G.x t i - G.r t i l) :=
   @MindFormal.Judgment.value_accounting_own Ω _inst N n T Λ J _inst_1 _inst_2 _inst_3 E ω t ht i b a
 
-/-- 15.9; ORDER L31. E,omega,t give one actual own-noise state; the finite catalogue and label,pi
+/-- 15.9; ORDER L31. E,omega,t give one actual own-noise state; the finite catalog and label,pi
 declare the event instrument. chi,hChi fix a positive linear unit. Probability is equivalent to
 exhaustive activity sum chi, and calibration is equivalent to every activity chi*pi. Distinct
 exhaustive physical events are the declared interpretation, not inferred from content names.
@@ -157,7 +157,7 @@ theorem result_15_9_settled_calibration
 /-- 15.9; ORDER L31. The finite probability array pi is normalized (hPi) and strictly positive
 (hPiPos); chi,hChi fix a positive unit, L,hL the positive complete unreported load, and Z,hZ
 nonnegative supports. The settled target calibration iff gives the exact full capacity
-inequality and every required support. It applies to the binary catalogue and to m alternatives,
+inequality and every required support. It applies to the binary catalog and to m alternatives,
 and assumes no acquisition. Named parameters and hypotheses: `A`, `_inst`, `χ`, `g`, `L`, `hχ`,
 `hL`, `π`, `Z`, `hπ`, `hπpos`, `hZ`. Existing proof: Judgment.positive_support_iff. -/
 @[clause "15.9" 10 11]
@@ -753,7 +753,7 @@ open scoped BigOperators NNReal
 attribute [local instance] Classical.propDecidable
 set_option linter.style.longLine false
 
-/-- 15.15.3; L45. P: nu, the complete original pool P and favoured/rival transformed
+/-- 15.15.3; L45. P: nu, the complete original pool P and favored/rival transformed
 supports Zf,Zr, retained-cost dose d, initial requirement c, fee coefficient gamma,
 common drive addition h, fixed confidence scale F and cue/key probability p.
 E: positive rate and pool, ordered positive answer branches, and 0<c+gamma*d<Tf.
@@ -2105,7 +2105,7 @@ time, maximal score and priority are the original native race, with its
 actual release; its drive, target, rival-pool and both-writer changes are
 derived. The recipient is arbitrary, so these routes apply to planning or
 delay. This asserts the source's conditional mechanisms, not a universal
-favourable sign for arbitrary vector changes or a population report gap. -/
+favorable sign for arbitrary vector changes or a population report gap. -/
 @[clause "15.14" 4]
 theorem result_15_14_vector_value_routes_L59
     {Ω : Type*} [MeasurableSpace Ω] {N n : ℕ} {T Λ J : Type*}

@@ -16,7 +16,7 @@ variable {A Ω : Type*} [Fintype A] [MeasurableSpace Ω]
   {N n : A → ℕ} {T Λ J : A → Type*}
 
 /-- 15.9.36, J14. P: any finite signed battery of existing actual runs R,
-each with its own catalogue, mind, horizon and complete comparison pools;
+each with its own catalog, mind, horizon and complete comparison pools;
 the original grounds have the declared common probability coupling μ.
 The read index K selects questions, coordinates and times; several reads
 of one run share its enclosure, paying that run's failure bill only once.
@@ -53,7 +53,7 @@ theorem j14_contrast {K : Type*} [Fintype K]
   Contrast.event μ δ hvalid hχ htime
 
 /-- 15.9.38, J14. P: separately elicited actual questions R, with separate
-content catalogues, complete reference pools, original histories and valid
+content catalogs, complete reference pools, original histories and valid
 enclosures hvalid; μ is only the coupling needed to discuss a joint event.
 E: δ is each question's complete failure bill, χ is the declared positive
 unit, and htime bounds each selected finite read. U: none. Every coordinate

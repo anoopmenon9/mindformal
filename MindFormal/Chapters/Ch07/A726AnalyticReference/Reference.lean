@@ -20,12 +20,12 @@ received input read from its own action record. H (the corner, `AnalyticCorner`)
 blocks from 0 to H; on each, the complete field at the listed input and native mode is the patch's
 absolutely convergent series on the real polydisc, with RC9.9's certificate (radii 2R, 2R_s,
 norm K, state Lipschitz L, 2RK < R_s, 2RL < 1), a block shorter than 2R, input and mode continuous;
-the first centre is the start and each next one the carried endpoint; every listed release (the
+the first center is the start and each next one the carried endpoint; every listed release (the
 k-th at k pauses) fires with an eligible winner of largest score and fixed priority on the
 evaluated state; after the listed events no content qualifies. C (RC9.9): the mind's own coupled
 reference has exactly the listed native records and is on each block the evaluated series
-Σ s_m (t - τ_ℓ)^m with s₀ the centre and s_{m+1} the finite recursion of RC9.9; it converges for |w| < 2R, solves the field's
-equation there within |w|K of the centre, ‖s_m‖ ≤ 2RK/(2R)^m and the remainder after degree m is at
+Σ s_m (t - τ_ℓ)^m with s₀ the center and s_{m+1} the finite recursion of RC9.9; it converges for |w| < 2R, solves the field's
+equation there within |w|K of the center, ‖s_m‖ ≤ 2RK/(2R)^m and the remainder after degree m is at
 most 2RK(|w|/2R)^{m+1}/(1-|w|/2R). C (RC9.10): for a cohort differing only in a uniform awareness
 threshold α ∈ [α_lo, α_hi] of EQUATIONS' IV reads, each member in the corner, every member has the
 same evaluated reference and records; if the computed target is at least the target activity
@@ -95,7 +95,7 @@ lists no new act, the auxiliary pre-act test continuation with the input D10 spe
 record. H (`AnalyticCorner`): finitely many patches from 0 to H, each with the complete field at the
 listed input and native mode equal to its absolutely convergent series on the real polydisc, the
 holomorphic bound K and state Lipschitz L on |w| ≤ 2R, ‖s - s⁰‖ ≤ 2R_s, 2RK < R_s, 2RL < 1, a patch
-shorter than 2R, input and mode continuous, the first centre the entering state and each next one
+shorter than 2R, input and mode continuous, the first center the entering state and each next one
 the carried endpoint; IV's and V's listed winners qualify at their known releases with largest score
 and fixed priority on the evaluated state, and after them no content qualifies. C: the mind's own
 coupled reference has exactly the listed native records and on each patch is the evaluated series

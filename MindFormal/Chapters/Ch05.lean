@@ -1239,7 +1239,7 @@ theorem result_05_26_clause_2_hw3 (experiment : AdmittedExperiment Ω N n T Λ J
   result_05_26_clause_2_hw3_general experiment.toNoise z j l ht hρ hρΔ
 
 /-- 05.26 clause 2 (HW4); ORDER O01. Admission-and-adapter: Ω, T, Λ, J,
-experiment (admitted binding β). Own conditions: the labelled writing
+experiment (admitted binding β). Own conditions: the labeled writing
 comparison with fixed presences C and activities X over a finite content type,
 receiver activity X_i (receiver), fixed drive e_i (input), constant gain M0 and
 row damping d_i=βX_i+(1-β)ΣC_jX_j>0 (hd). Supplied step: none. Conclusion: the
@@ -3472,7 +3472,7 @@ piece-to-content code (distinct pieces are distinct placement contents); the ret
 configurations, a finite set of configuration indices, each configuration c with its set F_c of
 correct pieces; the placement acts at native slots, and on the reference of every draw the placement
 labels the decoder reads from the retained configurations: each label a piece of the retained union
-(the recall policy places only retained configurations' pieces, no extra guess), no piece labelled
+(the recall policy places only retained configurations' pieces, no extra guess), no piece labeled
 twice (the sensed record of a completed placement excludes it from the next), and at least as many
 placement slots as pieces in the union; on the reference of every draw of the corridor event each
 label a target window with its slot released inside it (the learned sequential placement guards); an
@@ -3542,7 +3542,7 @@ piece-to-content code (distinct pieces are distinct placement contents); the ret
 configurations, a finite set of configuration indices, each configuration c with its set F_c of
 correct pieces; the placement acts at native slots, and on the reference of every draw the placement
 labels the decoder reads from the retained configurations: each label a piece of the retained union
-(the recall policy places only retained configurations' pieces, no extra guess), no piece labelled
+(the recall policy places only retained configurations' pieces, no extra guess), no piece labeled
 twice (the sensed record of a completed placement excludes it from the next), and at least as many
 placement slots as pieces in the union; on the reference of every draw of the corridor event each
 label a target window with its slot released inside it (the learned sequential placement guards); an
@@ -5938,7 +5938,7 @@ corridor the gap stays strictly negative throughout0..40epsilon, so its window
 first-help time is infinity. In particular that time has no almost-everywhere
 constant value even with this entire received calendar and initial state fixed.
 Construct the second control by holding incoming item rows at zero and all
-activities at their initial values, cancelling the COMPLETE II drift through
+activities at their initial values, canceling the COMPLETE II drift through
 relation primitives. The two separate values solve full III exactly with zero
 value-control derivative; their unequal rates1 and2 remain. All inverse-loading
 control derivatives have finite L2 energy. The exact full I--III/D4 forcing,

@@ -37,8 +37,8 @@ theorem result_15_17_1_L525 {Ω A J D : Type*} [mΩ : MeasurableSpace Ω]
     NativeExpectationRepair.ActivityConclusions E a χ label F :=
   NativeExpectationRepair.activity_conclusions E a hχ label F
 
-/-- 15.17.2; L525. P: a labelled noise-free settled comparison x=T for one
-complete catalogue A+B, positive named probabilities of total one, chi>0,
+/-- 15.17.2; L525. P: a labeled noise-free settled comparison x=T for one
+complete catalog A+B, positive named probabilities of total one, chi>0,
 nonnegative transformed supports and cutoff, actual unreported load
 L=sigma+sum_B Z>0, and chi+|A|g<1. E: CompleteSettledConclusions computes
 the unique benchmark with that actual load, proves the full clipped residual,

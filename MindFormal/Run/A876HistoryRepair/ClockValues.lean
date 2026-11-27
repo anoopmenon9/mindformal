@@ -23,7 +23,7 @@ theorem clock_driver_coordinates {Ω : Type*} [MeasurableSpace Ω]
     simp [ConstantNoise.driver,constantLoading,ConstantInstanceNoise.noise,
       clockConstant,clockData,Fin.sum_univ_succ]
 
-/-- III determines the noise-cancelled read on the actual run. The
+/-- III determines the noise-canceled read on the actual run. The
 equality of the two driver rows is primitive loading data, not a chosen
 value or event path. -/
 theorem clock_read_integral (R : PhysicalGlobalData 2 2 Unit Unit)

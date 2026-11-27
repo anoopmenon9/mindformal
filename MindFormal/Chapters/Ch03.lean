@@ -1349,13 +1349,13 @@ theorem result_03_19_clause_14 (experiment : AdmittedExperiment Ω N n T Λ J) (
 admitted rate ν). Own conditions: finitely many held options with values U, starts z, integrable
 time-varying targets a_j (hint) and requirements h in [0,∞] (an empty qualifying set is ∞); a
 highest-value option H (hU) whose start is at least every rival's (hstart: a common start or a
-favourable one), whose target is pointwise at least every rival's (htarget) and whose requirement
+favorable one), whose target is pointwise at least every rival's (htarget) and whose requirement
 is at most every rival's (hneed). Supplied step: none. Conclusion: at every time, any rival's
 qualification implies H's; hence every first selection at time t has H qualifying too and comes no
 later than H in the fixed order; and with the strictness or tie proviso, every less valuable rival
 placed before H in the fixed order qualifying only after H already has (H's strict advantage),
-while rivals after H need nothing (priority favourable at the relevant ties), the first
-selection, if any, has the highest value: favourable requirement, start and pointwise target
+while rivals after H need nothing (priority favorable at the relevant ties), the first
+selection, if any, has the highest value: favorable requirement, start and pointwise target
 orderings prevent a reversal of the held winner, whatever H's place in the fixed order. -/
 @[clause "03.19" 13]
 theorem result_03_19_clause_13 (experiment : AdmittedExperiment Ω N n T Λ J) {M : ℕ}
@@ -2192,7 +2192,7 @@ admitted rate ν, for the first three comparisons). Own conditions: none beyond 
 comparisons (option 0 is the more valuable H, option 1 the less valuable L unless stated; scores
 O=x+U read at bar ω; open search). Supplied step: none. Conclusion, four reversals of the held
 winner with the other relevant conditions retained: (i) unordered pushes: values (1/5,1/10) and
-bar 3/10 give the favourable requirements (1/10,1/5), yet targets (3/20,2/5) from rest make L act
+bar 3/10 give the favorable requirements (1/10,1/5), yet targets (3/20,2/5) from rest make L act
 first; (ii) an unequal start: targets (2/5,3/10) and the same requirements, but L starting at
 19/100 acts first; (iii) a score ordering different from the optimizer's: values v_H=(3/10,1/10),
 v_L=(1/10,0) with U=v₁-v₂ make H more valuable, the read x+v₁-3v₂ at bar 3/10 gives requirements
@@ -2206,7 +2206,7 @@ inverting its separable clock), (OC10b)'s bounds (1/10)(1-e^{-τ})≤x≤min{1/1
 the follower's held activity exactly zero through log(10/9); H is more valuable and needs less
 activity (1/400<1/200), yet the head qualifies first, at its clock time of 1/200, while the
 follower is still at zero; the head converges to 1/10, and the follower's target and activity to
-1/5, so the eventual target ordering favours H. -/
+1/5, so the eventual target ordering favors H. -/
 @[clause "03.19" 12]
 theorem result_03_19_clause_12 (experiment : AdmittedExperiment Ω N n T Λ J) :
     ((∃ t, FirstAt (fun j ↦ referenceActivity experiment.data.data.activity.ν

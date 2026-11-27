@@ -149,7 +149,7 @@ theorem result_16_13_3_L730 {Ω : Type*} [MeasurableSpace Ω] {N n : ℕ} {T Λ 
 
 /-- 16.13.4 (AO4). At `z∘ = 1, z_p = 4, L = 5, g = 2/25, χ = 21/50` the sure unit
 holds and the complete pools are 10, 11, 12, realized by complete (AC7) fields
-(floor 1/2, background 9/2, outcome supports `1 + 4p`) for every catalogue. The
+(floor 1/2, background 9/2, outcome supports `1 + 4p`) for every catalog. The
 weights are `w₂(.10, .11, .89) = 26/231, 28/231, 184/231`,
 `w₃(.10, .89, .01) = 11/126, 5/7, 1/63`. With every mention in its pool and
 `G0 = 0`, the actual pair holds exactly for `14/13 < G_h/G_s < 36/11`, the

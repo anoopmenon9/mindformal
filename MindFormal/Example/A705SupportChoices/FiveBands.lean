@@ -112,7 +112,7 @@ def FL (i : Fin 3) : ℚ :=
   pmin (etaQ * P.RL S i) (etaQ * P.RH S i) (P.ka + P.crossLo S i + P.sdLo S i) (P.ka + P.crossHi S i + P.sdHi S i)
 def FH (i : Fin 3) : ℚ :=
   pmax (etaQ * P.RL S i) (etaQ * P.RH S i) (P.ka + P.crossLo S i + P.sdLo S i) (P.ka + P.crossHi S i + P.sdHi S i)
-/-- The exact trace-derivative part: centre, half-width and error rate. -/
+/-- The exact trace-derivative part: center, half-width and error rate. -/
 def vc (i : Fin 3) : ℚ := (P.Vl i + P.Vh i) / 2
 def hw (i : Fin 3) : ℚ := (P.Vh i - P.Vl i) / 2 + pw
 def err (i : Fin 3) : ℚ := etaQ * P.hw i * P.RH S i * P.CDM S i

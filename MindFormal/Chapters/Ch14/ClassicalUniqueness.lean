@@ -13,7 +13,7 @@ attribute [local instance] Classical.propDecidable Classical.decEq
 
 /-- Representations of one complete weak order are related by a strictly
 increasing function on the attained range. In particular this proves the
-finite-catalogue result; an extension to unattained values is not claimed. -/
+finite-catalog result; an extension to unattained values is not claimed. -/
 theorem ordinal_uniqueness {C : Type*} (u v : C → ℝ)
     (order : ∀ i j, u i ≤ u j ↔ v i ≤ v j) :
     ∃ f : Set.range u → ℝ, StrictMono f ∧ ∀ i, f ⟨u i, i, rfl⟩ = v i := by

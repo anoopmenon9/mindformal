@@ -8,7 +8,7 @@ open scoped BigOperators
 
 /-- One positive cutoff, one fixed unit and one fixed rare-event support.
 Only the other content's support changes. The reverse example includes
-both an active under-read and a clipped under-read. These are labelled
+both an active under-read and a clipped under-read. These are labeled
 settled activity comparisons; no acquisition or noisy law is asserted. -/
 theorem positive_cutoff_countercases :
     let g : ℝ := 1 / 20

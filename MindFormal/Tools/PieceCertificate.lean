@@ -8,7 +8,7 @@ expressions in the state and some parameters. On [0,h] the approximate path and 
 polynomials with rational coefficients. The checker computes, by rational arithmetic only, a box
 holding every state within r of the path and every parameter within η of its polynomial; each
 field coordinate's Lipschitz constant on that box; and the defect at the M+1 points of a uniform
-grid, with the change between neighbouring points bounded by the polynomials' slopes and
+grid, with the change between neighboring points bounded by the polynomials' slopes and
 curvatures. Its soundness theorem gives the two hypotheses of the enclosure theorem on the piece:
 the defect is at most ε at every time, and the field is K-Lipschitz on the tube of width r. No mind.
 -/

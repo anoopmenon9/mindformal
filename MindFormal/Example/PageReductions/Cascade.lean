@@ -2,7 +2,7 @@ import MindFormal.Example.PageReductions.ScalarContrast
 import MindFormal.Tools.StepConvolution
 set_option linter.style.header false
 
-/-! Exact two-rate D4 filtering of the labelled activity reference. -/
+/-! Exact two-rate D4 filtering of the labeled activity reference. -/
 namespace MindFormal.PageReductions
 noncomputable section
 open Set MeasureTheory

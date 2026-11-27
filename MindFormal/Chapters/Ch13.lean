@@ -2396,7 +2396,7 @@ theorem result_16_20_continuation_L47b
     hpause word houtput hbefore hqual horder
 
 /-- 16.19; ORDER L47b. FF1.3–4 infers all four gain/loss and rare/likely directions from the actual finite
-native binary catalogue. The entire certified interval, including grid tolerance and represented-domain
+native binary catalog. The entire certified interval, including grid tolerance and represented-domain
 intersection, must lie on the indicated signed side of the mean. Endpoint coverage is checked only on the
 instrument’s certified preparations. Point and interval cells may coexist; multiple roots need no
 monotonicity inside an enclosure. Loss cash equivalents use negative signed magnitudes. Every experiment
@@ -3230,7 +3230,7 @@ theorem result_16_19_report_L47b
 /-- 16.19; ORDER L47b. Unchanged complete response calibration gives exact agreement of direct and repeated-
 query response laws from the same joint entering-clock and state-continuation law. The observation
 discards pre-clock trajectories; no native-answer law is a premise. Strict monotonicity gives both
-noiseless signed order equivalences. On the certified finite catalogue, a mean outside the complete
+noiseless signed order equivalences. On the certified finite catalog, a mean outside the complete
 expanded band agrees with every returned cash equivalent, with the same joint failure bill and the proper
 loss-port orientation. Every experiment is the original admitted StateExperiment on its own state-
 dependent loading. The full assembled drift, vector banks, gain and D4 attention remain; no actual

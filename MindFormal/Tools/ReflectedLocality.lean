@@ -8,7 +8,7 @@ rates' difference cut by `[0, τ]` and the integral against the sources of the a
 cut by `[0, τ]` (`ItoStopping`: the integral stopped at `τ` is the integral of the integrand cut by
 `[0, τ]`); on `[0, τ]` the coefficients are one Lipschitz map at two states, so the stopped squared
 distance obeys `φ(t) ≤ rate ∫_{(0,t]} φ`, and the Grönwall iteration makes it zero. This is the
-lemma behind restarts at stopping times (coefficients switched at `τ`) and behind localisation
+lemma behind restarts at stopping times (coefficients switched at `τ`) and behind localization
 (coefficients truncated outside a bounded set agree with the original ones until the exit time).
 -/
 

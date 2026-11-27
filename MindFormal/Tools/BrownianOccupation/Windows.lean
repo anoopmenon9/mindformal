@@ -2,7 +2,7 @@ import MindFormal.Tools.BrownianOccupation.Basic
 import MindFormal.Tools.NativeTimes
 set_option linter.style.header false
 
-/-! Measurability of the truncated zero-neighbourhood occupation. The
+/-! Measurability of the truncated zero-neighborhood occupation. The
 uncountable zero search is reduced to the existing countable native grid;
 the random path is evaluated jointly at the grid's variable time. -/
 
@@ -75,7 +75,7 @@ theorem measurableSet_zeroWindow {Ω : Type*} [MeasurableSpace Ω]
   exact (measurableSet_le (by fun_prop) hgrid).inter
     (measurableSet_lt measurable_const (by fun_prop))
 
-/-- Zero-neighbourhood occupation over a fixed closed window is a
+/-- Zero-neighborhood occupation over a fixed closed window is a
 measurable real random variable, with no unspecified search selector. -/
 theorem measurable_zeroTime {Ω : Type*} [MeasurableSpace Ω]
     {X : ℝ≥0 → Ω → ℝ} (hm : ∀ t, Measurable (X t))

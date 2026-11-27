@@ -3,7 +3,7 @@ import MindFormal.Tools.A617Judgment.EpisodeContinuousAccuracy
 import MindFormal.Tools.A617Judgment.EpisodeResolventPositive
 set_option linter.style.header false
 
-/-! A finite averaged bank can approach the labelled association bank.
+/-! A finite averaged bank can approach the labeled association bank.
 The calculation retains both II writers at every chosen positive t. -/
 namespace MindFormal.A617Judgment.Episodes
 noncomputable section

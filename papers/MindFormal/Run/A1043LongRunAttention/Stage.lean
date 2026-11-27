@@ -6,7 +6,7 @@ Authors: Anoop R. Menon
 import MindFormal.Run.A1043LongRunAttention.Slope
 set_option linter.style.header false
 
-/-! Paper 2, long-run attention, (8)'s first half: one stage favouring `j`. Over a window from
+/-! Paper 2, long-run attention, (8)'s first half: one stage favoring `j`. Over a window from
 `a` whose activity innovations stay within `δ` of slope `+νb` for `j` and `−νb` for every other
 content, starting with every activity at most `M`: `j`'s activity is at least `b(1 − e^{−νu})
 − 2δ`; every other activity is at most `[T⁺ − b + (M − T⁺ + b)e^{−νu}]₊ + 2δ`; and every activity
@@ -20,7 +20,7 @@ open scoped NNReal
 
 variable {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 
-/-- The stage's slope sign: `+1` for the favoured content, `−1` for every other. -/
+/-- The stage's slope sign: `+1` for the favored content, `−1` for every other. -/
 def stageSign {N : ℕ} (j i : Fin N) : ℝ := if i = j then 1 else -1
 
 theorem reference_le_max {ν K x u : ℝ} (hν : 0 ≤ ν) (hu : 0 ≤ u) :

@@ -158,7 +158,7 @@ theorem recruit {ω : Ω} (h : D.Closed ω) {t : ℝ} (ht : t ∈ Icc 0 (H : ℝ
   simp only [r] at h3
   nlinarith
 
-/-- FM1.2's downward analogue: an upper target strictly below the requirement
+/-- FM1.2's downward analog: an upper target strictly below the requirement
 releases it by `ν⁻¹log((x(0)-T_up)/(x^need-2b-T_up))`. -/
 theorem release {ω : Ω} (h : D.Closed ω) {t : ℝ} (ht : t ∈ Icc 0 (H : ℝ))
     (i : Fin (N a)) {up need : ℝ} (hle : ∀ s ∈ Icc 0 t, actualTarget E a ω i s ≤ up)

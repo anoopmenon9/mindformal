@@ -24,8 +24,8 @@ loading σv on the finite driver set Jv with σv σvᵀ positive definite; hinde
 the value drivers, as one vector, are independent of the start, ζ, the
 activity drivers and every other source taken together; output score
 c·x + ℓ·v with c ≥ 0 and ℓ ≠ 0; a strictly subthreshold start almost surely.
-The word: any output labels with centres s_k inside open windows (L_k, U_k),
-before the horizon, consecutive centres more than one action pause apart, the
+The word: any output labels with centers s_k inside open windows (L_k, U_k),
+before the horizon, consecutive centers more than one action pause apart, the
 first after the start release with positive probability. C: with positive
 probability the member's actual action record at H is exactly that word, one
 action in each window, then silence; m = 0 is silence to H. -/

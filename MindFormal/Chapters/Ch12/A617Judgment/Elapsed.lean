@@ -15,7 +15,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
 H: no successful trajectory, desired event, numerical act or mean assertion.
 C: two signed countercases for elapsed estimation time. Numerical report
 labels are fixed at 0 and 1. Within each pair the question, complete physical
-entering state and positive neighbouring report links coincide; the carried
+entering state and positive neighboring report links coincide; the carried
 first-answer release is .01 versus .5. For z=false, renewed support moves the
 actual first answer from number 1 to number 0; for z=true it moves from 0 to 1.
 Each native label is certified with failure at most 80 exp(-100); both measured

@@ -1753,7 +1753,7 @@ theorem result_19_35_native_release :
               (E caseArg).supportRecord (H caseArg) (c caseArg) k z = (t, Sum.inl (winner caseArg z k)) :=
   @MindFormal.Transactions.family_full_native_prefix
 
-/-- 19.35; ORDER L52. SA2 is solved in its labelled held-support, positive-branch, fixed-numerator,
+/-- 19.35; ORDER L52. SA2 is solved in its labeled held-support, positive-branch, fixed-numerator,
 endpoint-value comparison with equal entering activities. The complete pool is P+L, the adverse
 numerator gap is arbitrary d, and the opposed endpoint-value advantage is V>0. P:
 V,chi,nu,H,P,L,z,d,g,x0. E: hnu,hV,hpool; the expConv constant-target expression itself states the

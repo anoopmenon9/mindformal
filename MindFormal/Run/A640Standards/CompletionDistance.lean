@@ -63,7 +63,7 @@ theorem conditional_read :
     rw [he]
     simp [conditioned, h]
 
-/-- The fully labelled actual record law pays its missing mass exactly.
+/-- The fully labeled actual record law pays its missing mass exactly.
 A subsequent finite decoding cannot increase this cost. -/
 theorem actual_distance {C : Type*} [Fintype C]
     (positive : 0 < μ.real (completeEvent read ok)) (decode : M → C) :

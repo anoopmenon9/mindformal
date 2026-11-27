@@ -38,7 +38,7 @@ finite linear read is a positive mixture, equivalently completely monotone, exac
 when it is `∑ w_z e^{-zd}` over nonnegative real decay rates `z` with `-z` an
 eigenvalue of `A` and every `w_z ≥ 0`: real nonnegative observable poles, nonnegative
 residues, no surviving Jordan polynomial; its measure is carried by those poles, with
-the residues as atoms; canceled modes do not count (a read cancelling a growing mode is
+the residues as atoms; canceled modes do not count (a read canceling a growing mode is
 a mixture) while a surviving Jordan polynomial `d e^{-d}`, a negative residue
 `e^{-d} - e^{-2d}` and complex poles `e^{-d} cos d` each fail; a finite sum over
 distinct rates is a mixture exactly when its weights are nonnegative. (iv) On every

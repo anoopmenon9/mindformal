@@ -74,7 +74,7 @@ include E M endTime hend H cap hcap0 hcap hstep R A hA ε hε d0 b L residual in
   range hrange hd0 hb hL hresidual hinputBill hinitial hcarry m hm hbudget hlocal hgeometry G hV
   hloading hroom LO hLO hread
 
-/- Every finite, possibly adaptive, catalogue is answered by the original
+/- Every finite, possibly adaptive, catalog is answered by the original
 native race. Only answers outside the complete comparator's error band are
 forced; answers within the band may take either binary value. -/
 variable {C : Type*}
@@ -97,7 +97,7 @@ variable {C : Type*}
 
 include port cell amount F Q e χ hχ hports hcontrast hband hdeadline hoffmenu heligible
 
-/-- A catalogue may mix positive-slope point inverses and verified inverse
+/-- A catalog may mix positive-slope point inverses and verified inverse
 intervals. The point branch derives its exact outer tests by the mean value
 theorem on the complete comparator; the interval branch permits multiple
 roots. Native thin-band answers remain valid and a missing bracket censors. -/
@@ -247,7 +247,7 @@ theorem cash_margins_native
   have hc := hn.2.1 c r hr
   exact ⟨hc.1,hc.2,(hdirection c ω r hc.1).1,(hdirection c ω r hc.1).2⟩
 
-/-- The four signs are inferred from the entire actual native catalogue.
+/-- The four signs are inferred from the entire actual native catalog.
 The independently verified endpoint coverage gives a returned amount in
 all four cells; no point cash equivalent or native response is assumed. -/
 theorem cash_fourfold_native

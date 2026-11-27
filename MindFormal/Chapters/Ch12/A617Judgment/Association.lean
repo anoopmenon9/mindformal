@@ -16,8 +16,8 @@ variable {Eport Hport : Type*} [Fintype Eport] [Fintype Hport]
 
 
 /-- 15.9.47; L620. P: the primitive two-stage episode table, positive
-receiver exposures, its labelled native clock and the strict N3/N5 numerical
-certificates. H: R3 is the labelled fast-activity, dominant-binding averaged
+receiver exposures, its labeled native clock and the strict N3/N5 numerical
+certificates. H: R3 is the labeled fast-activity, dominant-binding averaged
 comparison, not a conditional probability or a supplied acquired state.
 C: block inversion and the receiver occupancies give both R3 rows and the
 forward exposure derivative with the pair frequency held fixed. The reverse

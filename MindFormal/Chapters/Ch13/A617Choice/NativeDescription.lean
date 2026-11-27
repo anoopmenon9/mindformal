@@ -97,9 +97,9 @@ window with arbitrarily high probability by the constructed continuation. -/
 @[clause "16.21" 8]
 theorem result_16_21_8_L621 : Proven (@activity_native_counter) := @activity_native_counter
 
-/-- 16.22.9: arbitrary simultaneously feasible finite target catalogues,
+/-- 16.22.9: arbitrary simultaneously feasible finite target catalogs,
 including zero targets, are realized by complete positive supports and an
-actual DW1.9 mind. The displayed three-point catalogue is nonmonotone,
+actual DW1.9 mind. The displayed three-point catalog is nonmonotone,
 nonaffine and has two changes of distortion sign. Thus neither that shape
 nor the affine family's signs are imposed by I--V. -/
 @[clause "16.22" 9]

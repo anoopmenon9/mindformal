@@ -257,7 +257,7 @@ theorem prob_not_exceeds {X : Ω → ℝ} {m0 : ℝ} {w : ℝ≥0} (hw : 0 < w)
   rw [hset, probReal_compl_eq_one_sub₀ hnm, prob_exceeds X m0 w hw hX m]
 
 /-- 19.16.12, §5; ORDER L749. FM1.7 in the scalar comparison (deterministic
-preparation, retained independent centred Gaussian increments of variance `ς²`):
+preparation, retained independent centered Gaussian increments of variance `ς²`):
 the law after `ℓ` blocks is Gaussian with FM1.3's mean and `ς²Σ_{k<ℓ}ϱ^{2k}
 = ς²(1-ϱ^{2ℓ})/(1-ϱ²)`, it exceeds `m` with probability `Φ((EV-m)/s)` and falls at
 or below with `1-Φ`, and `Cov(V(ℓ),V(l)) = ϱ^{|ℓ-l|}s²(min)`; independent reads

@@ -109,15 +109,15 @@ theorem probability_weights_collapse {c Gh Gs : ℝ} (hc : 0 < c) (hGs : 0 < Gs)
 /-! ### The complete support-and-load family -/
 
 /-- (AC6): the coefficient of a represented outcome of probability `p` in a
-catalogue of `m` represented outcomes: `χ⁻¹[(z∘+z_p p)/P_m − g]₊` with
+catalog of `m` represented outcomes: `χ⁻¹[(z∘+z_p p)/P_m − g]₊` with
 `P_m = L + m z∘ + z_p`. -/
 def fam (zc zp L g χ : ℝ) (m : ℕ) (p : ℝ) : ℝ :=
   read χ g (zc + zp * p) (L + m * zc + zp)
 
-/-- The pool of a catalogue with `m` represented outcomes. -/
+/-- The pool of a catalog with `m` represented outcomes. -/
 def famPool (zc zp L : ℝ) (m : ℕ) : ℝ := L + m * zc + zp
 
-/-- The original pair's actual catalogue coefficients: the sure unit `w₁(1)`,
+/-- The original pair's actual catalog coefficients: the sure unit `w₁(1)`,
 B_o's three-outcome weights and C_o, D_o's two-outcome weights. -/
 def actual (zc zp L g χ : ℝ) : Coefficients :=
   ⟨fam zc zp L g χ 1 1, fam zc zp L g χ 3 (10 / 100), fam zc zp L g χ 3 (89 / 100),
@@ -141,7 +141,7 @@ theorem sure_unit {zc zp L g χ : ℝ} (hχ : χ = (zc + zp) / famPool zc zp L 1
   rw [fam_active (by rw [mul_one, ← hχ]; exact hχp.le), mul_one, ← hχ, div_self hχp.ne']
 
 /-- Adding a represented outcome only raises the pool, so it lowers (weakly)
-every coefficient at fixed χ; strictly where the larger catalogue is active. -/
+every coefficient at fixed χ; strictly where the larger catalog is active. -/
 theorem fam_antitone {zc zp L g χ p : ℝ} {m m' : ℕ} (hχ : 0 < χ)
     (hP : 0 < famPool zc zp L m) (hz : 0 < zc + zp * p) (hzc : 0 < zc) (hm : m < m') :
     fam zc zp L g χ m' p ≤ fam zc zp L g χ m p ∧

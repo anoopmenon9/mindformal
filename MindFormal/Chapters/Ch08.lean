@@ -352,7 +352,7 @@ presence, attention and acts held in (16)'s one-presence omission comparison. Ad
 instance I. Own conditions: a nonzero linear read ℓ of the value elements. Supplied step: none;
 noise-free. Conclusion. (14) The read's value drift at a given presence, Σ_bℓ_bη_bk_b(z), factors
 through the projected surprise ℓ^Tz (∃k̃ with Σ_bℓ_bη_bk_b(z)=k̃(ℓ^Tz) for every z) exactly when it
-is constant on every fibre of the projection. (15) With the identity response this holds exactly
+is constant on every fiber of the projection. (15) With the identity response this holds exactly
 when every element rate in the read's support coincides: ℓ_bη_b=η_ℓℓ_b for one η_ℓ. (16) In the
 one-presence comparison of content i (presence P≠0 on i alone, no presence rate, the identity
 response, no delivery to elements b₊,b₋), equal-net entering banks (L,L) on (b₊,b₋) keep the net
@@ -2923,7 +2923,7 @@ theorem result_13_20_clause_2 {I : EquationInstance N n T Λ J} (A : InstanceAdm
 /-- 13.20 clause 3 (MX1.2, the binding's acquisition); ORDER O27. Every part moving (both II
 writers, the nonconstant gain M, the full histories inside the coefficients). Admission-and-adapter:
 a learning application on the mind's own noise (its verified continuing reference of every draw).
-Own conditions: a draw z, a binding (i,z') from an offer's medium or flavour z' to its task i, t ∈
+Own conditions: a draw z, a binding (i,z') from an offer's medium or flavor z' to its task i, t ∈
 [0,H]. Supplied step: none; the reference. Conclusion: the binding obeys Ẇ_iz'=𝓕_iz'−𝓛_iz'W_iz' with
 𝓛=M[(1−β)c_z'x_z'+βx_i] and 𝓕=Mc_z'[(1−β)(e_i−Σ_{j≠z'}W_ijx_j)+βx_i], so
 W(t)=e^{−∫_0^t𝓛}[W(0)+∫_0^te^{∫_0^s𝓛}𝓕]; with 𝓕 ≥ d_F ≥ 0, 𝓛 ≤ L_W (L_W>0) and W(0) ≥ 0, W(t) ≥
@@ -3185,12 +3185,12 @@ theorem result_13_20_clause_8 {I : EquationInstance N n T Λ J} (A : InstanceAdm
 
 /-- 13.20 clause 10 ((MX10)); ORDER O27. Every part moving. Admission-and-adapter: a learning
 application on the mind's own noise, the truncation containing the corridor (`hC`) and the input
-known within its bound (`hεu`). Own conditions: an action read ℓ_O and a flavour read ℓ_F of the
+known within its bound (`hεu`). Own conditions: an action read ℓ_O and a flavor read ℓ_F of the
 value coordinates. Supplied step: none. Conclusion (MX10): on one event of mass at least 1−ε, on
 which the run is the mind's run on its own noise through H almost surely, at every t ∈ [0,H]: every
 affine action score x_i+γ_Oℓ_O^Tv_i (γ_O ≥ 0) is within L_OE, L_O=1+γ_O‖ℓ_O‖₁, of the reference's,
 so a reference margin m_O>L_OE keeps every winner above and every rival below the threshold; a
-flavour contrast L_van−L_pis is within 2‖ℓ_F‖₁E, so a reference liking difference beyond 2‖ℓ_F‖₁E
+flavor contrast L_van−L_pis is within 2‖ℓ_F‖₁E, so a reference liking difference beyond 2‖ℓ_F‖₁E
 keeps the actual preference; and an acquired point contrast whose reference gap exceeds 2E keeps its
 order. -/
 @[clause "13.20" 10]

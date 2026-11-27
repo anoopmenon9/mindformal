@@ -11,7 +11,7 @@ variable {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
   {ν : Measure X} [IsProbabilityMeasure ν] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
 /-- Product integration of a measurable family of centered Gaussian
-fibres. The fibre-law identification is an explicit premise of this pure
+fibers. The fiber-law identification is an explicit premise of this pure
 tool and must be derived before use on a native process. -/
 theorem gaussian_mixture_moments (F : X → Ω → ℝ) (Q : X → ℝ≥0)
     (hF : Measurable (Function.uncurry F)) (hQ : Measurable Q)

@@ -86,7 +86,7 @@ theorem drive_zero (f a k l : ℝ) (v : Values) : drive f a k l 0 0 v=0 := by
   norm_num [drive]
 
 /-- Changing primitive drive coefficients changes no other equation or
-source catalogue. All admission fields for this source formula are proved. -/
+source catalog. All admission fields for this source formula are proved. -/
 def withDrive {N : ℕ} {J : Type*} (I : EquationInstance N 2 Unit Unit J)
     (f a k l : ℝ) : EquationInstance N 2 Unit Unit J :=
   {I with drive := drive f a k l}

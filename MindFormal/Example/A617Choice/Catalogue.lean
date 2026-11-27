@@ -41,7 +41,7 @@ theorem catalogue_start_winner {N : ℕ} (hN : 2 ≤ N) (k : Fin N)
 
 variable {Ω I : Type*} [MeasurableSpace Ω] [Fintype I]
 
-/-- Every simultaneously feasible finite target catalogue is realized
+/-- Every simultaneously feasible finite target catalog is realized
 at the actual received field of one continuing DW1.9 mind. Three outside
 coordinates carry positive support. Initial gates, causal returns and a
 positive high-probability continuation window are conclusions. -/

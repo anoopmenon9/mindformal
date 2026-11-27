@@ -15,7 +15,7 @@ open scoped BigOperators NNReal
 variable {Ω : Type*} {N n : ℕ} {T Λ J : Type*}
 
 /-- Independently specified J13 comparison data. Every load vector runs over
-the complete content catalogue. Only the comparison is piecewise held. -/
+the complete content catalog. Only the comparison is piecewise held. -/
 structure Comparison (I : EquationInstance N n T Λ J) (H : ℝ≥0) where
   cells : ℕ
   cut : ℕ → ℝ

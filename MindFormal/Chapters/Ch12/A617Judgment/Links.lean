@@ -17,7 +17,7 @@ H: no desired path, response, event or acquisition history. C: two signed
 countercases for a strengthened positive question-to-report relation, .01
 versus 10. Within each pair the question, native clock releases, activities,
 traces, values, other links, original noise and full coefficients coincide.
-Positive neighbouring numerical links remain present. The labels are the
+Positive neighboring numerical links remain present. The labels are the
 actual numbers 0 and 1; z reverses their roles. Both actual first-answer
 probability shifts exceed .99, with a full F1 enclosure on the same run event.
 The preparation is conditional. No learned-history probability is asserted.

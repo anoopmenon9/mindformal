@@ -3490,7 +3490,7 @@ theorem result_19_28_occurs_iff
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds.  Named parameters and
 hypotheses: `α`, `P`, `δ`, `h`. Existing source: ReadPatterns.logic_iff. -/
 @[clause "19.28" 3]
@@ -3504,7 +3504,7 @@ theorem result_19_28_logic_iff
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. E: hP is the positive
 pool. Both original atom equalities, the fixed positive unit and frequencies are retained. Named
 parameters and hypotheses: `P`, `hP`. Existing source: ReadPatterns.calibration_iff. -/
@@ -3524,7 +3524,7 @@ theorem result_19_28_calibration_iff
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. The same first-race
 event retains its deadline and priority at equality. Named parameters and hypotheses: `α`, `P`,
 `δ`, `h`. Existing source: ReadPatterns.first_zero_iff. -/
@@ -3543,7 +3543,7 @@ theorem result_19_28_first_zero_iff
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. P: J is any nonempty
 finite comparison player family. This is the explicitly computed product point law, not a
 supplied stationary law. Named parameters and hypotheses: `J`, `_inst`, `_inst_1`,
@@ -3561,9 +3561,9 @@ theorem result_19_28_nash_utility_iff
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. The conjunction
-verifies the single centre, its domain and its coincident passage times. Named parameters and
+verifies the single center, its domain and its coincident passage times. Named parameters and
 hypotheses: . Existing source: ReadPatterns.centre. -/
 @[clause "19.28" 7]
 theorem result_19_28_centre :
@@ -3586,7 +3586,7 @@ theorem result_19_28_centre :
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. P: alpha,delta are
 arbitrary and P is positive. The exact determinant 39 h/(25 P squared) and its positive sign
 concern the continuous residuals. Named parameters and hypotheses: `α`, `δ`, `P`, `hP`. Existing
@@ -3602,9 +3602,9 @@ theorem result_19_28_jacobian_determinant
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. The iff includes
-actual witnesses inside the same admissible neighbourhood. Named parameters and hypotheses: `b`.
+actual witnesses inside the same admissible neighborhood. Named parameters and hypotheses: `b`.
 Existing source: ReadPatterns.patterns_exact. -/
 @[clause "19.28" 9]
 theorem result_19_28_patterns_exact
@@ -3618,7 +3618,7 @@ theorem result_19_28_patterns_exact
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. The reverse exclusion
 is the negative direction of the same iff; no statement about other preparations follows. Named
 parameters and hypotheses: `b`. Existing source: ReadPatterns.patterns_exact. -/
@@ -3634,7 +3634,7 @@ theorem result_19_28_excluded_patterns
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds.  Named parameters and
 hypotheses: `b`. Existing source: ReadPatterns.listed_patterns. -/
 @[clause "19.28" 11]
@@ -3650,7 +3650,7 @@ theorem result_19_28_listed_patterns
 
 /-- 19.28; ORDER L33. P: the fixed units, meanings, supports, dominant-act payoff and priority are
 the comparison of KM1.2, not choices after the desired bits. E: the entry explicitly uses the
-zero-start, noise-free held-support/held-value family and its displayed positive neighbourhood.
+zero-start, noise-free held-support/held-value family and its displayed positive neighborhood.
 This is a comparison classification, not a census of moving native minds. P: l,p,u are the three
 chosen bits. Only alpha,P,delta move; witness_neighbourhood establishes their common domain.
 Named parameters and hypotheses: `l`, `p`, `u`. Existing source: ReadPatterns.witness_pattern. -/

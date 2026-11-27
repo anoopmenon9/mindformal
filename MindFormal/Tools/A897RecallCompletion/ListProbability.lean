@@ -45,7 +45,7 @@ theorem list_cdf_sandwich (Z : Ω → ℝ) (F : ℝ → ℝ) (K p Δ ε : ℝ)
 
 omit [IsProbabilityMeasure μ] in
 /-- Independence of the initial preparation cutoff and exogenous point
-assignment gives its exact CDF under any positive assignment fibre. -/
+assignment gives its exact CDF under any positive assignment fiber. -/
 theorem assigned_cdf {P : Type*} [MeasurableSpace P] (Z : Ω → ℝ) (assigned : Ω → P)
     (hind : IndepFun Z assigned μ)
     (p : P) (hp : MeasurableSet ({p} : Set P)) (hpos : 0 < μ.real (assigned ⁻¹' {p}))

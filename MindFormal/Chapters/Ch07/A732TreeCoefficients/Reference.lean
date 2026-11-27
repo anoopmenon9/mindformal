@@ -16,7 +16,7 @@ variable {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 /-- 12.29.9, (RC9.9)–(RC9.10) with the tagged identity (RC9.9a), paragraph 6: the analytic
 native-release corner, every mechanism retained. Everything `result_12_29_9_L726` states (RC9.9: the
 mind's own noise-free coupled reference has the listed native records and is on every block the
-evaluated series with s₀ the centre, the printed recursion, convergence for |w| < 2R, the field's
+evaluated series with s₀ the center, the printed recursion, convergence for |w| < 2R, the field's
 equation, ‖s_m‖ ≤ 2RK/(2R)^m and the remainder bound; RC9.10: the awareness-threshold cohort's common
 reference and records, monotone test activity, recall iff α ≤ x̄_i^end and the clipped uniform
 average), and RC9.9a: the same coefficients without the recursion. A finite unordered rooted tree t

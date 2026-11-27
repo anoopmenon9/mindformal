@@ -68,7 +68,7 @@ def zeroWindow (x : ℝ → ℝ) (θ t : ℝ) : Prop :=
 /-- Time whose preceding truncated pause window contains a zero. -/
 def zeroTime (x : ℝ → ℝ) (θ H : ℝ) : ℝ := duration {t | zeroWindow x θ t} H
 
-/-- A zero-neighbourhood error is nonnegative and increases with horizon. -/
+/-- A zero-neighborhood error is nonnegative and increases with horizon. -/
 theorem zeroTime_monotone (x : ℝ → ℝ) (θ : ℝ) : Monotone (zeroTime x θ) :=
   duration_monotone _
 

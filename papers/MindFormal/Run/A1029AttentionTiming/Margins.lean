@@ -110,8 +110,8 @@ theorem reference_no_crossing {ν Ti Tj : ℝ} {xi xj : ℝ → ℝ}
 
 /-- **(6), the release and start branches.** For a refractory period `ρ > 0` and every release
 index `m ≥ 1`: the rival is strictly ahead at `mρ` exactly when `m ≥ max(1, ⌊t*/ρ⌋ + 1)` (the
-first losing release when the tie favours the incumbent), and at least level exactly when
-`m ≥ max(1, ⌈t*/ρ⌉)` (when the tie favours the rival). -/
+first losing release when the tie favors the incumbent), and at least level exactly when
+`m ≥ max(1, ⌈t*/ρ⌉)` (when the tie favors the rival). -/
 theorem reference_release {ν Ti Tj ρ : ℝ} (hν : 0 < ν) (hρ : 0 < ρ) {xi xj : ℝ → ℝ}
     (hi : ReferenceEquation ν Ti xi) (hj : ReferenceEquation ν Tj xj)
     (hd0 : 0 < xi 0 - xj 0) (hdT : 0 < Tj - Ti) {m : ℕ} (hm : 1 ≤ m) :

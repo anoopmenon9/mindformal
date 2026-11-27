@@ -9,7 +9,7 @@ open Set MeasureTheory
 open scoped NNReal
 
 /-- Either activity reconstructed from the conserved total and the scalar OU
-contrast. `sign=1` is the favoured label; `sign=-1` is its rival. -/
+contrast. `sign=1` is the favored label; `sign=-1` is its rival. -/
 def raceActivity {Ω : Type*} (ν d S υ sign : ℝ) (B : ℝ≥0 → Ω → ℝ)
     (hc : ∀ ω, Continuous fun t ↦ B t ω) (H : ℝ≥0) (ω : Ω) : C(HorizonTime (H:ℝ),ℝ) :=
   ⟨fun t ↦ (S+sign*ScalarExit.ouPath ν d 0 (2*υ) B (t:ℝ).toNNReal ω)/2,

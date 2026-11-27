@@ -29,7 +29,7 @@ On one event of probability at least `1 - 10⁻⁹`, every mind's first four nat
 requested acts (V's native race, each within `1/8` of its exposure's start); its new-minus-old
 value at the free release is within `1/16` of FM1.3's `ϱ²V(0) + (1-ϱ²)Δ_i(S₀)` with `ϱ = 1/2`,
 `b = 1`, two blocks; its fifth act, its free commitment within `1/5` of the release, is the act
-that value favours; and from then on the world retains that free commitment. In §3's example
+that value favors; and from then on the world retains that free commitment. In §3's example
 the three-seed profile has receivers at `1/2` and seeds at `1`, every free commitment new
 (recruitment with seed retention), and the subsequent forcing is `+4`; the one-seed profile has
 the seed at `-2` and the others at `-5/2`, every free commitment old (rejection, the seed not

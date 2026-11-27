@@ -7,7 +7,7 @@ open scoped BigOperators
 variable {A B : Type*} [Fintype A] [Fintype B]
 
 /-- The named positive atoms and every other content form one complete
-catalogue. Zero-probability atoms belong to the latter summand for the
+catalog. Zero-probability atoms belong to the latter summand for the
 positive-atom solve, and their supports remain in its actual load. -/
 structure CompleteSettledConclusions (χ g σ : ℝ) (p : A → ℝ) (Z x : A ⊕ B → ℝ) : Prop where
   complete_pool : pool σ Z = pool (σ + ∑ b, Z (.inr b)) (fun a ↦ Z (.inl a))

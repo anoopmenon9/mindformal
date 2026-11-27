@@ -10,7 +10,7 @@ open scoped BigOperators NNReal
 variable {Ω : Type*} [MeasurableSpace Ω] {N n : ℕ} {T Λ J : Type*}
   [Fintype T] [Fintype Λ] [Fintype J]
 
-/-- J3 on an arbitrary selected catalogue in one actual state. Repeated
+/-- J3 on an arbitrary selected catalog in one actual state. Repeated
 labels are allowed algebraically; an event interpretation must declare its
 distinct exhaustive atoms separately. -/
 theorem calibration_own_floor_corner {A : Type*} [Fintype A]

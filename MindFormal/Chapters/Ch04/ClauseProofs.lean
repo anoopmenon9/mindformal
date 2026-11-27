@@ -2212,7 +2212,7 @@ theorem result_04_32_clause_2_general (C : NoiseLearning Ω N n T Λ J 𝒩) (c 
   have hη' : 0 < η := hη
   have htH : t ≤ C.run.horizon := ht.2.trans hSH
   have hTFH : TF ≤ C.run.horizon := ht.1.trans htH
-  -- each colour's value: trained part at T_F, then later changes
+  -- each color's value: trained part at T_F, then later changes
   have hcolour (k : Fin N) (h0 : C.run.coordinate z (.inr (.inr (.inl (k, b, a)))) 0 = 0)
       (L : ℝ) (hL : η * (∫ s in TF..S, |actualPresence G k s * C.run.actSurprise z a b s|) +
         2 * C.run.noiseAllowance (.inr (.inr (.inl (k, b, a)))) ≤ L) :
@@ -2249,7 +2249,7 @@ theorem result_04_32_clause_2_general (C : NoiseLearning Ω N n T Λ J 𝒩) (c 
     have habs := abs_le.mp habs0
     rw [abs_le] at hd1 hd2 ⊢
     constructor <;> linarith [habs.1, habs.2]
-  -- the trained colour: its forecast and rest parts
+  -- the trained color: its forecast and rest parts
   obtain ⟨-, hPF, -, -⟩ := learningRun_actual_trained_value C.run identityResponse z c money b a hη
     hTF le_rfl (unvalued z hz).1
   obtain ⟨hPS, -, -, -⟩ := learningRun_actual_trained_value C.run identityResponse z c money b a hη
@@ -2287,7 +2287,7 @@ theorem result_04_32_clause_2_general (C : NoiseLearning Ω N n T Λ J 𝒩) (c 
       mul_le_mul_of_nonneg_left (by linarith) hη'.le
     linarith [trainingNoise.1]
   refine ⟨hcLow, fun k hk ↦ ?_⟩
-  -- a neutral colour
+  -- a neutral color
   have hkv := hcolour k ((unvalued z hz).2 k hk) L0 ((laterChanges z hz).2 k hk)
   have hrestk : |∫ s in (0:ℝ)..TF, actualPresence G k s *
       (C.run.actSurprise z a b s - C.run.actForecast z money a b s)| ≤ B0 := by

@@ -3,7 +3,7 @@ import MindFormal.Example.PageReductions.WordCalendar
 set_option linter.style.header false
 
 /-! The source's actual A4 rate conditions discharge every coefficient hold
-in the finite separation proof. These are labelled reference centers. -/
+in the finite separation proof. These are labeled reference centers. -/
 namespace MindFormal.PageReductions.Fading
 noncomputable section
 open scoped BigOperators

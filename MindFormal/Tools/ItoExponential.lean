@@ -5,7 +5,7 @@ set_option linter.style.header false
 The exponential bound for the integral on one filtration carrying several Brownian sources.
 
 The step: what is known at `s` is independent of the vector of the sources' increments over
-`(s,t]`, whose law is the product of centred normal laws of variance `t - s`; so for a vector `ζ`
+`(s,t]`, whose law is the product of centered normal laws of variance `t - s`; so for a vector `ζ`
 known at `s`, `exp(Σⱼ ζⱼ ΔBʲ - (t - s) Σⱼ ζⱼ² / 2)` has mean one against anything known at `s`
 (Tonelli on the product of the two laws, then the normal law's moment generating function).
 -/
@@ -42,7 +42,7 @@ theorem indepFun_incr {β : Type*} [MeasurableSpace β] (hB : BrownianFiltration
   exact MeasurableSpace.comap_mono
     (measurable_pi_iff.mpr fun j ↦ measurable_pi_apply (j, t - s)).comap_le
 
-/-- **The law of the increments**: the product of centred normal laws of variance `t - s`. -/
+/-- **The law of the increments**: the product of centered normal laws of variance `t - s`. -/
 theorem map_incr [Fintype J] (hB : BrownianFiltration μ ℱ B) (s t : ℝ≥0) :
     μ.map (incr B s t) = Measure.pi fun _ : J ↦ gaussianReal 0 (nndist (t : ℝ) s) := by
   have hi : iIndepFun (fun j ω ↦ incr B s t ω j) μ :=
@@ -56,7 +56,7 @@ theorem map_incr [Fintype J] (hB : BrownianFiltration μ ℱ B) (s t : ℝ≥0) 
 
 end BrownianFiltration
 
-/-- The normal law's exponential identity in each coordinate: under the product of centred normal
+/-- The normal law's exponential identity in each coordinate: under the product of centered normal
 laws of variance `v`, `exp(Σⱼ aⱼ yⱼ - v Σⱼ aⱼ² / 2)` has mean one. -/
 theorem lintegral_exp_pi_gaussian {J : Type*} [Fintype J] (v : ℝ≥0) (a : J → ℝ) :
     ∫⁻ y, ENNReal.ofReal (Real.exp (∑ j, a j * y j - v * ∑ j, a j ^ 2 / 2))

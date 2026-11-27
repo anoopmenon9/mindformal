@@ -7,7 +7,7 @@ noncomputable section
 open Set MeasureTheory
 
 /-- OC1.14's scalar tube. The comparison uses the actual floor regulator,
-the full target error and the residual after cancelling the common forcing.
+the full target error and the residual after canceling the common forcing.
 The interior reference permits both shifted comparison paths. -/
 theorem reflected_reference_tube {H ν T₀ d₀ dT b : ℝ} (hH : 0 ≤ H)
     (hν : 0 ≤ ν) (hd₀ : 0 ≤ d₀) (hdT : 0 ≤ dT) (hb : 0 ≤ b)

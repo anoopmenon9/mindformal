@@ -4,7 +4,7 @@ set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
 
 /-! The two-branch events on one good draw. The cue `j` wins at `d` when the two cue value
-sources differ by more than `2d³C` in its favour, and `ℓ` when by more than `2d³C` in its;
+sources differ by more than `2d³C` in its favor, and `ℓ` when by more than `2d³C` in its;
 on `j`'s branch the sought activity reaches `1/5` by `t` exactly between the comparisons
 with the held targets `79/210 ∓ w̄(20+9X)`; on `ℓ`'s branch, between the zero-target
 comparison at `1/5` and at `1/5 - 9d/5`. -/

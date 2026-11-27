@@ -10,9 +10,9 @@ open CalibrationScale MeasureTheory ProbabilityTheory GroupsWorld GivenCompleteH
 open scoped BigOperators NNReal
 
 /-- 15.17.2; L582 replacement, leaving L525 immutable.
-P: a complete finite catalogue A+B, positive named interpreted probabilities
+P: a complete finite catalog A+B, positive named interpreted probabilities
 of total one, one chi>0, nonnegative cutoff/supports and positive actual
-unreported load. H: each labelled settled comparison has its actual signed
+unreported load. H: each labeled settled comparison has its actual signed
 normal rates, nonnegativity and face complementarity; no calibration or
 support discrepancy is supplied. C: U12/U12c follow at both faces and in the
 interior, with all supports, thresholds, competition, unreported load and
@@ -69,7 +69,7 @@ theorem competition_disappearance :
     normalizedTarget (1 : ℝ) 0 (fun b : Bool ↦ if b then 1 else 3) true / (1 / 2) < 1 / 2 := by
   norm_num [normalizedTarget, pool]
 
-/-- The labelled U14 comparison includes the general unequal-rate formula,
+/-- The labeled U14 comparison includes the general unequal-rate formula,
 its positive sign, the optimum/all-scale error, the balanced limit, and the
 complete flight table. It assigns no formula to an arbitrary native mind. -/
 structure BindingConclusions (c μ p : ℝ) : Prop where
@@ -109,10 +109,10 @@ for upward, zero or reverse read error. It includes the complete competing
 pool and clipping, without a universal rarity sign. The explicit complete
 support comparison fixes the rare support and removes/reverses its error by
 increasing only the competing load. The U14 comparison is included as a
-separate labelled corner with binding dominance, negligible across-case
+separate labeled corner with binding dominance, negligible across-case
 background, weak read feedback and negligible relative threshold encoded
 by its common positive-factor reference pair. Its general formula and full
-flight example are derived. Catalogue .4 is signed residual and .5 is U14;
+flight example are derived. Catalog .4 is signed residual and .5 is U14;
 the L582 obligation table reverses those descriptions, so both bundles are
 retained under both tags. No finite-coefficient acquisition is inferred
 from the limiting corner: the noisy transfer is the separate U15 tag. -/
@@ -126,9 +126,9 @@ theorem result_15_17_4_L582 (a : A) {χ : ℝ} (hχ : 0 < χ)
       ∀ {c m p : ℝ}, 0 < c → 0 < m → m < 1 → 0 < p → p < 1 → BindingConclusions c m p :=
   ⟨signed_conclusions E a hχ label F, competition_disappearance, binding_conclusions⟩
 
-/-- 15.17.5; L582. P/H/C: the same full signed-native and explicitly labelled
+/-- 15.17.5; L582. P/H/C: the same full signed-native and explicitly labeled
 binding-corner bundles as .4, intentionally retaining both because the order
-and catalogue interchange their descriptions. U14 uses exactly the printed
+and catalog interchange their descriptions. U14 uses exactly the printed
 reference activities c*(p/mu,(1-p)/(1-mu)), c>0; the general positive unequal-
 rate error, mu=.1,p=.5 flight table, other row 1/18, ratio 9:1, read .9 and
 error .4, every-scale obstruction and best-scale rare overestimate all follow.

@@ -173,7 +173,7 @@ theorem result_19_16_11_L708 :
       linarith
 
 /-- 19.16.12, §5 (FM1.7 and the finite transfer); ORDER L708. In the named scalar
-comparison with a deterministic preparation and retained independent centred
+comparison with a deterministic preparation and retained independent centered
 Gaussian contrast increments of variance `ς²` per block: after `ℓ` blocks the
 comparison is Gaussian with mean FM1.3 and variance
 `s²(ℓ) = ς²Σ_{k<ℓ}ϱ^{2k} = ς²(1-ϱ^{2ℓ})/(1-ϱ²)`; it exceeds `m` with probability

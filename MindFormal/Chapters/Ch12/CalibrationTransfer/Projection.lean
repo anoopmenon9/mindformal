@@ -7,7 +7,7 @@ noncomputable section
 open CalibrationScale
 open scoped BigOperators
 
-/-- A labelled constant reflected activity comparison. The two nonnegative
+/-- A labeled constant reflected activity comparison. The two nonnegative
 normal rates are actual signed terms in its equilibrium equation. -/
 structure SettledFaces {C : Type*} (ν : ℝ) (L U T x kL kU : C → ℝ) : Prop where
   rate : 0 < ν

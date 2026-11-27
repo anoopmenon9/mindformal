@@ -26,7 +26,7 @@ theorem compact_integral_derivative (f df : ℝ → ℝ → ℝ)
   · exact .of_forall fun z hz q hq ↦ hC (q,z) ⟨hq, Set.uIoc_subset_uIcc hz⟩
   · exact .of_forall fun z _ q _ ↦ hd q z
 
-/-- OC1.9: the unnormalised first-moment integral. -/
+/-- OC1.9: the unnormalized first-moment integral. -/
 def moment (k : ℕ) (K d L : ℝ) : ℝ :=
   ∫ z in (0 : ℝ)..L, z^k * Real.exp (K*(z^2+2*d*z))
 

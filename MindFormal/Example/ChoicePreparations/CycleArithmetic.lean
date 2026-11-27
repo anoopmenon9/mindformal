@@ -26,7 +26,7 @@ theorem upper_edge {a b A B R : ℝ}
   apply max_le <;> linarith
 
 /-- The sloping side also points inward. Both target branches are
-proved positive here, before their common denominator is cancelled. -/
+proved positive here, before their common denominator is canceled. -/
 theorem difference_edge {a b A B R : ℝ}
     (ha : a ≤ 19/100) (hb : 0 ≤ b)
     (hab : 79/1000 ≤ a-b ∧ a-b ≤ 2/25)

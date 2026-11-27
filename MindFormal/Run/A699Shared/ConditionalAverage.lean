@@ -52,7 +52,7 @@ depend on every learned coordinate. Its integral is the full literal
 assembled writer. Probability and integrability are required only on the
 stated domain. An actual conditional-mean interpretation requires the
 printed closure/conditional-distribution identification; this type also
-admits the explicitly labelled averaging comparisons allowed by RC4/RC6. -/
+admits the explicitly labeled averaging comparisons allowed by RC4/RC6. -/
 structure NativeAverage (J : Type*) [Fintype J]
     (d : MindDriftData C n T Λ) (U : Set (EuclideanSpace ℝ J)) where
   index : J → CoordinateIndex C n T Λ

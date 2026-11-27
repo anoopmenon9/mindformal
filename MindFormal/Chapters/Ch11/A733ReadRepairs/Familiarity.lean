@@ -4,7 +4,7 @@ set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
 
 /-! 25.6.7 on a declared preparation population of the interview mind:
-preparation A has a practised task route (6) from the heard item to the
+preparation A has a practiced task route (6) from the heard item to the
 premise-based answer, preparation B has none, each with weight one half.
 A familiar item adds a life link 16 to the agreeing experiential reply. -/
 
@@ -24,7 +24,7 @@ theorem reach_bar' {c : ℝ} (hc : 41 / 100 ≤ c) :
   norm_num [raceSmall] at h2 ⊢
   nlinarith
 
-/-- Unfamiliar item, practised preparation: only the premise-based answer
+/-- Unfamiliar item, practiced preparation: only the premise-based answer
 is supported. -/
 theorem practisedUnfamiliar_reference {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     pageRefTarget 0 6 s 0 = 0 ∧ 41 / 100 ≤ pageRefTarget 0 6 s 1 := by
@@ -41,7 +41,7 @@ theorem practisedUnfamiliar_reference {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     rw [le_sub_iff_add_le, le_div_iff₀ (by linarith)]
     nlinarith
 
-/-- Familiar item, practised preparation: the experiential agreement beats
+/-- Familiar item, practiced preparation: the experiential agreement beats
 the premise-based answer through the shared pool. -/
 theorem practisedFamiliar_reference {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     12 / 25 ≤ pageRefTarget 16 6 s 0 ∧ pageRefTarget 16 6 s 1 ≤ 3 / 20 := by
@@ -60,7 +60,7 @@ theorem practisedFamiliar_reference {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     rw [sub_le_iff_le_add, div_le_iff₀ (by linarith)]
     nlinarith
 
-/-- Familiar item, unpractised preparation: the experiential agreement alone. -/
+/-- Familiar item, unpracticed preparation: the experiential agreement alone. -/
 theorem unpractisedFamiliar_reference {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     16 / 25 ≤ pageRefTarget 16 0 s 0 ∧ pageRefTarget 16 0 s 1 = 0 := by
   have hy := pageY_bounds hs
@@ -88,7 +88,7 @@ theorem sameExcept_agreeing_task (w w' w₁ : ℝ) :
   · rfl
   · rfl
 
-/-- The population's routes: the practised preparation's task route 6 into
+/-- The population's routes: the practiced preparation's task route 6 into
 the premise-based answer, the familiar item's life link 16 into the
 agreeing experiential reply; familiar and unfamiliar interviews of one
 preparation differ only in that life link. -/
@@ -103,7 +103,7 @@ theorem population_routes :
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, fun _ ↦ sameExcept_agreeing_task _ _ _, rfl, rfl, rfl, rfl,
     rfl, rfl⟩
 
-/-- 06.20's support condition (GI3.1) at the practised preparation's entry:
+/-- 06.20's support condition (GI3.1) at the practiced preparation's entry:
 the familiar link's support of the agreeing reply pays its whole pool bill. -/
 theorem population_support_condition :
     pageRef 0 6 0 0 = 0 ∧ pageRef 16 6 0 0 = 8 ∧ pool 1 (pageRef 0 6 0) = 4 ∧
@@ -225,7 +225,7 @@ theorem population_beyond_allowance :
 /-- 25.6.7; L733. P: the admitted TR1.19 interview mind on any completed
 original Brownian ground, no input in the reply window, the told item heard
 (activity and trace one half); a declared preparation population of two
-equally weighted preparations, A with a practised task route 6 from the
+equally weighted preparations, A with a practiced task route 6 from the
 item to the premise-based answer and B without; a familiar item adds the
 life link 16 to the agreeing experiential reply, an unfamiliar item none.
 Agreement and premise-based justification are separate reads of the same

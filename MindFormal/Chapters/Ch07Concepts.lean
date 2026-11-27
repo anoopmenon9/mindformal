@@ -868,7 +868,7 @@ j. Supplied step: none. Conclusion: with 𝔉_k[𝒯] the chance that 11.11's re
 content k with constant target 𝒯, the actual start and exactly the mind's own activity innovation
 reaches α by H, each 𝔉_k is weakly increasing in 𝒯; when the two passage functions are matched
 (𝔉_i=𝔉_j) and the baselines are equal (b), the asymmetry is exactly 𝔉[𝒯_{i|j}]−𝔉[𝒯_{j|i}], the
-baselines cancelling, and it is nonnegative when the forward target is at least the reverse. -/
+baselines canceling, and it is nonnegative when the forward target is at least the reverse. -/
 theorem result_10_13_clause_3 (E : StateExperiment Ω N n T Λ J) (H : ℝ≥0) (α : ℝ) (i j : Fin N) :
     let S := E.own.data.toPhysicalNoiseData
     let F := fun (k : Fin N) (Tg : ℝ) ↦
@@ -3285,7 +3285,7 @@ of each corridor event: in the comparison arm, at a time t_* ≤ H_test some out
 O^−(t_*)−E is at least the action threshold ω, every non-strategy output's upper score O^++E stays
 below ω from the slot's earliest release time to t_*, and the slot releases by t_*; in the separate
 arm every strategy output's upper score O^++E stays below ω on [0,H_test]. Transfer is a native
-strategy act (an act of V labelled in O_strategy) at a time at most H_test. Supplied step: none.
+strategy act (an act of V labeled in O_strategy) at a time at most H_test. Supplied step: none.
 Conclusion: on each corridor event the run is the mind's own (almost surely); in the comparison arm
 V emits a strategy by t_*, so the corridor event lies in transfer; in the separate arm V emits no
 strategy by H_test, so the corridor event lies outside transfer; hence (AB1.1) and (AB2.1) give
@@ -3624,7 +3624,7 @@ theorem result_10_21_clause_2 (C : StateLearning Ω N n T Λ J)
 
 /-- 10.22 clause 2; ORDER L40b. P: the three-feature literal/conjunction repertoire, its display
 and partial cue. At this structural level no run or held writer is needed: each diagnostic
-literal covers four identically labelled new displays; a parity-pure cue fixes every feature
+literal covers four identically labeled new displays; a parity-pure cue fixes every feature
 and covers one display. This is the coverage distinction that the separately certified
 acquisition routes use, not a learning clock or a claim about inaccessible parity
 representations. -/

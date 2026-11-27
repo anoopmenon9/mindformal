@@ -363,8 +363,8 @@ equation `ẋ = ν(T − x)` with constant targets `T_i, T_j`, the advantage is
 `d₀ > 0` (the start branch) and `d_T > 0` it is positive before `t* = ν⁻¹ log(1 + d₀/d_T)`, zero at
 `t*`, negative after; with `d_T ≤ 0` it stays positive at every finite time. The release branch:
 for refractory period `ρ > 0` and every release index `m ≥ 1`, the rival is strictly ahead at
-`mρ` exactly when `m ≥ max(1, ⌊t*/ρ⌋ + 1)` (the first losing release when the tie favours the
-incumbent) and at least level exactly when `m ≥ max(1, ⌈t*/ρ⌉)` (when it favours the rival).
+`mρ` exactly when `m ≥ max(1, ⌊t*/ρ⌋ + 1)` (the first losing release when the tie favors the
+incumbent) and at least level exactly when `m ≥ max(1, ⌈t*/ρ⌉)` (when it favors the rival).
 
 (4) On every complete run, from every origin `a ≥ 0` (for instance a native selection), with all
 writers live: `x_i(a + r) = F(r) + Z(r) + e^{−νr} sup_{0≤u≤r} [−e^{νu}(F + Z)(u)]₊`, where `F` is

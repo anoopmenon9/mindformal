@@ -20,7 +20,7 @@ def controlExperiment {Ω : Type*} [MeasurableSpace Ω] (G : EquationGround Ω L
   experiment G hG R (υ := 1/5) (by norm_num) (sq_pos_of_pos hr)
     (controlAdvantage b) (controlAdvantage_bound b)
 
-/-- A nonempty positive neighbourhood meets the complete printed control's
+/-- A nonempty positive neighborhood meets the complete printed control's
 writer, target, other-output and auxiliary-failure requirements, at any finite H. -/
 theorem positive_control_parameters (H : ℝ≥0) :
     ∃ r : ℚ, 0<r ∧ (r:ℝ)<1/4 ∧

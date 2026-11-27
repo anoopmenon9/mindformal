@@ -185,7 +185,7 @@ Finite indices and the ambient measurable space are type parameters. admission-a
 experiment. own condition: J, lowPool, highPool, g, start, need, hJ, hP, hcost, hs, hreach.
 supplied step: none. 04.32 C7-C9: the valued-distractor reference's larger other-input pool
 delays a matched correct response while both targets remain reachable. This composes full-
-pool cost with I's crossing time; it does not establish the preceding colour acquisition,
+pool cost with I's crossing time; it does not establish the preceding color acquisition,
 first capture or the retained-trial mean. -/
 @[clause "04.32"]
 theorem result_04_32_reference (experiment : AdmittedExperiment Ω N n T Λ J)
@@ -1304,7 +1304,7 @@ every retained time in [0,H] on every history (deadline); (C9) d>0 and (C10) eps
 both-nonempty event Q measurable and the scored mean difference integrable under the conditional
 law given Q (hQ, scoredMeans). Supplied step: none; Q's positive mass and the groups'
 calibration are derived. Conclusion: d(1-eps)-H eps>0 and the conditional expected difference of
-the retained means given Q is at least d(1-eps)-H eps; no equal-error or favourable-removal
+the retained means given Q is at least d(1-eps)-H eps; no equal-error or favorable-removal
 assumption enters. -/
 @[clause "04.32" 4]
 theorem result_04_32_clause_4 (C : AdmittedLearning Ω N n T Λ J) {m r : ℕ}
@@ -1340,7 +1340,7 @@ theorem result_04_32_clause_4 (C : AdmittedLearning Ω N n T Λ J) {m r : ℕ}
 /-- 04.32 clause 3 (C5)-(C6); ORDER O05. Admission-and-adapter: C, the admitted experiment as one
 continuous run with a continuing-learning reference and its corridor control; the attention
 read's regularity is the admission's. Own conditions: a finite family of trials, each with its
-focus slot, proposed first winner (the formerly high-value colour in distractor trials, the
+focus slot, proposed first winner (the formerly high-value color in distractor trials, the
 target otherwise) and window from onset p through the earliest time L to the latest U; (C5) for
 every trial on the reference of every draw of the corridor event a first-focus target window
 (FocusTargetWindow, any reads): the winner's target and start take it to both bars plus their
@@ -1667,20 +1667,20 @@ theorem result_04_33_clause_1 (C : AdmittedLearning Ω N n T Λ J) (k : ℕ)
 experiment as one continuous run with a continuing-learning reference (value learning, both writers
 and every noise continue) and its corridor control; the positive rates η and nonnegative presences
 are the admission's. Own conditions, along the actual run of every draw of the corridor event: the
-high-reward colour c, the replacement colours, the familiar money contents M, one scalar value
-element b at horizon τ with the identity surprise response k(δ)=δ; initially unvalued colours
-(actual values zero at the start); over training [0,T_F]: (C1)-(C2) the colour's actual presence
+high-reward color c, the replacement colors, the familiar money contents M, one scalar value
+element b at horizon τ with the identity surprise response k(δ)=δ; initially unvalued colors
+(actual values zero at the start); over training [0,T_F]: (C1)-(C2) the color's actual presence
 times the money-forecast part of the actual surprise b(t)=Σ_{j∈M}(ṗ_j-p_j/τ)v_j integrates to at
 least A_c, its presence times the negative part of the rest a=δ-b to at most B_c; every
-replacement colour's to at most A_0 in magnitude and B_0 in absolute value; b_v at least each
-colour's raw value allowance (the training noise bound); afterwards through the test end S≤H,
+replacement color's to at most A_0 in magnitude and B_0 in absolute value; b_v at least each
+color's raw value allowance (the training noise bound); afterwards through the test end S≤H,
 L_c≥η∫p_c|δ|+2b_{v,c} and L_0≥η∫p_n|δ|+2b_{v,n}, the post-training value noise charged at twice
 its raw allowance; (C3) η(A_0+B_0)+b_v+L_0<η(A_c-B_c)-b_v-L_c. Supplied step: none; the value
 integral (C1) on the actual run with its noise term, and the presences' and forecasts'
 regularity, are derived. Conclusion: with probability at least 1-eps, at every time of [T_F,S]
-the actual colour value is at least V_c^-=η(A_c-B_c)-b_v-L_c, every replacement colour's value is
-at most V_0^+=η(A_0+B_0)+b_v+L_0 in magnitude, and the colour's exceeds it: training writes a
-larger positive colour value that holds through the test. -/
+the actual color value is at least V_c^-=η(A_c-B_c)-b_v-L_c, every replacement color's value is
+at most V_0^+=η(A_0+B_0)+b_v+L_0 in magnitude, and the color's exceeds it: training writes a
+larger positive color value that holds through the test. -/
 @[clause "04.32" 2]
 theorem result_04_32_clause_2 (C : AdmittedLearning Ω N n T Λ J) (c : Fin N)
     (neutral money : Finset (Fin N)) (b : Fin n) (a : T) {TF S Ac Bc A0 B0 Lc L0 bv : ℝ}

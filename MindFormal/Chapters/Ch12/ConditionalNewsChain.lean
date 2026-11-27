@@ -18,7 +18,7 @@ E: ChainResponse first derives invariant total and complete fixed pool on
 both phases from I. The installed proved cosine basis gives every mode
 and positive decay rate; integrating the forced coefficients then delay
 gives AN4's evaluated j=1,...,m-1 finite sum. The reflecting contraction,
-operator power series and centred-pulse integral prove the full maximum
+operator power series and centered-pulse integral prove the full maximum
 norm exposure/delay/link bound, rather than supplying a spectral answer.
 The half-unit cosine indexing is zero-based Fin m. This is the named held
 comparison of an existing chain, not its formation or a stochastic mean.
@@ -44,7 +44,7 @@ the printed valid UC3 enclosure, including entering uncertainty, all
 load/pool errors and reflected noise. Run has unrestricted original J;
 Native.ofCompleteExperiment is the literal countably driven projection.
 No trace, learned relation, retained pulse or changed value is erased.
-The result asserts neither monotone fading at every neighbour nor a
+The result asserts neither monotone fading at every neighbor nor a
 native null from elapsed time when writing/focus/returns/rehearsal replenish
 the lead. U: none. -/
 @[clause "15.12" 9]

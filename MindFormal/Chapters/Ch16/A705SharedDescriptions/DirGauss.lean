@@ -3,7 +3,7 @@ import MindFormal.Tools.ReflectedOU.Consequences
 set_option linter.style.header false
 set_option linter.style.longLine false
 
-/-! 19.29.38 tools: elementary bounds for a centred Gaussian law: an interval's mass is at most its
+/-! 19.29.38 tools: elementary bounds for a centered Gaussian law: an interval's mass is at most its
 length times the peak density; half the mass lies above zero; hence the upper tail beyond `c ≥ 0` is
 at least `1/2 − c/√(2πv)`, and the half-normal law puts at most `2α/(χ√(2π))` below `α`. -/
 
@@ -53,7 +53,7 @@ theorem gauss_Ici_zero {v : ℝ≥0} (hv : v ≠ 0) : (gaussianReal 0 v).real (I
   rw [h1, h2, probReal_univ, hzero] at hu
   linarith
 
-/-- The upper tail of a centred Gaussian beyond `c ≥ 0`. -/
+/-- The upper tail of a centered Gaussian beyond `c ≥ 0`. -/
 theorem gauss_tail_ge {v : ℝ≥0} (hv : v ≠ 0) {c : ℝ} (hc : 0 ≤ c) :
     1 / 2 - c / √(2 * π * v) ≤ (gaussianReal 0 v).real (Ici c) := by
   have hsplit : Ici (0 : ℝ) ⊆ Ioo 0 c ∪ Ici c ∪ {0} := by

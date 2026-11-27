@@ -214,7 +214,7 @@ theorem pair_mean_slope {e : ℝ} (he : 0 < e) (G : EquationGround Ω Coord)
     apply integral_eq_zero_of_ae
     exact Eventually.of_forall fun ω ↦ by simp
 
-/-- An open neighbourhood of the full overforecast preparation has
+/-- An open neighborhood of the full overforecast preparation has
 strictly negative complete III drift at every primary-one input. -/
 theorem overforecast_neighbourhood : ∃ r : ℝ≥0, 0 < r ∧
     ∀ s : MindState (Fin 2) 1 Unit Unit, ‖s - state 1 2‖ ≤ r → valueRate s < 0 := by
@@ -231,7 +231,7 @@ theorem overforecast_neighbourhood : ∃ r : ℝ≥0, 0 < r ∧
     rw [dist_eq_norm]
     exact hs.trans_lt (by change r / 2 < r; linarith)
 
-/-- The finite stopped neighbourhood and its positive-probability
+/-- The finite stopped neighborhood and its positive-probability
 initial residence are constructed. A joint Brownian tube of radius one
 on [0,1] supplies positive probability; continuity and a countable cover
 extract a deterministic positive residence time within that tube. -/

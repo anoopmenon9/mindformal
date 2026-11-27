@@ -232,7 +232,7 @@ theorem result_16_17_settled_weights_L46 :
   @MindFormal.Prospect.settled_weights
 
 /-- 16.17; ORDER L46. PT1.10--12 gives the full forecast cardinal identity and actual local-read
-calibration for an arbitrary finite catalogue embedded in the full content bank. It constructs
+calibration for an arbitrary finite catalog embedded in the full content bank. It constructs
 native comparison searches, proves their winner iff the exact score/deadline/priority test,
 proves deferral iff every endpoint is below requirement, and retains arbitrary releases with
 their full current maximum/priority test. P: N, n, M, K, O, T, Λ, J, _inst, _inst_1, I, port,

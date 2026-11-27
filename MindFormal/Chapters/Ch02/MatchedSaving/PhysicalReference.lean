@@ -70,7 +70,7 @@ theorem unmaskSearchAt_event {score raw : ℝ → Fin N → ℝ} {bar H : ℝ}
   subst bar'
   rfl
 
-/-- Source coefficient identification for the labelled reference. M1 is
+/-- Source coefficient identification for the labeled reference. M1 is
 evaluated for every content at the two declared reference preparations;
 the output reads retain the complete horizon/element bank. These are
 calibrations, not assumptions about a native winner or probability. -/

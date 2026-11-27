@@ -283,7 +283,7 @@ theorem delay_bounds {lam χ d L : ℝ} (hlam : 0 < lam) (hχ : 0 ≤ χ) (hL : 
 /-! ### Scalar closure of a linear read -/
 
 /-- 13.13 (14): a read's drift factors through the projected surprise for all surprises exactly when
-it is constant on every fibre of the projection (ℓ≠0). -/
+it is constant on every fiber of the projection (ℓ≠0). -/
 theorem closure_iff_fibres {n : ℕ} (ℓ : Fin n → ℝ) (hℓ : ℓ ≠ 0) (G : (Fin n → ℝ) → ℝ) :
     (∃ kt : ℝ → ℝ, ∀ z, G z = kt (∑ b, ℓ b * z b)) ↔
       ∀ z z', ∑ b, ℓ b * z b = ∑ b, ℓ b * z' b → G z = G z' := by

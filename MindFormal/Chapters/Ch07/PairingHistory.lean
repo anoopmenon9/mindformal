@@ -553,7 +553,7 @@ namespace PairingComparison
 
 variable {I : EquationInstance N n T Λ J} {c0 i0 : Fin N} {P : PairingSchedule}
 
-/-- 12.27 (RC7.1): inside pairing k<N the cue's and the partner's traces relax towards x:
+/-- 12.27 (RC7.1): inside pairing k<N the cue's and the partner's traces relax toward x:
 r(w)=x+(r₀−x)e^{−λ_l(w−a)} for w ∈ [a,a+L], a=k(L+ℓ). -/
 theorem pair_trace (C : PairingComparison I c0 i0 P) {k : ℕ} (hk : k < P.count) {b : Fin N}
     (hb : b = c0 ∨ b = i0) (l : Λ) {w : ℝ} (hw : w ∈ Icc (P.start k) (P.start k + P.L)) :

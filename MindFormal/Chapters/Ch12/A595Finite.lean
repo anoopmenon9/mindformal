@@ -19,7 +19,7 @@ causal input/receipt program, both timed IV/V records and entering releases,
 full relation/value banks, gain, each value rate and deterministic traces
 remain in E. P.floor states activity reflection at zero only; W/v have no
 boundaries. χ/hχ is the fixed, positive declared activity unit, chosen before
-the battery. All finite catalogue and probability instances describe these
+the battery. All finite catalog and probability instances describe these
 objects, not independent-trial or stationary assumptions.
 E: P's source certificate supplies a measurable input-envelope event and its
 failure bill, the whole entering bank, arbitrary allowed nonnegative inputs

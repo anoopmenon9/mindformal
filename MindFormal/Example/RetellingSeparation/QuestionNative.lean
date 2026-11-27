@@ -22,7 +22,7 @@ local notation "ℰ" => experiment s hs G hG use sourceQuery high preparation
 local notation "ℛ" => StateExperiment.supportHistory ℰ ω
 
 /-- Every eligible output is compared at the action release, including the
-acknowledgement and all four rating motors. The later cue supplies neither answer. -/
+acknowledgment and all four rating motors. The later cue supplies neither answer. -/
 theorem first_question_native_answer
     (hω : (ℰ).own.data.toPhysicalNoiseData.Good ω)
     (hb : ∀ t ≤ horizon, ∀ c, |(ℛ).driver t c| ≤ innovationAllowance)

@@ -8,7 +8,7 @@ noncomputable section
 open Set Filter Topology
 open scoped NNReal
 
-/-- Explicit polynomial bounds for the positive-parameter neighbourhood.
+/-- Explicit polynomial bounds for the positive-parameter neighborhood.
 The two answer residuals are zero and their contrast amplitude is unchanged. -/
 theorem family_polynomial_bounds {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1) :
     2*r^2*(5*r^2+7*(r^2)^2+12*r^2*(2*r)+2*r) ≤ 76*r^3 ∧

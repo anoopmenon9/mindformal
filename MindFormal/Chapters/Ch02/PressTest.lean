@@ -86,7 +86,7 @@ theorem live_event_slot_lt (C : LiveData Ω N n T Λ J 𝒩) (z : Ω) {k : ℕ} 
     Nat.le_floor ((le_div_iff₀ hθ).mpr (hk.trans htH))
   omega
 
-/-- 02.16 (16.5): the number of actual native presses, acts labelled `base` or `press`, with
+/-- 02.16 (16.5): the number of actual native presses, acts labeled `base` or `press`, with
 times in W. -/
 def LiveData.pressesIn (C : LiveData Ω N n T Λ J 𝒩) (base press : Fin N) (W : Set ℝ)
     (z : Ω) : ℕ :=

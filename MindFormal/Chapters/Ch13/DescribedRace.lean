@@ -140,7 +140,7 @@ theorem binary_native {E : StateExperiment Ω N n T Λ J} {H : ℝ≥0}
   · simpa only [h_targets] using h_deadline
 
 /-- The complete FR1.2 scores retain independently calibrated description
-contributions on both programmes in both frames. -/
+contributions on both programs in both frames. -/
 def framingScore (G L : ℝ → ℝ) (wg wl population : ℝ)
     (description : Bool → Fin 2 → ℝ) (frame : Bool) (i : Fin 2) : ℝ :=
   Prospect.framingScore G L wg wl population frame i + description frame i

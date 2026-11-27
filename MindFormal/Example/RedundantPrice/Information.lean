@@ -8,7 +8,7 @@ namespace MindFormal.RedundantPrice
 noncomputable section
 open Set MeasureTheory
 
-/-- Each labelled additional panel is a known function of the retained price. -/
+/-- Each labeled additional panel is a known function of the retained price. -/
 def priceCopies (p : ℝ) : Fin 8 → ℝ := fun _ ↦ p
 
 theorem priceCopies_measurable : Measurable priceCopies :=

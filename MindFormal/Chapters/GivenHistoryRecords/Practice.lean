@@ -44,7 +44,7 @@ theorem result_12_30_1_L576
 same original sample/time, with continuing gain, values, traces, writers,
 focus and action receipts. H: the printed full-score margin certificate on
 each of the finite correct-sequence windows: unqualified before its window,
-the labelled output qualified by its right endpoint, all qualified rivals
+the labeled output qualified by its right endpoint, all qualified rivals
 below it with the declared tie priority, and the actual entering release and
 subsequent refractory calendar inside those windows. WindowTests contains
 these primitive tests, no prescribed event. C: every actual native action

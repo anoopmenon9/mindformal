@@ -49,7 +49,7 @@ theorem norm_le_of_deriv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] 
 def startC (s₀ : ι → ℝ) : ι → ℂ := fun h ↦ (s₀ h : ℂ)
 
 omit [DecidableEq ι] in
-/-- The certificate's norm bound is nonnegative: the polydisc contains its centre. -/
+/-- The certificate's norm bound is nonnegative: the polydisc contains its center. -/
 theorem ConvergenceCertificate.bound_nonneg {b : ℕ → (ι → ℕ) → ι → ℝ} {s₀ : ι → ℝ}
     {R Rs K L : ℝ} (hc : ConvergenceCertificate b s₀ R Rs K L) : 0 ≤ K := by
   have hR := hc.radius_pos

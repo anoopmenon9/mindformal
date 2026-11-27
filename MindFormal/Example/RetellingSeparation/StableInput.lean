@@ -2,7 +2,7 @@ import MindFormal.Example.RetellingSeparation.InitialClocks
 import MindFormal.Run.ResidualClockIdentity
 set_option linter.style.header false
 
-/-! The initial native acknowledgement enables the continuing input.
+/-! The initial native acknowledgment enables the continuing input.
 No later winner or answer is used in this identification. -/
 namespace MindFormal.RetellingSeparation
 noncomputable section

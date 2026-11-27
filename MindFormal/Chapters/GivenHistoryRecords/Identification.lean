@@ -16,7 +16,7 @@ uses one fixed mind across the protocol family. H: each protocol's own
 horizon and a common candidate-independent measurable record kernel, retaining
 both clocks, labels, times and deferrals. C: identification of the selected
 read from the entire family law iff it is constant on the permitted law
-fibres, equivalently every identified set is a subsingleton. Nonempty Read
+fibers, equivalently every identified set is a subsingleton. Nonempty Read
 only supplies the recovery value outside the permitted image. Identification
 is relative to this class/instrument/calibration; no absolute calibration or
 new solver, finite original source, equal-law premise, or step. -/
@@ -49,7 +49,7 @@ theorem result_08_6_1_L576 {P : Type*} {Y : P → Type*}
 per candidate across all protocols. The actual maximal record contains input,
 activity, all D4 traces, focus and both native clocks. H: any candidate class,
 protocol horizons and common measurable maximal-record observation kernels.
-C: the same whole-family recovery/fibre/identified-set criterion, measurable
+C: the same whole-family recovery/fiber/identified-set criterion, measurable
 actual maximal records, and the separate measurable-factorization statement
 for any measurable observation and measurable recovery. Nonempty Read handles
 values outside the law image. No finite-original-source assumption, step,

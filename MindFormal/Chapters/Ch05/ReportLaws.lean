@@ -567,7 +567,7 @@ theorem row_reference_law (μ : Measure Ω) [IsProbabilityMeasure μ] {R r k : �
   set cfg : Ω → Finset (Fin R × Fin r) × Fin R × Equiv.Perm (Fin r) := fun z ↦ (S z, ρ z, σ z)
   have hRr : (0 : ℝ) < R := by exact_mod_cast hR
   have hrr : (0 : ℝ) < r := by exact_mod_cast hr
-  -- each labelled event, fiber by fiber
+  -- each labeled event, fiber by fiber
   have hX (q : Fin r) : MeasurableSet
       {z | (if rowAvail J (cfg z) q then truth z q else guess z q) = truth z q} := by
     have he : {z | (if rowAvail J (cfg z) q then truth z q else guess z q) = truth z q} =

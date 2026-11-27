@@ -49,7 +49,7 @@ theorem source_linear_shift_law (hB : BrownianFiltration μ ℱ B) (H : ℝ≥0)
     (hW.comp (measurable_pi_apply ()))
 
 /-- A measurable Brownian-path functional has no atom at a level whose
-fibres under linear translations are pairwise disjoint. Equivalence of
+fibers under linear translations are pairwise disjoint. Equivalence of
 the translated source distributions and countability of positive-mass
 disjoint measurable sets prove this without assuming a density. -/
 theorem source_functional_atom_null (hB : BrownianFiltration μ ℱ B) (H : ℝ≥0)

@@ -6,7 +6,7 @@ set_option linter.style.longLine false
 innovation stays within ϖ of ν∫₀ˢ k for a nonnegative integrable k on
 [0,t1], its activity stays within 2ϖ of the convolution of its own actual
 target plus k: the floor's push is flat above that convolution and only helps
-below it, exactly as for the centred corridor. -/
+below it, exactly as for the centered corridor. -/
 
 namespace MindFormal.A910SearchReturns
 noncomputable section

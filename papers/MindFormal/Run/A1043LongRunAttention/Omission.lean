@@ -6,7 +6,7 @@ Authors: Anoop R. Menon
 import MindFormal.Run.A1043LongRunAttention.Cover
 set_option linter.style.header false
 
-/-! Paper 2, long-run attention, (17): the omission block. One stage favouring `j` lasts a ramp
+/-! Paper 2, long-run attention, (17): the omission block. One stage favoring `j` lasts a ramp
 `𝔰`, then `H₀ + ρ`. If the run starts it with every activity at most `ℜ` and every activity
 innovation stays within `1` of the plan, then `j` is IV's qualifying winner throughout the
 plateau, so every native selection there selects `j`: any other content `i` goes unselected for
@@ -19,7 +19,7 @@ open scoped NNReal ENNReal
 
 variable {N n : ℕ} {T Λ : Type*} [Fintype T] [Fintype Λ]
 
-/-- The omission plan for content `i`: one stage of length `𝔰 + H₀ + ρ` favouring `j`. -/
+/-- The omission plan for content `i`: one stage of length `𝔰 + H₀ + ρ` favoring `j`. -/
 def omitPath (ν ρ b H₀ : ℝ) {N : ℕ} (j i : Fin N) : ℝ → ℝ :=
   planPath ν (ramp ν + H₀ + ρ) 1 (fun _ ↦ b) (fun _ ↦ stageSign j i)
 

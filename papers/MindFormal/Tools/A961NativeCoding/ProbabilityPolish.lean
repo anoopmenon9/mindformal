@@ -151,14 +151,14 @@ section Code
 variable (X : Type*) [MetricSpace X] [SecondCountableTopology X] [MeasurableSpace X]
   [BorelSpace X]
 
-/-- A countable dense set of centres. -/
+/-- A countable dense set of centers. -/
 def centres : Set X := (exists_countable_dense X).choose
 
 theorem centres_countable : (centres X).Countable := (exists_countable_dense X).choose_spec.1
 
 theorem centres_dense : Dense (centres X) := (exists_countable_dense X).choose_spec.2
 
-/-- A rational ball: a centre and the radius `1/(j+1)`. -/
+/-- A rational ball: a center and the radius `1/(j+1)`. -/
 abbrev BallIndex := ↥(centres X) × ℕ
 
 instance : Countable (BallIndex X) := by
@@ -195,7 +195,7 @@ theorem measurable_lawCode : Measurable (lawCode X) :=
     (measurable_coe_nnreal_ennreal.comp (testFun X k).continuous.measurable)).comp
     measurable_subtype_coe
 
-/-- The rational balls contain arbitrarily small neighbourhoods of every point. -/
+/-- The rational balls contain arbitrarily small neighborhoods of every point. -/
 theorem balls_small (u : Set X) (hu : IsOpen u) (x : X) (hx : x ∈ u) :
     ∃ s ∈ range (ballOf X), s ∈ 𝓝 x ∧ s ⊆ u := by
   obtain ⟨ε, hε, hεu⟩ := Metric.isOpen_iff.mp hu x hx

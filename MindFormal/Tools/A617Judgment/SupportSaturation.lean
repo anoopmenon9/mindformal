@@ -9,7 +9,7 @@ open scoped BigOperators
 variable {I : Type*} [Fintype I] [DecidableEq I]
 
 /-- S16's finite-drive price, including all unselected load. The comparison
-is the labelled saturated target, not a replacement for native normalization. -/
+is the labeled saturated target, not a replacement for native normalization. -/
 theorem saturation_error {σ g D E : ℝ} (hσ : 0 < σ) (hg : 0 ≤ g) (hg1 : g ≤ 1)
     (hD : 0 < D) (hE : 0 ≤ E) (u : I → ℝ) (hu : 0 ≤ u) (e : I)
     (he : D ≤ u e) (hother : ∑ j ∈ Finset.univ.erase e, u j ≤ E) (i : I) :

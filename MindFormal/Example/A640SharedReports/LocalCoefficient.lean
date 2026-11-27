@@ -12,7 +12,7 @@ open Set A617Judgment.SupportLearning
 open scoped NNReal BigOperators
 attribute [local instance] Classical.decEq Classical.propDecidable
 
-/-- A coefficient calculation on an artificial neighbourhood, with every
+/-- A coefficient calculation on an artificial neighborhood, with every
 coordinate present. It supplies no bound on an unknown trajectory. -/
 theorem native_local_difference (floor flip:Bool) {epsilon:ℝ} (he:0≤epsilon) (he1:epsilon≤1)
     (u q:Fin 3→ℝ) (hu:0≤u) (hu3:∀ i,u i≤3) (hq:∀ i,q i∈({0,1}:Set ℝ))

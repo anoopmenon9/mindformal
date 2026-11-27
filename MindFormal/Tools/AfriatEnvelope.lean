@@ -114,7 +114,7 @@ theorem nonsatiated_rationalization_garp (D : Set (C → ℝ))
   linarith
 
 /-- The explicit envelope is locally nonsatiated on nonnegative bundles.
-The nonempty commodity catalogue and strictly positive prices are explicit. -/
+The nonempty commodity catalog and strictly positive prices are explicit. -/
 theorem envelope_nonsatiated [Nonempty C] (p x : I → C → ℝ) (u m : I → ℝ)
     (hp : ∀ i c, 0 < p i c) (hm : ∀ i, 0 < m i) :
     Nonsatiated {y | ∀ c, 0 ≤ y c} (envelope p x u m) := by

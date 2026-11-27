@@ -36,7 +36,7 @@ theorem path_bddBelow {H : ℝ≥0} {K : Type*} (p : C(HorizonTime H, K → ℝ)
 /-- RP15's conclusions for one read against its reference with uniform error
 `err` on `[0,H]`: the shifted-level bracket of the censored first hit, the
 infinite value of an empty hitting set, and the time error at a crossing of
-positive slope under its printed neighbourhood and no-earlier-hit conditions. -/
+positive slope under its printed neighborhood and no-earlier-hit conditions. -/
 structure ArrivalBracket (H err : ℝ) (actual reference : ℝ → ℝ) : Prop where
   bracket : ∀ θ : ℝ,
     firstHit H (fun t ↦ θ - err ≤ reference t) ≤ firstHit H (fun t ↦ θ ≤ actual t) ∧

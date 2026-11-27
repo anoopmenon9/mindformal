@@ -60,7 +60,7 @@ theorem criterion_probability_clipped {Ω : Type*} [MeasurableSpace Ω]
 /-- 04.32 C7-C9: the valued-distractor reference's larger other-input pool
 delays a matched correct response while both targets remain reachable. This
 composes full-pool cost with I's crossing time; it does not establish the
-preceding colour acquisition, first capture or the retained-trial mean. -/
+preceding color acquisition, first capture or the retained-trial mean. -/
 theorem distractor_reference_delay {ν J lowPool highPool g start need : ℝ}
     (hν : 0 < ν) (hJ : 0 < J) (hP : 0 < lowPool) (hcost : lowPool < highPool)
     (hs : start < need) (hreach : need < J / highPool - g) :

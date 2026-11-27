@@ -157,7 +157,7 @@ theorem cosine_eigen {m : ℕ} (hm : 0 < m) (j i : Fin m) :
 
 
 
-/-- The reflecting nearest-neighbour average is a contraction in the
+/-- The reflecting nearest-neighbor average is a contraction in the
 coordinate maximum norm. This is a single-step estimate, not AN4's full
 semigroup or pulse bound. -/
 theorem neighbors_bound {m : ℕ} (x : Fin m → ℝ) (B : ℝ)

@@ -7,7 +7,7 @@ set_option linter.style.longLine false
 path following `r' = λ(x - r)` whose driver is below the exponential mixture
 `e^{-ν(s-a)} m + (1-e^{-ν(s-a)}) T + p` stays below the closed-form double convolution.
 The relaxation barrier: a path whose drift is `-α y + g` with `α ∈ [αl, αh]`, `αl > 0`,
-`g ≤ gh` stays below the exponential supersolution towards `gh/α`. -/
+`g ≤ gh` stays below the exponential supersolution toward `gh/α`. -/
 
 namespace MindFormal.A705SupportChoices
 noncomputable section

@@ -5,7 +5,7 @@ namespace MindFormal.ReadPatterns
 noncomputable section
 open LoadRegions
 
-/-- On the neighbourhood the residual is exactly P times the two-target
+/-- On the neighborhood the residual is exactly P times the two-target
 cross-product, using the original clipped targets. -/
 theorem utility_cross {α P δ : ℝ} (h : neighbourhood α P δ) :
     utilityResidual P δ = P *

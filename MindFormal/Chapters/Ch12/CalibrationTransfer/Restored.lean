@@ -21,9 +21,9 @@ theorem ordinary_settled_target {C : Type*} [Fintype C] {ν σ g : ℝ}
   exact (F.projected i).trans (max_eq_right (le_max_right _ _))
 
 /-- 15.17.2; L604 at the restored printed U12. P: a complete finite
-catalogue A+B, named positive interpreted probabilities summing to one,
+catalog A+B, named positive interpreted probabilities summing to one,
 one chi>0, nonnegative cutoff/supports and the actual unreported load L>0.
-H: the labelled settled noise-free comparison x=T, with the ordinary
+H: the labeled settled noise-free comparison x=T, with the ordinary
 activity floor at zero. C: calibration requires chi+mg<1; whenever that
 benchmark exists, its unique full-support residual gives the exact clipped
 and active discrepancies, signed tests and simultaneous calibration iff all
@@ -76,7 +76,7 @@ theorem result_15_17_4_L604 (E : CompleteExperiment (A := A) (N := N) (n := n)
        normalizedTarget (1 : ℝ) 0 (fun b : Bool ↦ if b then 1 else 3) true / (1 / 2) < 1 / 2) :=
   ⟨signed_conclusions E a hχ label F, competition_disappearance⟩
 
-/-- 15.17.5; L604, the restored U14 clause. P/H: the expressly labelled
+/-- 15.17.5; L604, the restored U14 clause. P/H: the expressly labeled
 binding-dominant episode comparison with negligible across-case background,
 weak read feedback and negligible threshold relative to signal; its two
 reference activities are the printed common positive factor c times
@@ -84,7 +84,7 @@ reference activities are the printed common positive factor c times
 is the displayed tilt, its exact discrepancy is positive for mu<1/2 and
 zero at mu=1/2. The complete flight table mu=.1,p=.5,other row1/18 gives
 ratio9:1, read .9 and error .4; every scale has maximal error at least .4.
-This labelled corner asserts no native acquisition at finite coefficients;
+This labeled corner asserts no native acquisition at finite coefficients;
 those use the full support read and the separate U15 certificate. -/
 @[clause "15.17" 5]
 theorem result_15_17_5_L604 {c m p : ℝ} (hc : 0 < c) (hm : 0 < m) (hm1 : m < 1)

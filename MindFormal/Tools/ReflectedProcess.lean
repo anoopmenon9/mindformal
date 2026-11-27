@@ -141,7 +141,7 @@ namespace LocalCoeff
 
 variable [Fintype I] [Fintype J] (c : LocalCoeff ℱ I J) {T : ℝ≥0}
 
-/-- The ball of radius `‖x‖ + 1` is a neighbourhood of `x`. -/
+/-- The ball of radius `‖x‖ + 1` is a neighborhood of `x`. -/
 theorem closedBall_mem_nhds (x : I → ℝ) :
     Metric.closedBall (0 : I → ℝ) ((‖x‖₊ + 1 : ℝ≥0) : ℝ) ∈ 𝓝 x := by
   refine Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds ?_) Metric.ball_subset_closedBall

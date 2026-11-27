@@ -45,7 +45,7 @@ theorem probability (p : M → ℝ) (ok : M → Bool) (hp : Probability p)
     exact div_self positive.ne'
 
 /-- Removing a subset and renormalizing costs exactly its missing mass
-in total variation on the original, fully labelled mark space. -/
+in total variation on the original, fully labeled mark space. -/
 theorem distance (p : M → ℝ) (ok : M → Bool) (hp : Probability p)
     (positive : 0 < accepted p ok) :
     MarkError.tv p (conditioned p ok) = 1 - accepted p ok := by

@@ -5,7 +5,7 @@ namespace MindFormal.CalibrationTransfer
 noncomputable section
 open CalibrationScale
 
-/-- The denominator and read in the labelled binding-dominant comparison. -/
+/-- The denominator and read in the labeled binding-dominant comparison. -/
 def tiltDen (μ p : ℝ) : ℝ := p * (1 - μ) + (1 - p) * μ
 
 def tilt (μ p : ℝ) : ℝ := p * (1 - μ) / tiltDen μ p
@@ -51,7 +51,7 @@ theorem tilt_balanced (p : ℝ) : tilt (1 / 2) p = p := by
   unfold tilt tiltDen
   ring_nf
 
-/-- This is an external one-scale diagnostic for the labelled activities;
+/-- This is an external one-scale diagnostic for the labeled activities;
 the original linear instrument is never replaced by their ratio. -/
 theorem binding_best {c μ p : ℝ} (hc : 0 < c) (hμ : 0 < μ) (hμ1 : μ < 1)
     (hp : 0 < p) (hp1 : p < 1) :

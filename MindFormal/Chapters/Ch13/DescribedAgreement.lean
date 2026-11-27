@@ -56,7 +56,7 @@ theorem support_record_path (E : StateExperiment Ω N n T Λ J)
     simpa [nativeActionHistory,he,pathRecord] using hk
 
 /-- The unchanged representation/continuation law, read and clocks give
-the same law for every finite native response catalogue. State-dependent
+the same law for every finite native response catalog. State-dependent
 loading, carried histories, ties and deferrals are all retained. -/
 theorem agreement_law (E : StateExperiment Ω N n T Λ J)
     (E' : StateExperiment Ω' N n T Λ J) (H : ℝ≥0)

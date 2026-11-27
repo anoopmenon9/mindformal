@@ -1,7 +1,7 @@
 import MindFormal.Chapters.Ch12.Calibration
 set_option linter.style.header false
 
-/-! U12 is a labelled settled comparison. Every unreported transformed
+/-! U12 is a labeled settled comparison. Every unreported transformed
 support remains in L; the benchmark uses that actual load. -/
 namespace MindFormal.CalibrationScale
 noncomputable section

@@ -2,7 +2,7 @@ import MindFormal.Tools.ReflectedLocality
 set_option linter.style.header false
 
 /-!
-Localisation of the reflected equation of `ReflectedSDE`. The coefficients are Lipschitz only on
+Localization of the reflected equation of `ReflectedSDE`. The coefficients are Lipschitz only on
 bounded sets of states, with a constant `lip R` on the ball of radius `R`, and of at most linear
 growth (`EQUATIONS.md`, C1). Truncated at radius `R` (the state clamped to the box `[-R, R]^I`, the
 ball of radius `R` in the sup norm) they are Lipschitz, with the same linear growth, so the
@@ -517,7 +517,7 @@ def momentConst (c : LocalCoeff ℱ I J) (reflect : PathReflection I) (μ : Meas
         * T))
 
 include hB in
-/-- **Localisation.** For coefficients Lipschitz only on bounded sets and of at most linear growth
+/-- **Localization.** For coefficients Lipschitz only on bounded sets and of at most linear growth
 (C1), every null set known at time `0` and a start known at time `0` and in `L²`: for each radius
 `n` the equation truncated at `n` has a unique solution `Z n` on `[0,T]`; up to its exit time from
 the ball of radius `n` (at positive times) it reads the original coefficients, and it is the

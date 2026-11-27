@@ -63,7 +63,7 @@ theorem result_10_16_1_L804 :
 /-- 10.16.2; L804 (S802's repair). The seed probability (C6) with the box test
 closed at a valid rectangular box constant. On every admitted constant-noise mind
 whose loading is diagonal with strictly positive, possibly unequal, amplitudes s_c:
-for any constant L valid for the complete drift on the δ-neighbourhood of a
+for any constant L valid for the complete drift on the δ-neighborhood of a
 finite-energy activity-only comparison that solves the full reflected equations
 (its native guards negative there), 2b exp(2LH) < δ gives the certified coholding
 event (both native clocks empty, the complete state within δ of the comparison)

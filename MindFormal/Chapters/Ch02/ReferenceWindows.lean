@@ -493,7 +493,7 @@ theorem passageTime_need_mono {ν c z b1 b2 : ℝ} (hν : 0 < ν) (hz : z < b1) 
 
 /-- 02.19 (F4), (F7), (F8): the fan window stated by the entry's own premises: encoding onset
 d, a held comparison whose complete target for the probed fact is the constant `target` on
-(d,U] from activity `start` at d (the labelled held comparison of F4), an activity-sensitive
+(d,U] from activity `start` at d (the labeled held comparison of F4), an activity-sensitive
 recognition read `read` strictly increasing on [start, target] with read(b∓)=action bar ∓ the
 computed score error (F7's inverse-read thresholds), headroom start<b−<=b+<target, every
 competing output's reference score below the bar minus the error on [d,U] (F8's competitor

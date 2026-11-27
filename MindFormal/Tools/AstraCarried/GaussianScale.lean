@@ -6,7 +6,7 @@ namespace MindFormal.AstraCarried
 noncomputable section
 
 /-- A strictly positive original noise size for a specified finite
-excursion bill. Choosing it never changes the source catalogue. -/
+excursion bill. Choosing it never changes the source catalog. -/
 def gaussianScale (b H A ε : ℝ) : ℝ := b / Real.sqrt (2 * H * Real.log (A / ε))
 
 theorem gaussianScale_positive {b H A ε : ℝ}

@@ -11,11 +11,11 @@ set_option linter.style.header false
 receives the actual constant command `z`; every other content receives nothing. Attention is hidden.
 The record is the first native action through the inclusive deadline `H`: its recorded label and
 its time, or the isolated deferral record when no action occurs by `H`. The recorded labels are the
-output contents, named by an injective labelling whose range is the output set; any further
+output contents, named by an injective labeling whose range is the output set; any further
 contents are hidden.
 
 A choice learner is one finite admitted instance (finitely many original sources), its input
-content, its labelling and one common preparation. It realizes a record law at a command when, on
+content, its labeling and one common preparation. It realizes a record law at a command when, on
 some Brownian ground, a complete native experiment of that instance (activity reflected at zero
 only, empty entering records) whose start has the preparation's law and whose input is the
 command has that law as the law of its first-action record. The countable instrument asks this at
@@ -153,7 +153,7 @@ structure ChoiceJointRealization {N n p q m M : ℕ}
     firstChoice lab H (slot0 (E.observed.records H ω () false).val))) = Q
 
 /-- **A choice learner**: one finite architecture with finitely many original sources, its
-instance, its input content, its labelling of the outputs and its common preparation. -/
+instance, its input content, its labeling of the outputs and its common preparation. -/
 structure CLearner (M : ℕ) where
   N : ℕ
   n : ℕ
@@ -168,7 +168,7 @@ structure CLearner (M : ℕ) where
 namespace CLearner
 variable {M : ℕ}
 
-/-- EQUATIONS' admission; the input content is sensed; the labelling names the outputs once each. -/
+/-- EQUATIONS' admission; the input content is sensed; the labeling names the outputs once each. -/
 def Admitted (L : CLearner M) : Prop :=
   InstanceAdmission L.inst ∧ L.inp ∈ L.inst.sensed ∧ Function.Injective L.lab ∧
     ∀ j, L.inst.reads.outputs j = true ↔ j ∈ range L.lab

@@ -41,7 +41,7 @@ theorem gaussian_vector_covariance (F : X → Ω → J → ℝ) (Q : X → ℝ�
     change (∫ x, (∫ ω, F x ω i * F x ω j ∂μ) ∂ν) = 0
     simp only [hf, integral_zero]
 
-/-- An independent centered Gaussian fibre with strictly positive clock
+/-- An independent centered Gaussian fiber with strictly positive clock
 has full support in every finite source dimension. Product integration
 preserves positivity even for a singular mixing distribution. -/
 theorem gaussian_vector_open (F : X → Ω → J → ℝ) (Q : X → ℝ≥0)
