@@ -6,6 +6,8 @@ line, as of November 8, 2026. A clause may be stated by more than one theorem; e
 printed hypotheses as premises and no other step. The book's results are listed by chapter and by the number the
 book prints, followed by the key under which the Lean names them; the others by chapter and key.
 
+Every theorem and definition can be read online, each name linked to its definition: https://lean.anooprmenon.com
+
 ## The book
 
 ### Chapter 2

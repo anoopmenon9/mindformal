@@ -5,6 +5,8 @@ mind as five equations, for activity, links, value, attention and action, and de
 deliberation, memory, search, concepts, value, learning, logic, judgment, choice, exchange, markets and minds dealing
 with one another. This package is the Lean 4 project that states and proves those results, as of November 8, 2026.
 
+Every theorem and definition can be read online, each name linked to its definition: https://lean.anooprmenon.com
+
 ## The main results
 
 - **The mind's run exists and is unique.** Take any mind the five equations admit: its noise comes from finitely many

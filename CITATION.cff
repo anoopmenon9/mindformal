@@ -12,6 +12,7 @@ version: "v1.0.0"
 date-released: 2026-12-01
 doi: 10.5281/zenodo.24584347
 repository-code: "https://github.com/anoopmenon9/mindformal"
+url: "https://lean.anooprmenon.com"
 license: Apache-2.0   # the vendored libraries keep their own licenses (NOTICE)
 keywords:
   - Lean 4

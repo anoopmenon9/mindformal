@@ -4,6 +4,8 @@ The run of the mind, seventeen main statements, the objects the theorems are abo
 are defined, as of November 8, 2026. Each statement is its type as Lean prints it, with every name in full; its source
 form is at the line given. Each object and definition is copied from its file.
 
+Every theorem and definition can be read online, each name linked to its definition: https://lean.anooprmenon.com
+
 ## The mind's run exists and is unique
 
 ### 02.12 — When the vector value equations determine one process (Theorem)
