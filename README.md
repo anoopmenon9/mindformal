@@ -5,6 +5,22 @@ mind as five equations, for activity, links, value, attention and action, and de
 deliberation, memory, search, concepts, value, learning, logic, judgment, choice, exchange, markets and minds dealing
 with one another. This package is the Lean 4 project that states and proves those results, as of November 8, 2026.
 
+## The main results
+
+- **The mind's run exists and is unique.** Take any mind the five equations admit: its noise comes from finitely many
+  Brownian sources, with an amplitude that may depend on its state, its input and where its attention is; its activity
+  is reflected at zero and its links and values are unbounded; attention and action are chosen by threshold rules on its
+  own path; and its world may respond to its past actions. From any start, a run on the mind's own noise exists for all
+  time, and every other such run agrees with it at every time almost surely, with the same records of focus and action
+  (`result_02_12_2_L771`).
+- **The stochastic calculus it needed, built here.** The Itô integral against several Brownian sources on one
+  filtration; existence and uniqueness on any horizon for reflected equations whose drift and noise amplitude depend on
+  the state, Lipschitz in it; Doob's Lᵖ inequality in continuous time; and invariant probabilities under minorization,
+  with geometric convergence. Other Lean work can use them.
+- **The normative standards in one mind.** For classical logic, probability and Bayes' rule, expected utility, and Nash
+  equilibrium, a Lean theorem states an exact test of the standard, and further Lean theorems show a mind's learning
+  meeting it or coming close to it. `STATEMENTS.md` prints both for each, after the run's theorem.
+
 ## What is proved
 
 | Set | Results | Clauses that assert something |
@@ -20,7 +36,8 @@ compared with the printed claim, with every definition it reaches, by a reader t
 
 `INDEX.md` lists every result: the book's by chapter and printed number, then the companion's and the supporting
 results, each clause with the theorem that states it and its file and line (2,778 theorems in all). `STATEMENTS.md`
-gives the objects the theorems are about, where each of the five equations is defined, and seventeen main statements.
+gives the run's theorem, seventeen main statements, the objects the theorems are about, and where each of the five
+equations is defined.
 
 ## Build
 

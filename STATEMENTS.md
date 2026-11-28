@@ -1,191 +1,71 @@
 # Main statements
 
-The objects the theorems are about, where the five equations are defined, and seventeen main statements, as of
-November 8, 2026. Each object is copied from its file. Each statement is its type as Lean prints it, with every name in
-full; its source form is at the line given.
+The run of the mind, seventeen main statements, the objects the theorems are about, and where the five equations
+are defined, as of November 8, 2026. Each statement is its type as Lean prints it, with every name in full; its source
+form is at the line given. Each object and definition is copied from its file.
 
-## The objects
+## The mind's run exists and is unique
 
-### `EquationInstance`
+### 02.12 — When the vector value equations determine one process (Theorem)
 
-[MindFormal/Equations/AdmittedMind.lean:30](MindFormal/Equations/AdmittedMind.lean#L30)
-
-```lean
-structure EquationInstance (N n : ℕ) (T Λ J : Type*) where
-  activity : ActivityParameters
-  transform : InputTransform
-  β : ℝ
-  η : Fin n → ℝ
-  τ : T → ℝ
-  rate : Λ → ℝ
-  sensed : Finset (Fin N)
-  primary : Finset (Fin N)
-  drive : ℝ → ℝ → (Fin n → T → ℝ) → ℝ
-  residue : (Λ → ℝ) → ℝ
-  presence : (Λ → ℝ) → ℝ
-  delivery : ({i // i ∈ primary} → ℝ) → Fin n → ℝ
-  response : (Fin n → ℝ) → Fin n → ℝ
-  gain : (T → Fin n → ℝ) → ℝ
-  reads : PhysicalNativeReads N n T
-  pause : Bool → ℝ
-  amplitude : InstanceArguments N n T Λ → CoordinateIndex (Fin N) n T Λ → J → ℝ
-```
-
-### `InstanceAdmission`
-
-[MindFormal/Equations/AdmittedMind.lean:91](MindFormal/Equations/AdmittedMind.lean#L91)
+Clause 2 · `MindFormal.A771GlobalWellPosed.result_02_12_2_L771` · [MindFormal/Chapters/Ch02/A771GlobalWellPosed/Clauses.lean:41](MindFormal/Chapters/Ch02/A771GlobalWellPosed/Clauses.lean#L41)
 
 ```lean
-structure InstanceAdmission (I : EquationInstance N n T Λ J) : Prop where
-  value_dimension : 1 ≤ n
-  horizon_positive : ∀ t, 0 < I.τ t
-  horizon_distinct : Function.Injective I.τ
-  rate_positive : ∀ l, 0 < I.rate l
-  rate_distinct : Function.Injective I.rate
-  learning_positive : ∀ b, 0 < I.η b
-  binding_positive : 0 < I.β
-  binding_lt_one : I.β < 1
-  awareness_nonnegative : 0 ≤ I.reads.awarenessBar
-  pause_positive : ∀ c, 0 < I.pause c
-  primary_sensed : I.primary ⊆ I.sensed
-  regular : PresenceIndependentRegularity I.drift
-  drive_bounded_lipschitz : LipschitzOnBalls
-    (fun z : ℝ × ℝ × (Fin n → T → ℝ) ↦ I.drive z.1 z.2.1 z.2.2)
-    {z | 0 ≤ z.1 ∧ z.2.1 ∈ ({0,1} : Set ℝ)}
-  presence_differentiable : DifferentiableOn ℝ I.presence {r | 0 ≤ r}
-  presence_derivative_lipschitz :
-    LipschitzOnBalls (fderivWithin ℝ I.presence {r | 0 ≤ r}) {r | 0 ≤ r}
-  transform_bounded_lipschitz : LipschitzOnBalls I.transform.ψ univ
-  response_bounded_lipschitz : LipschitzOnBalls I.response univ
-  attention_bounded_lipschitz : ∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
-    LipschitzOnWith K I.reads.attention {z | ‖z.val‖ ≤ R}
-  output_bounded_lipschitz : ∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
-    LipschitzOnWith K I.reads.output {z | ‖z.val‖ ≤ R}
-  transform_growth : PrimitiveGrowth I.transform.ψ univ
-  residue_growth : PrimitiveGrowth I.residue {r | 0 ≤ r}
-  presence_growth : PrimitiveGrowth I.presence {r | 0 ≤ r}
-  delivery_lipschitz : LipschitzOnBalls I.delivery {u | 0 ≤ u}
-  delivery_growth : PrimitiveGrowth I.delivery {u | 0 ≤ u}
-  attention_lipschitz : LocallyLipschitz I.reads.attention
-  output_lipschitz : LocallyLipschitz I.reads.output
-  attention_growth : ∃ K : ℝ, 0 ≤ K ∧ ∀ z, |I.reads.attention z| ≤ K*(1+‖z.val‖)
-  output_growth : ∃ K : ℝ, 0 ≤ K ∧ ∀ z, |I.reads.output z| ≤ K*(1+‖z.val‖)
-  drive_nonnegative : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v, 0 ≤ I.drive u q v
-  drive_input_monotone : ∀ q ∈ ({0,1} : Set ℝ), ∀ v, MonotoneOn (fun u ↦ I.drive u q v) (Ici 0)
-  drive_attended : ∀ u, 0 ≤ u → ∀ v, I.drive u 0 v < I.drive u 1 v
-  drive_magnitude_monotone : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v w,
-    (∀ b t, |v b t| ≤ |w b t|) → I.drive u q v ≤ I.drive u q w
-  drive_magnitude_bounded : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v b t,
-    ∃ K : ℝ, ∀ r : ℝ, |I.drive u q (Function.update v b (Function.update (v b) t r))| ≤ K
-  drive_zero : ∀ v, I.drive 0 0 v = 0
-  presence_nonnegative : ∀ r, 0 ≤ r → 0 ≤ I.presence r
-  presence_monotone : MonotoneOn I.presence {r | 0 ≤ r}
-  presence_zero : I.presence 0 = 0
-  gain_positive : ∀ z, 0 ≤ z → 0 < I.gain z
-  gain_monotone : MonotoneOn I.gain {z | 0 ≤ z}
-  delivery_nonnegative : ∀ u, 0 ≤ u → 0 ≤ I.delivery u
-  delivery_zero : I.delivery 0 = 0
-  response_zero : I.response 0 = 0
-  response_monotone : ∀ b j,
-    (∀ v, Monotone (fun r : ℝ ↦ I.response (Function.update v j r) b)) ∨
-    (∀ v, Antitone (fun r : ℝ ↦ I.response (Function.update v j r) b))
-  attention_activity_monotone : ∀ v, Monotone (fun x : ℝ≥0 ↦
-    I.reads.attention ⟨(x,v),x.coe_nonneg⟩)
-  attention_value_monotone : ReadValueMonotone I.reads.attention
-  output_activity_monotone : ∀ v, Monotone (fun x : ℝ≥0 ↦
-    I.reads.output ⟨(x,v),x.coe_nonneg⟩)
-  output_value_monotone : ReadValueMonotone I.reads.output
-  amplitude_lipschitz : LipschitzOnBalls I.amplitude instanceArgumentDomain
-  amplitude_growth : PrimitiveGrowth I.amplitude instanceArgumentDomain
-  activity_amplitude_bounded : ∃ K : ℝ, ∀ z ∈ instanceArgumentDomain, ∀ i,
-    ‖I.amplitude z (.inr (.inl i))‖ ≤ K
-  activity_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i,
-    I.amplitude z (.inr (.inl i)) ≠ 0
-  relation_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i j,
-    I.amplitude z (.inl (i,j)) ≠ 0
-  value_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i t,
-    (fun b j ↦ I.amplitude z (.inr (.inr (.inl (i,b,t)))) j) ≠ 0
-  trace_noise_zero : ∀ z i l j, I.amplitude z (.inr (.inr (.inr (i,l)))) j = 0
+∀ {Ω : Type u_1} [mΩ : MeasurableSpace Ω] {N n : ℕ} {T : Type u_2} {Λ : Type u_3} {J : Type u_4} [inst : Fintype T]
+  [inst_1 : Fintype Λ] [inst_2 : Fintype J] {G : MindFormal.EquationGround Ω J}
+  {I : MindFormal.EquationInstance N n T Λ J} (A : MindFormal.InstanceAdmission I)
+  (hG : MindFormal.CompletedEquationGround G) (W : MindFormal.ConstructedWorld I G)
+  (S : MindFormal.EquationStart G N n T Λ),
+  ∃ X,
+    ∃ (hX : MindFormal.A771GlobalWellPosed.IsOwnRun S A hG W X),
+      (∀ᵐ (ω : Ω) ∂G.μ, ∀ (t : NNReal), MindFormal.PhysicalMindState (X t ω)) ∧
+        (∀ (H r : ℕ), MindFormal.A771GlobalWellPosed.FloorPush ⋯ ⋯ fun ω ↦ ↑(S.state ω)) ∧
+          (∀ (X' : NNReal → Ω → MindFormal.MindState (Fin N) n T Λ)
+              (hX' : MindFormal.A771GlobalWellPosed.IsOwnRun S A hG W X'),
+              ∀ᵐ (ω : Ω) ∂G.μ,
+                (∀ (t : NNReal), X' t ω = X t ω) ∧
+                  (∀ (H : NNReal),
+                      MindFormal.procRecords I.reads I.pause ⋯ ⋯ H ω = MindFormal.procRecords I.reads I.pause ⋯ ⋯ H ω) ∧
+                    ∀ (H r : ℕ),
+                      ∀ t ≤ ↑H,
+                        MindFormal.A771GlobalWellPosed.levelPush ⋯ ⋯ (fun ω ↦ ↑(S.state ω)) t ω =
+                          MindFormal.A771GlobalWellPosed.levelPush ⋯ ⋯ (fun ω ↦ ↑(S.state ω)) t ω) ∧
+            ∀ (Z : NNReal → Ω → MindFormal.MindState (Fin N) n T Λ),
+              (MindFormal.A771GlobalWellPosed.IsOwnRun S A hG W fun t ω c ↦
+                  if MindFormal.mindFloor c = true then max (Z t ω c) 0 else Z t ω c) →
+                ∀ᵐ (ω : Ω) ∂G.μ,
+                  ∀ (t : NNReal), (fun c ↦ if MindFormal.mindFloor c = true then max (Z t ω c) 0 else Z t ω c) = X t ω
 ```
 
-### `EquationGround`
-
-[MindFormal/Run/Ground.lean:16](MindFormal/Run/Ground.lean#L16)
+Its run `IsOwnRun` is defined at [MindFormal/Run/A771GlobalWellPosed/Construction.lean:305](MindFormal/Run/A771GlobalWellPosed/Construction.lean#L305):
 
 ```lean
-structure EquationGround (Ω J : Type*) [mΩ : MeasurableSpace Ω] where
-  μ : Measure Ω
-  probability : IsProbabilityMeasure μ
-  filtration : Filtration ℝ≥0 mΩ
-  brownian : J → ℝ≥0 → Ω → ℝ
-  isBrownian : ∀ j, IsBrownianReal (brownian j) μ
-  adapted : ∀ j, StronglyAdapted filtration (brownian j)
-  joint_independent : iIndepFun (fun j z ↦ fun t ↦ brownian j t z) μ
-  future_independent : ∀ s : ℝ≥0, Indep (filtration s)
-    (MeasurableSpace.comap (fun z ↦ fun p : J × ℝ≥0 ↦
-      brownian p.1 (s + p.2) z - brownian p.1 s z) inferInstance) μ
+structure IsOwnRun (X : ℝ≥0 → Ω → MindState (Fin N) n T Λ) : Prop where
+  continuous : ∀ ω, Continuous fun t ↦ X t ω
+  adapted : StronglyAdapted G.filtration X
+  solves : ∀ H r : ℕ, SolvesOwn (M := runLevel S A hG W H r) continuous adapted
+    fun ω ↦ (S.state ω).val
 ```
 
-### `CompletedEquationGround`
-
-[MindFormal/Run/Ground.lean:33](MindFormal/Run/Ground.lean#L33)
-
-```lean
-def CompletedEquationGround (G : EquationGround Ω J) : Prop :=
-  ∀ s : Set Ω, G.μ s = 0 → MeasurableSet[G.filtration 0] s
-```
-
-### `StateExperiment`
-
-[MindFormal/Run/StateAdapter.lean:491](MindFormal/Run/StateAdapter.lean#L491)
-
-```lean
-structure StateExperiment (Ω : Type*) [MeasurableSpace Ω] (N n : ℕ) (T Λ J : Type*)
-    [Fintype T] [Fintype Λ] [Fintype J] where
-  mind : EquationInstance N n T Λ J
-  admission : InstanceAdmission mind
-  ground : EquationGround Ω J
-  completed : CompletedEquationGround ground
-  world : ConstructedWorld mind ground
-  start : EquationStart ground N n T Λ
-  start_sq : MemLp (fun z ↦ (start.state z).val) 2 ground.μ
-  horizon : ℝ≥0
-  radius : ℝ≥0
-  radius_pos : 0 < radius
-  inputBound : ℝ≥0
-  allow : (J → ℝ) → CoordinateIndex (Fin N) n T Λ → ℝ
-  allow_pos : ∀ a, (∀ j, 0 < a j) → ∀ i, 0 < allow a i
-  /-- The loading bound of each row over the truncation: at admissible arguments whose state lies
-  in the ball of the radius and whose input lies within the clamp. -/
-  bound : CoordinateIndex (Fin N) n T Λ → ℝ
-  bound_pos : ∀ c, 0 < bound c
-  amp_bound : ∀ c, ∀ z ∈ instanceArgumentDomain, ‖z.1‖ ≤ radius → ‖z.2.1‖ ≤ inputBound →
-    ∑ k, (mind.amplitude z c k) ^ 2 ≤ bound c ^ 2
-```
-
-## Where the five equations are defined
-
-| What | Lean definition | File |
-|---|---|---|
-| The coefficients an instance chooses | `EquationInstance` | [MindFormal/Equations/AdmittedMind.lean:30](MindFormal/Equations/AdmittedMind.lean#L30) |
-| The conditions on them (admission) | `InstanceAdmission` | [MindFormal/Equations/AdmittedMind.lean:91](MindFormal/Equations/AdmittedMind.lean#L91) |
-| I–III: the drift of activity, links and values | `assembledDrift` | [MindFormal/Equations/AssembledDrift.lean:77](MindFormal/Equations/AssembledDrift.lean#L77) |
-| I–III: the run on the mind's own noise, `E.own` | `StateExperiment.own` | [MindFormal/Run/OwnRun.lean:773](MindFormal/Run/OwnRun.lean#L773) |
-| IV–V: first eligible hit, largest score, fixed priority | `NativeSearch` | [MindFormal/Equations/NativeCore.lean:12](MindFormal/Equations/NativeCore.lean#L12) |
-| IV–V: the schedule with its refractory pause | `NativeSchedule` | [MindFormal/Equations/NativeCore.lean:39](MindFormal/Equations/NativeCore.lean#L39) |
-| IV–V: the eligibility guards (awareness and attention; output) | `PhysicalNativeReads.guards` | [MindFormal/Run/PhysicalNativeReads.lean:28](MindFormal/Run/PhysicalNativeReads.lean#L28) |
-| IV–V: the scores | `PhysicalNativeReads.scores` | [MindFormal/Run/PhysicalNativeReads.lean:21](MindFormal/Run/PhysicalNativeReads.lean#L21) |
-| IV–V: the schedules on the actual path | `PhysicalGlobalData.native` | [MindFormal/Run/PhysicalGlobalNative.lean:12](MindFormal/Run/PhysicalGlobalNative.lean#L12) |
-| IV: the attention indicator | `PhysicalGlobalData.pulse` | [MindFormal/Run/PhysicalGlobalNative.lean:22](MindFormal/Run/PhysicalGlobalNative.lean#L22) |
-| The world | `ConstructedWorld` | [MindFormal/Run/Ground.lean:52](MindFormal/Run/Ground.lean#L52) |
-| The start | `EquationStart` | [MindFormal/Run/Ground.lean:63](MindFormal/Run/Ground.lean#L63) |
-| The constant-noise special case | `AdmittedExperiment` | [MindFormal/Run/ChapterBundles.lean:34](MindFormal/Run/ChapterBundles.lean#L34) |
+Take an admitted mind, a completed ground, a constructed world and a start. Then a run on the mind's own noise exists,
+and almost surely its state is physical at every time. The run's push is the reflection term that keeps activity at or
+above zero. At every truncation level, almost surely up to the earlier of the level's horizon and the run's exit from
+that level, the push is zero off the activities, and on each activity it is the running maximum of the negative part of
+the start plus the drift and noise accumulated along the run at that level. Every other strong run of the same mind on
+the same completed ground, from the same start and in the same world, almost surely has the same state at every time,
+the same timed records of focus and action on every horizon, and the same push through each level's horizon. If cutting
+a path's activities at zero gives such a run, the resulting path agrees with the constructed run at every time almost
+surely.
 
 ## The statements
 
 The first five state the four standards, with classical probability and Bayes' rule stated separately. Clause 1 of the
 book's result 17.1 proves that one fixed battery reads awareness, likelihood, and the first act from the same run of
 one mind (`result_19_22_battery_own_reads`).
+
+Each of the first five has two parts. The first theorem states an exact test of the standard. The theorems under it,
+headed "The mind's side", show a mind's learning meeting the standard or coming close to it, under the conditions each
+states.
 
 ### 06.17 — Learned recruitment, competition at the read, and a finite classical corner (Theorem)
 
@@ -199,6 +79,52 @@ Clause 13 · `MindFormal.result_06_17_group_rules` · [MindFormal/Chapters/Ch10.
         MindFormal.Logic.Cut m (MindFormal.Logic.groupRelation r) ∧
           MindFormal.Logic.Cautious m (MindFormal.Logic.groupRelation r) ∧
             MindFormal.Logic.Reflexive m (MindFormal.Logic.groupRelation r)
+```
+
+**The mind's side.** `MindFormal.A695LogicPaper.result_06_17_12_L696` · [MindFormal/Chapters/Ch10/A695LogicPaper/ClassicalGroups.lean:18](MindFormal/Chapters/Ch10/A695LogicPaper/ClassicalGroups.lean#L18) joins fifteen lemmas. The first, `Grouped.finite_classical_family` · [MindFormal/Example/A695LogicPaper/GroupClassical.lean:18](MindFormal/Example/A695LogicPaper/GroupClassical.lean#L18), constructs the mind and is printed here:
+
+```lean
+∀ {G J : ℕ} [inst : NeZero G] [inst_1 : NeZero J] {Ω : Type u_1} [inst_2 : MeasurableSpace Ω] (m : ℕ) {failure : ℝ},
+    0 < failure →
+      ∃ A ε,
+        ∃ (he : 0 < ε) (he1 : ε < 1),
+          2 * ε < A.alpha / 4 ∧
+            MindFormal.A695LogicPaper.Grouped.comparisonError A ε < min 1 (A.alpha / 4) ∧
+              ∀ (B : MindFormal.EquationGround Ω (MindFormal.A617Judgment.EpisodeFamily.Coord (G * J)))
+                (hB : MindFormal.CompletedEquationGround B)
+                (clock :
+                  MindFormal.A617Judgment.EpisodeFamily.ClockRealization B ⟨A.fast + A.slow, ⋯⟩
+                    ((MindFormal.A695LogicPaper.Grouped.generator ⋯ ⋯).markLaw (A.fast + A.slow) ⋯ ⋯)),
+                ∃ S,
+                  MeasurableSet S ∧
+                    1 - failure < B.μ.real S ∧
+                      (∀ ω ∈ S,
+                          ∀ (w : MindFormal.A695LogicPaper.Grouped.Word G J m),
+                            (∀ (i : Fin (G * J)),
+                                A.alpha ≤
+                                    MindFormal.mindActivity
+                                      (((MindFormal.A695LogicPaper.Grouped.wordExperiment B hB A clock ε he he1
+                                                w).supportHistory
+                                            ω).state
+                                        ↑(MindFormal.A695LogicPaper.NativeRead.horizon A.C))
+                                      i ↔
+                                  MindFormal.A695LogicPaper.Grouped.entails
+                                    (↑(MindFormal.A695LogicPaper.Grouped.wordSet w)) i) ∧
+                              MindFormal.A695LogicPaper.Grouped.NativeTeaching B hB A clock ε he he1 w ω) ∧
+                        (failure < 1 / 2 →
+                          ∀ (w : MindFormal.A695LogicPaper.Grouped.Word G J m) (i : Fin (G * J)),
+                            1 / 2 <
+                                B.μ.real
+                                  {ω |
+                                    A.alpha ≤
+                                      MindFormal.mindActivity
+                                        (((MindFormal.A695LogicPaper.Grouped.wordExperiment B hB A clock ε he he1
+                                                  w).supportHistory
+                                              ω).state
+                                          ↑(MindFormal.A695LogicPaper.NativeRead.horizon A.C))
+                                        i} ↔
+                              MindFormal.A695LogicPaper.Grouped.entails (↑(MindFormal.A695LogicPaper.Grouped.wordSet w))
+                                i)
 ```
 
 For any positive number of equally sized finite nonempty groups and any positive error allowance, clause 12 of the same
@@ -216,6 +142,80 @@ Clause 22 · `MindFormal.result_19_22_query_feasibility_iff` · [MindFormal/Chap
       ∃ measureRead, MindFormal.FourReads.IsProbabilityRead measureRead ∧ ∀ S ∈ queries, measureRead S = read S) ↔
     read ∅ = OfNat.ofNat 0 ∧
       ∃ p, (∀ (i : C), OfNat.ofNat 0 ≤ p i) ∧ ∑ i, p i = OfNat.ofNat 1 ∧ ∀ S ∈ queries, read S = ∑ i ∈ S, p i
+```
+
+**The mind's side.** Clause 53 · `MindFormal.A617Judgment.result_15_9_53_L620` · [MindFormal/Chapters/Ch12/A617Judgment/Calibration.lean:33](MindFormal/Chapters/Ch12/A617Judgment/Calibration.lean#L33)
+
+```lean
+∀ {Ω : Type u_1} {E : Type u_2} {H : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : Fintype E] [inst_2 : Fintype H]
+  [Nonempty E] [Nonempty H] {N : ℕ} [NeZero N]
+  (B : MindFormal.EquationGround Ω (MindFormal.A617Judgment.EpisodeFamily.Coord N))
+  (hB : MindFormal.CompletedEquationGround B) (R0 : MindFormal.A617Judgment.Episodes.Table E H) (label : E ⊕ H ≃ Fin N)
+  {ε qfail : ℝ},
+  0 < ε →
+    0 < qfail →
+      ∀ (initial : Fin N),
+        ∃ P U s,
+          0 < U ∧
+            0 < s ∧
+              s =
+                  MindFormal.A617Judgment.Episodes.probabilityUnit (1 / 2 - P.activity.g)
+                    (R0.calibrationCoefficient (MindFormal.A617Judgment.EpisodeFamily.amplitude P U) P.rate)
+                    P.activity.σ ∧
+                ∀ (R : MindFormal.A617Judgment.Episodes.Table E H),
+                  R.a = R0.a →
+                    R.b = R0.b →
+                      R.Balanced →
+                        ∀ (q : NNReal) (hq : 0 < ↑q)
+                          (hcap :
+                            ∀ (i : Fin N),
+                              -↑q ≤ (MindFormal.A617Judgment.EpisodeFamily.presentationGenerator R label).Q i i)
+                          (clock :
+                            MindFormal.A617Judgment.EpisodeFamily.ClockRealization B q
+                              ((MindFormal.A617Judgment.EpisodeFamily.presentationGenerator R label).markLaw (↑q) hq
+                                hcap)),
+                          ∃ C,
+                            C.P.activity.σ = P.activity.σ ∧
+                              C.P.activity.g = P.activity.g ∧
+                                C.P.rate = P.rate ∧
+                                  C.D.U = U ∧
+                                    MindFormal.A617Judgment.EpisodeFamily.calibrationUnit R C = s ∧
+                                      ↑(Fintype.card E) * C.price q < qfail ∧
+                                        MindFormal.A617Judgment.EpisodeFamily.NativeCalibrationBattery B hB R label q hq
+                                          hcap clock C s ε qfail initial
+```
+
+Its conclusion `NativeCalibrationBattery` is defined at [MindFormal/Example/A617Judgment/EpisodeCalibrationBattery.lean:15](MindFormal/Example/A617Judgment/EpisodeCalibrationBattery.lean#L15):
+
+```lean
+def NativeCalibrationBattery (B : EquationGround Ω (Coord N)) (hB : CompletedEquationGround B)
+    (R : Table E H) (label : E ⊕ H ≃ Fin N) (q : ℝ≥0) (hq : 0 < (q : ℝ))
+    (hcap : ∀ i, -(q : ℝ) ≤ (presentationGenerator R label).Q i i)
+    (clock : ClockRealization B q ((presentationGenerator R label).markLaw q hq hcap))
+    (C : TrainingRead (presentationGenerator R label) (presentationOccupancy R label))
+    (s ε qfail : ℝ) (initial : Fin N) : Prop :=
+  ∃ K : ℕ, ∃ hTK : (C.T : ℝ) < K,
+    let H0 := C.T+C.J.Lq+C.J.H
+    ∃ S : Set Ω, MeasurableSet S ∧ 1-qfail ≤ B.μ.real S ∧
+      ∀ e : E,
+      let W := programWorld C.P B q ((presentationGenerator R label).markLaw q hq hcap) clock
+        C.D.U_pos.le C.J.Lq (show 0 < (C.T : ℝ) from C.T_pos) hTK initial (label (.inl e))
+      let X := experimentWorld C.P B hB H0 W
+        ∀ ω ∈ S, X.own.data.toPhysicalNoiseData.Good ω ∧ Clock.Simple (clock.sample ω) ∧
+          (∀ t ∈ Icc (0 : ℝ) C.T, ∀ i j,
+            |mindRelation ((X.supportHistory ω).state t) i j-
+              learnedMatrix C.P (presentationGenerator R label) (presentationOccupancy R label)
+                C.D.U t i j| ≤ C.delta) ∧
+          (∀ t ∈ Icc (0 : ℝ) (C.T+C.J.Lq+C.J.H), ∀ i,
+            0 ≤ mindActivity ((X.supportHistory ω).state t) i ∧
+              mindActivity ((X.supportHistory ω).state t) i ≤ C.J.X) ∧
+          (∀ h, |mindActivity ((X.supportHistory ω).state (C.T+C.J.Lq+C.J.H))
+              (label (.inr h))/s-R.P e h| < ε/(Fintype.card H : ℝ)) ∧
+          |(∑ h, mindActivity ((X.supportHistory ω).state (C.T+C.J.Lq+C.J.H))
+              (label (.inr h))/s)-1| < ε
+
+
+omit [Nonempty H] [NeZero N] in
 ```
 
 A mind can learn likelihood reads that come as close as desired to the conditional probabilities of the outcomes it is
@@ -237,6 +237,84 @@ Clause 15 · `MindFormal.result_15_9_bayes_response` · [MindFormal/Chapters/Ch1
   P' ≠ OfNat.ofNat 0 →
     χ ≠ OfNat.ofNat 0 →
       J = P * (g + χ * π) → ((J' / P' - g) / χ = π' ↔ J' - J = (g + χ * π) * (P' - P) + χ * P' * (π' - π))
+```
+
+**The mind's side.** Clause 55 · `MindFormal.A617Judgment.result_15_9_55_L620` · [MindFormal/Chapters/Ch12/A617Judgment/Bayes.lean:34](MindFormal/Chapters/Ch12/A617Judgment/Bayes.lean#L34)
+
+```lean
+∀ {Ω : Type u_1} {G : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype G] [inst_2 : Nonempty G] {N : ℕ} [NeZero N]
+  (B : MindFormal.EquationGround Ω (MindFormal.A617Judgment.EpisodeFamily.Coord N))
+  (hB : MindFormal.CompletedEquationGround B) (P : G → G → ℝ) (hp : ∀ (e h : G), 0 ≤ P e h)
+  (hrows : ∀ (e : G), ∑ h, P e h = 1) (hcols : ∀ (h : G), ∑ e, P e h = 1) (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
+  (label : (G ⊕ G) ⊕ G ≃ Fin N),
+  have R := MindFormal.A617Judgment.Episodes.revealingTable P hp hrows hcols a b ha hb;
+  R.Balanced ∧
+    N = 3 * Fintype.card G ∧
+      (∀ (p : G × G × Bool),
+          ((MindFormal.A617Judgment.Episodes.revealingCaseLaw P hp hrows) p).toReal =
+            MindFormal.A617Judgment.Episodes.revealingCaseMass P p) ∧
+        (∀ (e h : G) (k : Bool),
+            MindFormal.A617Judgment.Episodes.revealingCaseMass P (e, h, k) = P e h / ↑(Fintype.card G) * (1 / 2)) ∧
+          (∀ (e : G ⊕ G) (h : G),
+              (∑ p,
+                  if MindFormal.A617Judgment.Episodes.revealingReport p = e ∧ p.2.1 = h then
+                    MindFormal.A617Judgment.Episodes.revealingCaseMass P p
+                  else 0) =
+                1 / (2 * ↑(Fintype.card G)) * MindFormal.A617Judgment.Episodes.revealingPosterior P e h) ∧
+            (∀ (e j i : G),
+                0 < P e j →
+                  ((P e i * if i = j then 1 else 0) / ∑ k, P e k * if k = j then 1 else 0) = if i = j then 1 else 0) ∧
+              ∀ (q : NNReal) (hq : 0 < ↑q)
+                (hcap :
+                  ∀ (i : Fin N), -↑q ≤ (MindFormal.A617Judgment.EpisodeFamily.presentationGenerator R label).Q i i)
+                (clock :
+                  MindFormal.A617Judgment.EpisodeFamily.ClockRealization B q
+                    ((MindFormal.A617Judgment.EpisodeFamily.presentationGenerator R label).markLaw (↑q) hq hcap)),
+                (∀ (ε qfail : ℝ),
+                    0 < ε →
+                      0 < qfail →
+                        ∀ (initial : Fin N),
+                          MindFormal.A617Judgment.EpisodeFamily.NativeLastEvidenceRead B hB R label q hq hcap clock ε
+                            qfail initial) ∧
+                  ∀
+                    (C :
+                      MindFormal.A617Judgment.EpisodeFamily.TrainingRead
+                        (MindFormal.A617Judgment.EpisodeFamily.presentationGenerator R label)
+                        (MindFormal.A617Judgment.EpisodeFamily.presentationOccupancy R label)),
+                    (∀ (i j : Fin N), 0 ≤ C.G i j) →
+                      ∀ (Hpulse : NNReal),
+                        C.J.H = Hpulse + Hpulse →
+                          ∀ {K : ℕ} (hTK : ↑C.T < ↑K) (initial : Fin N) (e f : G ⊕ G),
+                            MindFormal.A617Judgment.EpisodeFamily.NativePulseBayesBound B hB R label q hq hcap clock C
+                              Hpulse hTK initial e f
+```
+
+Its conclusion `NativeLastEvidenceRead` is defined at [MindFormal/Example/A617Judgment/EpisodeLastEvidence.lean:18](MindFormal/Example/A617Judgment/EpisodeLastEvidence.lean#L18):
+
+```lean
+def NativeLastEvidenceRead
+    (B : EquationGround Ω (Coord N)) (hB : CompletedEquationGround B)
+    (R : Table E Hport) (label : E ⊕ Hport ≃ Fin N)
+    (q : ℝ≥0) (hq : 0 < (q : ℝ))
+    (hcap : ∀ i, -(q : ℝ) ≤ (presentationGenerator R label).Q i i)
+    (clock : ClockRealization B q ((presentationGenerator R label).markLaw q hq hcap))
+    (ε qfail : ℝ) (initial : Fin N) : Prop :=
+    ∃ C : TrainingRead (presentationGenerator R label) (presentationOccupancy R label),
+      ∃ K : ℕ, ∃ hTK : (C.T : ℝ) < K,
+      C.J.H=1 ∧ 0 < calibrationUnit R C ∧ C.price q < qfail ∧
+      ∀ a b : E,
+        let X := pulseExperiment B hB R label q hq hcap clock C (1/2) hTK initial a b
+        ∃ S : Set Ω, MeasurableSet S ∧ 1-qfail ≤ B.μ.real S ∧
+          ∀ ω ∈ S, X.own.data.toPhysicalNoiseData.Good ω ∧ Clock.Simple (clock.sample ω) ∧
+            (∀ t ∈ Icc (0 : ℝ) C.T, ∀ i j,
+              |mindRelation ((X.supportHistory ω).state t) i j-
+                learnedMatrix C.P (presentationGenerator R label) (presentationOccupancy R label)
+                  C.D.U t i j| ≤ C.delta) ∧
+            (∀ t ∈ Icc (0 : ℝ) (C.T+C.J.Lq+C.J.H), ∀ i,
+              0 ≤ mindActivity ((X.supportHistory ω).state t) i ∧
+                mindActivity ((X.supportHistory ω).state t) i ≤ C.J.X) ∧
+            (∀ h, |pulseJudgment B hB R label q hq hcap clock C (1/2) hTK initial a b ω h-
+                R.P b h| < ε)
 ```
 
 Clause 9 of the same result ties these quantities to the mind's activity equation. At the settling level a content's
@@ -267,6 +345,78 @@ Clause 69 · `MindFormal.A640Standards.result_19_22_69_L641` · [MindFormal/Chap
           ∀ j ∈ menu q,
             ∑ c, lottery q j c * u c ≤ ∑ c, lottery q (chosen q) c * u c ∧
               (j < chosen q → ∑ c, lottery q j c * u c < ∑ c, lottery q (chosen q) c * u c)
+```
+
+**The mind's side.** Clause 13 · `MindFormal.A617Choice.result_16_12_13_L621` · [MindFormal/Chapters/Ch13/A617Choice/Acquisition.lean:28](MindFormal/Chapters/Ch13/A617Choice/Acquisition.lean#L28)
+
+```lean
+∀ {J : Type u_1} [Finite J] {d : ℕ} [inst : NeZero d] (z b : J → Fin d → ℝ),
+  (∀ (j : J) (i : Fin d), 0 < z j i) →
+    (∀ (j : J) (i : Fin d), 0 < b j i) →
+      ∀ {δ p : ℝ},
+        0 < δ →
+          0 < p →
+            ∃ A,
+              (MindFormal.A617Choice.TrainingFamily.mind A.parameters).η 0 ≠
+                  (MindFormal.A617Choice.TrainingFamily.mind A.parameters).η 1 ∧
+                ((MindFormal.A617Choice.TrainingFamily.mind A.parameters).gain 0 <
+                    (MindFormal.A617Choice.TrainingFamily.mind A.parameters).gain fun x x_1 ↦ 1) ∧
+                  (∀ (k : Fin 2), 0 < A.restingInput (MindFormal.A617Choice.TrainingFamily.primaryPort d k)) ∧
+                    ∀ {Ω : Type} [inst_1 : MeasurableSpace Ω]
+                      (B : MindFormal.EquationGround Ω (MindFormal.PageFamily.Coord (d + 3)))
+                      (hB : MindFormal.CompletedEquationGround B)
+                      (clock : MindFormal.A617Choice.TrainingFamily.ClockSource B A.clockRate A.clockLaw) (j : J),
+                      have E := A.preparedExperiment B clock hB j;
+                      (∀ (ω : Ω), (E.supportHistory ω).state 0 = 0) ∧
+                        ∃ good,
+                          MeasurableSet good ∧
+                            1 - p ≤ B.μ.real good ∧
+                              ∀ ω ∈ good,
+                                E.own.data.toPhysicalNoiseData.Good ω ∧
+                                  ∀ (i : Fin d),
+                                    |MindFormal.A617Choice.TrainingFamily.drive A.parameters.ε₀ A.parameters.L
+                                              A.parameters.εF 1 0
+                                              (MindFormal.mindValue ((E.supportHistory ω).state ↑A.horizon)
+                                                (Fin.castAdd 3 i)) -
+                                            z j i| <
+                                        δ ∧
+                                      |1 -
+                                                A.parameters.γ *
+                                                  MindFormal.mindValue ((E.supportHistory ω).state ↑A.horizon)
+                                                    (Fin.castAdd 3 i) 0 () +
+                                              A.parameters.γ *
+                                                MindFormal.mindValue ((E.supportHistory ω).state ↑A.horizon)
+                                                  (Fin.castAdd 3 i) 1 () -
+                                            b j i| <
+                                        δ
+```
+
+**The mind's side.** Clause 15 · `MindFormal.A617Choice.result_16_12_15_L621` · [MindFormal/Chapters/Ch13/A617Choice/Finite.lean:111](MindFormal/Chapters/Ch13/A617Choice/Finite.lean#L111)
+
+```lean
+∀ {Ω : Type u_1} {A : Type u_2} {J : Type u_3} [mΩ : MeasurableSpace Ω] [inst : Fintype A] [Finite J] {N n : A → ℕ}
+  {V : A → Type u_4} {Λ : A → Type u_5} [inst_2 : (a : A) → Fintype (V a)] [inst_3 : (a : A) → Fintype (Λ a)]
+  {μ : MeasureTheory.Measure Ω} [inst_4 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ}
+  {B : J → NNReal → Ω → ℝ} {hB : MindFormal.BrownianFiltration μ ℱ B} {E : MindFormal.GroupsWorld.CompleteExperiment hB}
+  {a : A} {H : NNReal} (T : MindFormal.A595Finite.Template E a H) (D : MindFormal.A617Choice.HeldRead T.comparison)
+  (slot : ℕ) (w : Fin (N a)) (U : Fin (N a) → ℝ) (bar ell₀ χ : ℝ),
+  0 < χ →
+    (∀ (j : Fin (N a)), D.offered j = true → D.need j = bar - ell₀ - χ * U j) →
+      (∀ (j : Fin (N a)), D.offered j = true → D.target j = D.target w) →
+        (∀ ω ∈ T.parameters.stream, E.observed.nativeRelease H ω a D.clock slot = 0) →
+          D.offered w = true →
+            D.need w + D.error < MindFormal.A617Choice.held D.ν (D.target w) ↑H →
+              (∀ (j : Fin (N a)), j ≠ w → D.offered j = true → 2 * D.error < χ * (U w - U j)) →
+                (∃ good,
+                    MeasurableSet good ∧
+                      1 - T.noise.failure ≤ μ.real good ∧
+                        ∀ ω ∈ good,
+                          T.comparison.Certified ω ∧
+                            ∃ t ∈ Set.Icc 0 ↑H, ↑↑(E.observed.records H ω a D.clock) slot = (t, Sum.inl w)) ∧
+                  (∀ (γp γm dp dm wp wm : ℝ),
+                      (∀ (x y : ℝ), γp * dp * x - γm * dm * y = χ * (wp * x - wm * y)) ↔
+                        γp * dp = χ * wp ∧ γm * dm = χ * wm) ∧
+                    ∀ (j : Fin (N a)), j ≠ w → D.offered j = true → U j < U w
 ```
 
 A mind can learn the supports and requirements that its choices rest on. In the certified finite comparison, its choice
@@ -313,6 +463,40 @@ Clause 2 · `MindFormal.A630EncounterLaws.result_19_15_2_L631` · [MindFormal/Ch
             0
 ```
 
+**The mind's side.** Clause 18 · `MindFormal.A630EncounterLaws.result_19_13_18_L631` · [MindFormal/Chapters/Ch16/A630EncounterLaws/Regret.lean:64](MindFormal/Chapters/Ch16/A630EncounterLaws/Regret.lean#L64)
+
+```lean
+∀ {Ω : Type u_1} {A : Type u_2} {J : Type u_3} {X : Type u_4} [mΩ : MeasurableSpace Ω] [inst : MeasurableSpace X]
+  [inst_1 : Fintype A] [inst_2 : Nonempty A] {N n : A → ℕ} {V : A → Type u_5} {Λ : A → Type u_6}
+  [inst_3 : (a : A) → Fintype (V a)] [inst_4 : (a : A) → Fintype (Λ a)] {μ : MeasureTheory.Measure Ω}
+  [inst_5 : MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration NNReal mΩ} {B : J → NNReal → Ω → ℝ}
+  {hB : MindFormal.BrownianFiltration μ ℱ B} (E : MindFormal.GroupsWorld.CompleteExperiment hB)
+  (p : MindFormal.A640Standards.NativeRows.EncounterProtocol) (π : MeasureTheory.Measure X)
+  [inst_6 : MeasureTheory.IsProbabilityMeasure π] {C : A → Type u_7} [inst_7 : (i : A) → Fintype (C i)]
+  [inst_8 : ∀ (i : A), Nonempty (C i)] [inst_9 : (i : A) → LinearOrder (C i)]
+  (decode : (i : A) → Fin (N i) → Option (C i)),
+  0 < (MindFormal.A640Standards.NativeRows.EncounterProtocol.marks E p π).accepted Prod.fst →
+    ∀ (S : MindFormal.A640Standards.MenuGames.Law A C) (u : A → ((i : A) → C i) → ℝ) (learned : (i : A) → C i → ℝ)
+      (σ : A → NNReal),
+      (∀ (i : A), 0 < σ i) →
+        (∀ (i : A),
+            S.marginal i =
+              MindFormal.Quantal.response (MindFormal.A630EncounterLaws.gaussianErrors (σ i)) (learned i)) →
+          ∀ {ε εR : ℝ},
+            MindFormal.A640Standards.MarkError.tv (MindFormal.A630EncounterLaws.nativeMenuMass E p π decode)
+                  (MindFormal.A640Standards.MarkError.push S.productJoint MindFormal.A630EncounterLaws.menuEmbed) ≤
+                εR →
+              ENNReal.ofReal
+                    (MindFormal.A630EncounterLaws.upper (MindFormal.A630EncounterLaws.noiseBill S u learned σ)) <
+                  MindFormal.A640Standards.MenuGames.Law.regretModulus u (ε - εR) →
+                MindFormal.FiniteDecision.Probability (MindFormal.A630EncounterLaws.nativeMenuMass E p π decode) ∧
+                  ∃ Q,
+                    Q.Nash u ∧
+                      MindFormal.A640Standards.MarkError.tv (MindFormal.A630EncounterLaws.nativeMenuMass E p π decode)
+                          (MindFormal.A640Standards.MarkError.push Q.joint MindFormal.A630EncounterLaws.menuEmbed) <
+                        ε
+```
+
 The theorem uses a `GroupsWorld.CompleteExperiment`, with one filtration for the admitted members' observed
 continuations. In one comparison of the book's result 16.1 (key 19.13), learned values give a way to certify how close
 the minds' play is to a Nash equilibrium. In clause 17 the coefficients of learning are held fixed. There, convergence
@@ -335,6 +519,9 @@ Clause 2 · `MindFormal.result_02_1_reference` · [MindFormal/Chapters/Ch02.lean
     Fintype.card C ^ 2 + Fintype.card C * (1 + n * Fintype.card T + Fintype.card Λ)
 ```
 
+The count is the size of the state: a link for each ordered pair of contents and, for each content, one activity, n·|T|
+values and |Λ| traces.
+
 ### 02.12 — When the vector value equations determine one process (Theorem)
 
 Clause 1 · `MindFormal.result_02_12_live` · [MindFormal/Chapters/Ch02.lean:475](MindFormal/Chapters/Ch02.lean#L475)
@@ -344,6 +531,14 @@ Clause 1 · `MindFormal.result_02_12_live` · [MindFormal/Chapters/Ch02.lean:475
   [inst_2 : Fintype Λ] [inst_3 : Fintype J] (E : MindFormal.AdmittedExperiment Ω N n T Λ J),
   E.data.toPhysicalBrownianData.EvaluatedCompleteRun
 ```
+
+`EvaluatedCompleteRun` ([MindFormal/Run/EvaluatedGlobalRun.lean:136](MindFormal/Run/EvaluatedGlobalRun.lean#L136))
+asserts the seven fields of `CompleteRun` ([MindFormal/Run/Interfaces.lean:18](MindFormal/Run/Interfaces.lean#L18)) for
+the run the experiment constructs. Almost surely, at every time, activity, links, values and traces satisfy their
+equations with the run's own input and attention pulse, the paths are continuous, activity is nonnegative, the noise
+terms start at zero, the push that holds activity at zero starts at zero, never decreases and grows only while activity
+is at zero, and attention and action follow their threshold rules on the actual path. This experiment has constant
+noise; the run with state-dependent noise is the first theorem of this file.
 
 ### 11.10 — A search changes its reach when its useful support and its competing load grow at different rates (Theorem)
 
@@ -697,6 +892,12 @@ Clause 2 · `MindFormal.CompanionExchange.result_18_23_2` · [MindFormal/Chapter
   (∀ (s : Set Ω), μ s = 0 → @MeasurableSet _ (↑ℱ 0) s) → MindFormal.CompanionExchange.ReturnFamily hB
 ```
 
+`ReturnFamily`
+([MindFormal/Example/CompanionExchange/Family.lean:39](MindFormal/Example/CompanionExchange/Family.lean#L39)) asserts
+that the example's two prepared minds, on an event of probability at least 1 − 112·e^(−5·10¹⁰), both hold the exchanged
+goods from time 0 to 10, then both judge the original holdings strictly better, both act to return them, and no prices
+support the exchanged allocation.
+
 ### 19.13 — Settled play balances experienced writes and retains the whole encounter (Theorem)
 
 Clauses 24, 25 · `MindFormal.result_19_13_minorized_existence` · [MindFormal/Chapters/Ch17.lean:575](MindFormal/Chapters/Ch17.lean#L575)
@@ -764,3 +965,180 @@ Clause 3 · `MindFormal.A641Awareness.result_21_11_3_L645` · [MindFormal/Chapte
                                                     MindFormal.actionPast ↑t ↑(E.observed.records (↑⌈t⌉₊) ω a false))
                                                   ω
 ```
+
+## The objects
+
+### `EquationInstance`
+
+[MindFormal/Equations/AdmittedMind.lean:30](MindFormal/Equations/AdmittedMind.lean#L30)
+
+```lean
+structure EquationInstance (N n : ℕ) (T Λ J : Type*) where
+  activity : ActivityParameters
+  transform : InputTransform
+  β : ℝ
+  η : Fin n → ℝ
+  τ : T → ℝ
+  rate : Λ → ℝ
+  sensed : Finset (Fin N)
+  primary : Finset (Fin N)
+  drive : ℝ → ℝ → (Fin n → T → ℝ) → ℝ
+  residue : (Λ → ℝ) → ℝ
+  presence : (Λ → ℝ) → ℝ
+  delivery : ({i // i ∈ primary} → ℝ) → Fin n → ℝ
+  response : (Fin n → ℝ) → Fin n → ℝ
+  gain : (T → Fin n → ℝ) → ℝ
+  reads : PhysicalNativeReads N n T
+  pause : Bool → ℝ
+  amplitude : InstanceArguments N n T Λ → CoordinateIndex (Fin N) n T Λ → J → ℝ
+```
+
+### `InstanceAdmission`
+
+[MindFormal/Equations/AdmittedMind.lean:91](MindFormal/Equations/AdmittedMind.lean#L91)
+
+```lean
+structure InstanceAdmission (I : EquationInstance N n T Λ J) : Prop where
+  value_dimension : 1 ≤ n
+  horizon_positive : ∀ t, 0 < I.τ t
+  horizon_distinct : Function.Injective I.τ
+  rate_positive : ∀ l, 0 < I.rate l
+  rate_distinct : Function.Injective I.rate
+  learning_positive : ∀ b, 0 < I.η b
+  binding_positive : 0 < I.β
+  binding_lt_one : I.β < 1
+  awareness_nonnegative : 0 ≤ I.reads.awarenessBar
+  pause_positive : ∀ c, 0 < I.pause c
+  primary_sensed : I.primary ⊆ I.sensed
+  regular : PresenceIndependentRegularity I.drift
+  drive_bounded_lipschitz : LipschitzOnBalls
+    (fun z : ℝ × ℝ × (Fin n → T → ℝ) ↦ I.drive z.1 z.2.1 z.2.2)
+    {z | 0 ≤ z.1 ∧ z.2.1 ∈ ({0,1} : Set ℝ)}
+  presence_differentiable : DifferentiableOn ℝ I.presence {r | 0 ≤ r}
+  presence_derivative_lipschitz :
+    LipschitzOnBalls (fderivWithin ℝ I.presence {r | 0 ≤ r}) {r | 0 ≤ r}
+  transform_bounded_lipschitz : LipschitzOnBalls I.transform.ψ univ
+  response_bounded_lipschitz : LipschitzOnBalls I.response univ
+  attention_bounded_lipschitz : ∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
+    LipschitzOnWith K I.reads.attention {z | ‖z.val‖ ≤ R}
+  output_bounded_lipschitz : ∀ R : ℝ, 0 ≤ R → ∃ K : ℝ≥0,
+    LipschitzOnWith K I.reads.output {z | ‖z.val‖ ≤ R}
+  transform_growth : PrimitiveGrowth I.transform.ψ univ
+  residue_growth : PrimitiveGrowth I.residue {r | 0 ≤ r}
+  presence_growth : PrimitiveGrowth I.presence {r | 0 ≤ r}
+  delivery_lipschitz : LipschitzOnBalls I.delivery {u | 0 ≤ u}
+  delivery_growth : PrimitiveGrowth I.delivery {u | 0 ≤ u}
+  attention_lipschitz : LocallyLipschitz I.reads.attention
+  output_lipschitz : LocallyLipschitz I.reads.output
+  attention_growth : ∃ K : ℝ, 0 ≤ K ∧ ∀ z, |I.reads.attention z| ≤ K*(1+‖z.val‖)
+  output_growth : ∃ K : ℝ, 0 ≤ K ∧ ∀ z, |I.reads.output z| ≤ K*(1+‖z.val‖)
+  drive_nonnegative : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v, 0 ≤ I.drive u q v
+  drive_input_monotone : ∀ q ∈ ({0,1} : Set ℝ), ∀ v, MonotoneOn (fun u ↦ I.drive u q v) (Ici 0)
+  drive_attended : ∀ u, 0 ≤ u → ∀ v, I.drive u 0 v < I.drive u 1 v
+  drive_magnitude_monotone : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v w,
+    (∀ b t, |v b t| ≤ |w b t|) → I.drive u q v ≤ I.drive u q w
+  drive_magnitude_bounded : ∀ u, 0 ≤ u → ∀ q ∈ ({0,1} : Set ℝ), ∀ v b t,
+    ∃ K : ℝ, ∀ r : ℝ, |I.drive u q (Function.update v b (Function.update (v b) t r))| ≤ K
+  drive_zero : ∀ v, I.drive 0 0 v = 0
+  presence_nonnegative : ∀ r, 0 ≤ r → 0 ≤ I.presence r
+  presence_monotone : MonotoneOn I.presence {r | 0 ≤ r}
+  presence_zero : I.presence 0 = 0
+  gain_positive : ∀ z, 0 ≤ z → 0 < I.gain z
+  gain_monotone : MonotoneOn I.gain {z | 0 ≤ z}
+  delivery_nonnegative : ∀ u, 0 ≤ u → 0 ≤ I.delivery u
+  delivery_zero : I.delivery 0 = 0
+  response_zero : I.response 0 = 0
+  response_monotone : ∀ b j,
+    (∀ v, Monotone (fun r : ℝ ↦ I.response (Function.update v j r) b)) ∨
+    (∀ v, Antitone (fun r : ℝ ↦ I.response (Function.update v j r) b))
+  attention_activity_monotone : ∀ v, Monotone (fun x : ℝ≥0 ↦
+    I.reads.attention ⟨(x,v),x.coe_nonneg⟩)
+  attention_value_monotone : ReadValueMonotone I.reads.attention
+  output_activity_monotone : ∀ v, Monotone (fun x : ℝ≥0 ↦
+    I.reads.output ⟨(x,v),x.coe_nonneg⟩)
+  output_value_monotone : ReadValueMonotone I.reads.output
+  amplitude_lipschitz : LipschitzOnBalls I.amplitude instanceArgumentDomain
+  amplitude_growth : PrimitiveGrowth I.amplitude instanceArgumentDomain
+  activity_amplitude_bounded : ∃ K : ℝ, ∀ z ∈ instanceArgumentDomain, ∀ i,
+    ‖I.amplitude z (.inr (.inl i))‖ ≤ K
+  activity_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i,
+    I.amplitude z (.inr (.inl i)) ≠ 0
+  relation_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i j,
+    I.amplitude z (.inl (i,j)) ≠ 0
+  value_noise_present : ∀ z ∈ instanceArgumentDomain, ∀ i t,
+    (fun b j ↦ I.amplitude z (.inr (.inr (.inl (i,b,t)))) j) ≠ 0
+  trace_noise_zero : ∀ z i l j, I.amplitude z (.inr (.inr (.inr (i,l)))) j = 0
+```
+
+### `EquationGround`
+
+[MindFormal/Run/Ground.lean:16](MindFormal/Run/Ground.lean#L16)
+
+```lean
+structure EquationGround (Ω J : Type*) [mΩ : MeasurableSpace Ω] where
+  μ : Measure Ω
+  probability : IsProbabilityMeasure μ
+  filtration : Filtration ℝ≥0 mΩ
+  brownian : J → ℝ≥0 → Ω → ℝ
+  isBrownian : ∀ j, IsBrownianReal (brownian j) μ
+  adapted : ∀ j, StronglyAdapted filtration (brownian j)
+  joint_independent : iIndepFun (fun j z ↦ fun t ↦ brownian j t z) μ
+  future_independent : ∀ s : ℝ≥0, Indep (filtration s)
+    (MeasurableSpace.comap (fun z ↦ fun p : J × ℝ≥0 ↦
+      brownian p.1 (s + p.2) z - brownian p.1 s z) inferInstance) μ
+```
+
+### `CompletedEquationGround`
+
+[MindFormal/Run/Ground.lean:33](MindFormal/Run/Ground.lean#L33)
+
+```lean
+def CompletedEquationGround (G : EquationGround Ω J) : Prop :=
+  ∀ s : Set Ω, G.μ s = 0 → MeasurableSet[G.filtration 0] s
+```
+
+### `StateExperiment`
+
+[MindFormal/Run/StateAdapter.lean:491](MindFormal/Run/StateAdapter.lean#L491)
+
+```lean
+structure StateExperiment (Ω : Type*) [MeasurableSpace Ω] (N n : ℕ) (T Λ J : Type*)
+    [Fintype T] [Fintype Λ] [Fintype J] where
+  mind : EquationInstance N n T Λ J
+  admission : InstanceAdmission mind
+  ground : EquationGround Ω J
+  completed : CompletedEquationGround ground
+  world : ConstructedWorld mind ground
+  start : EquationStart ground N n T Λ
+  start_sq : MemLp (fun z ↦ (start.state z).val) 2 ground.μ
+  horizon : ℝ≥0
+  radius : ℝ≥0
+  radius_pos : 0 < radius
+  inputBound : ℝ≥0
+  allow : (J → ℝ) → CoordinateIndex (Fin N) n T Λ → ℝ
+  allow_pos : ∀ a, (∀ j, 0 < a j) → ∀ i, 0 < allow a i
+  /-- The loading bound of each row over the truncation: at admissible arguments whose state lies
+  in the ball of the radius and whose input lies within the clamp. -/
+  bound : CoordinateIndex (Fin N) n T Λ → ℝ
+  bound_pos : ∀ c, 0 < bound c
+  amp_bound : ∀ c, ∀ z ∈ instanceArgumentDomain, ‖z.1‖ ≤ radius → ‖z.2.1‖ ≤ inputBound →
+    ∑ k, (mind.amplitude z c k) ^ 2 ≤ bound c ^ 2
+```
+
+## Where the five equations are defined
+
+| What | Lean definition | File |
+|---|---|---|
+| The coefficients an instance chooses | `EquationInstance` | [MindFormal/Equations/AdmittedMind.lean:30](MindFormal/Equations/AdmittedMind.lean#L30) |
+| The conditions on them (admission) | `InstanceAdmission` | [MindFormal/Equations/AdmittedMind.lean:91](MindFormal/Equations/AdmittedMind.lean#L91) |
+| I–III: the drift of activity, links and values | `assembledDrift` | [MindFormal/Equations/AssembledDrift.lean:77](MindFormal/Equations/AssembledDrift.lean#L77) |
+| I–III: the run on the mind's own noise, `E.own` | `StateExperiment.own` | [MindFormal/Run/OwnRun.lean:773](MindFormal/Run/OwnRun.lean#L773) |
+| IV–V: first eligible hit, largest score, fixed priority | `NativeSearch` | [MindFormal/Equations/NativeCore.lean:12](MindFormal/Equations/NativeCore.lean#L12) |
+| IV–V: the schedule with its refractory pause | `NativeSchedule` | [MindFormal/Equations/NativeCore.lean:39](MindFormal/Equations/NativeCore.lean#L39) |
+| IV–V: the eligibility guards (awareness and attention; output) | `PhysicalNativeReads.guards` | [MindFormal/Run/PhysicalNativeReads.lean:28](MindFormal/Run/PhysicalNativeReads.lean#L28) |
+| IV–V: the scores | `PhysicalNativeReads.scores` | [MindFormal/Run/PhysicalNativeReads.lean:21](MindFormal/Run/PhysicalNativeReads.lean#L21) |
+| IV–V: the schedules on the actual path | `PhysicalGlobalData.native` | [MindFormal/Run/PhysicalGlobalNative.lean:12](MindFormal/Run/PhysicalGlobalNative.lean#L12) |
+| IV: the attention indicator | `PhysicalGlobalData.pulse` | [MindFormal/Run/PhysicalGlobalNative.lean:22](MindFormal/Run/PhysicalGlobalNative.lean#L22) |
+| The world | `ConstructedWorld` | [MindFormal/Run/Ground.lean:52](MindFormal/Run/Ground.lean#L52) |
+| The start | `EquationStart` | [MindFormal/Run/Ground.lean:63](MindFormal/Run/Ground.lean#L63) |
+| The constant-noise special case | `AdmittedExperiment` | [MindFormal/Run/ChapterBundles.lean:34](MindFormal/Run/ChapterBundles.lean#L34) |
