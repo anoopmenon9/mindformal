@@ -3,9 +3,13 @@
 *One Mind* (Anoop R. Menon; preprint, December 1, 2026, https://doi.org/10.5281/zenodo.24584333) states a theory of the
 mind as five equations, for activity, links, value, attention and action, and derives from them results on
 deliberation, memory, search, concepts, value, learning, logic, judgment, choice, exchange, markets and minds dealing
-with one another. This package is the Lean 4 project that states and proves those results, as of November 8, 2026.
+with one another. This package is the Lean 4 project that states and proves those results.
 
-Every theorem and definition can be read online, each name linked to its definition: https://lean.anooprmenon.com
+The theorems and definitions can be read online, each name linked to its definition: https://lean.anooprmenon.com
+
+[One Mind](https://anooprmenon.com/one-mind) · [Its proofs](https://anooprmenon.com/one-mind/proofs) ·
+[The Lean pages](https://lean.anooprmenon.com) · [Main statements](STATEMENTS.md) ·
+[The Lean report](https://doi.org/10.5281/zenodo.24584351) · [The code's DOI](https://doi.org/10.5281/zenodo.24584347)
 
 ## The main results
 
@@ -145,9 +149,10 @@ kind of label carries mathematical content, and both are kept as they stand.
 
 Lean checks the proofs: each theorem follows from its hypotheses and the definitions, with the three standard axioms.
 That each theorem states what the book's clause says is a judgment, made by readers during the work, and the reader's
-to make again with `INDEX.md` and the printed text. Whether the equations describe minds is a question for experiment.
-The code was built by AI models under the author's direction; it is long and does not follow Mathlib's conventions on
-naming, length or style.
+to make again with `INDEX.md` and the printed text. If you find a statement that falls short of the book's clause,
+please [open an issue](https://github.com/anoopmenon9/mindformal/issues) on the repository or write to
+anoop@anooprmenon.com. Whether the equations describe minds is a question for experiment. The code was built by AI
+models under the author's direction; it is long and does not follow Mathlib's conventions on naming, length or style.
 
 ## The papers
 
@@ -155,8 +160,8 @@ The papers built on the book have their own Lean in `papers/`, a second library 
 file is placed there once, when a paper first needs it, under its module name; a later paper reuses it in place. Each
 paper has one entry module listing its result files, and a section of `INDEX.md`.
 
-- **Paper 2, *Five Equations, One Mind: A Unified Theory of Attention, Memory, Learning, and Choice* (draft 12;
-  https://doi.org/10.5281/zenodo.24584355):** entry module `papers/Paper2.lean`. After `lake exe cache get`,
+- **Paper 2, *Five Equations, One Mind: A Unified Theory of Attention, Memory, Learning, and Choice*
+  (https://doi.org/10.5281/zenodo.24584355):** entry module `papers/Paper2.lean`. After `lake exe cache get`,
   `lake build Paper2` builds paper 2's files and what they import, and nothing else, and
   `lake env lean papers/PrintAxioms.lean` prints the axioms of the theorems its section lists. Its 18 results make 176
   statements: 80 are stated directly by 78 theorems, listed in the index, and 96 follow from those. It adds 200 files

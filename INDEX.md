@@ -6,7 +6,7 @@ line, as of November 8, 2026. A clause may be stated by more than one theorem; e
 printed hypotheses as premises and no other step. The book's results are listed by chapter and by the number the
 book prints, followed by the key under which the Lean names them; the others by chapter and key.
 
-Every theorem and definition can be read online, each name linked to its definition: https://lean.anooprmenon.com
+The theorems and definitions can be read online, each name linked to its definition: https://lean.anooprmenon.com
 
 ## The book
 
@@ -4133,7 +4133,7 @@ Each paper's results, by its result number and heading. For each statement a the
 its file and line; the statements that follow from these are not listed. Files under `papers/` belong to the papers'
 library; `lake build Paper2` builds paper 2 alone.
 
-### Paper 2: The five equations (draft 12)
+### Paper 2: Five Equations, One Mind
 
 #### Result 1 · One mind that runs
 
